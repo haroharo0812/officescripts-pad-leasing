@@ -1,0 +1,31 @@
+/# PAD07 基幹システムの日次エクスポート(無人実行可)
+   役割: 毎朝、基幹の帳票出力(CSV)を取得して SharePoint 同期フォルダーに日付付きで配置する。
+        配置後はクラウドフロー(ファイル作成トリガー → Excel の「基幹エクスポート」シートへ取込 → Office Script 11 で突合)が続く。
+        検証用に、基幹の代わりとして PowerShell でダミー CSV を生成する。実基幹では
+        (a) 帳票出力メニューを UI 要素で操作、または (b) 基幹が持つコマンドライン/バッチ出力を「DOSコマンドの実行」で呼ぶ。
+   入力変数: ExportFolder (テキスト) 例 C:\Kikan\Export / TargetFolder (テキスト) … 同期フォルダー
+   出力変数: ExportedFile (テキスト) / RowCount (数値)
+   無人実行の注意: RDP セッション要件・解像度/DPI はフローのプロパティで明示、Process ライセンスが必要(効率化例 第4章) #/
+DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> Now
+Text.ConvertDateTimeToText.FromCustomDateTime DateTime: Now CustomFormat: $'''yyyyMMdd''' Result=> Stamp
+Folder.Create FolderPath: ExportFolder FolderName: $'''.''' Folder=> ExportFolderObj
+SET ExportedFile TO $'''%ExportFolder%\\kikan_export_%Stamp%.csv'''
+/# ---- 検証用ダミー(実基幹では削除し、(a)UI操作 または (b)DOSコマンドに置換) ---- #/
+SET DummyScript TO $'''$rows = @()
+for ($i = 1; $i -le 30; $i++) { $rows += [pscustomobject]@{ 契約番号 = ("L2024-{0:D4}" -f $i); 顧客名 = "顧客$i"; 月額リース料 = 100000 + $i * 100; リース満了日 = (Get-Date).AddMonths($i).ToString("yyyy/MM/dd") } }
+$rows | Export-Csv -Path "%ExportedFile%" -NoTypeInformation -Encoding UTF8
+Write-Output $rows.Count'''
+Scripting.RunPowershellScript.RunScript Script: DummyScript ScriptOutput=> ScriptOutput ScriptError=> ScriptError
+IF ScriptError <> $'''''' THEN
+    Logging.LogMessage Message: $'''エクスポート失敗: %ScriptError%''' LogLevel: Logging.LogLevel.ErrorLevel
+    EXIT Code: 1 ErrorMessage: $'''エクスポート失敗'''
+END
+Text.Trim Text: ScriptOutput TrimOption: Text.TrimOption.Both TrimmedText=> TrimmedOutput
+Text.ToNumber Text: TrimmedOutput Number=> RowCount
+/# ---- 配置(同期フォルダーへコピー。日付名で履歴を残す) ---- #/
+IF (File.IfFile.Exists File: ExportedFile) THEN
+    File.Copy Files: ExportedFile Destination: TargetFolder IfFileExists: File.IfExists.Overwrite CopiedFiles=> CopiedFiles
+    Logging.LogMessage Message: $'''配置完了 %ExportedFile% → %TargetFolder% (%RowCount% 行)''' LogLevel: Logging.LogLevel.InfoLevel
+ELSE
+    EXIT Code: 2 ErrorMessage: $'''エクスポートファイルが存在しません'''
+END

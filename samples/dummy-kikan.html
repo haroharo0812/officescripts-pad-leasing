@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>模擬基幹システム - リース契約登録</title>
+<style>
+ body{font-family:"Yu Gothic UI",Meiryo,sans-serif;background:#eef1f5;margin:0;padding:24px;color:#222}
+ .box{background:#fff;border:1px solid #cfd6e0;border-radius:8px;max-width:640px;padding:20px 24px;margin:0 auto}
+ h1{font-size:18px;margin:0 0 12px;border-left:6px solid #2b5fa8;padding-left:10px}
+ label{display:block;font-size:13px;margin-top:10px;color:#345}
+ input,select{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #9aa7b8;border-radius:4px;font-size:14px}
+ button{margin-top:16px;padding:8px 18px;font-size:14px;background:#2b5fa8;color:#fff;border:none;border-radius:4px;cursor:pointer}
+ #result{margin-top:14px;padding:10px;background:#f4f8ff;border:1px dashed #2b5fa8;font-size:14px;min-height:20px}
+ table{border-collapse:collapse;width:100%;margin-top:14px;font-size:12.5px}
+ th,td{border:1px solid #cfd6e0;padding:4px 6px;text-align:left}
+ .note{font-size:12px;color:#667;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="box">
+ <h1>模擬基幹システム: リース契約登録 (PAD検証用ダミー)</h1>
+ <p class="note">実際の基幹システムの代わりに、PADの画面操作(入力→登録→採番結果の読取り)を再現するためのローカルページです。PAD01フローの ExecuteJavascript がこのページの要素IDを使います。</p>
+ <form id="f" onsubmit="return false;">
+  <label>申込番号 <input id="appNo"></label>
+  <label>顧客名 <input id="custName"></label>
+  <label>顧客名カナ <input id="custKana"></label>
+  <label>取得価額 <input id="price" type="number"></label>
+  <label>リース期間(月) <input id="months" type="number"></label>
+  <label>月額リース料 <input id="fee" type="number"></label>
+  <label>銀行コード/支店コード/預金種目/口座番号 <input id="bank" placeholder="0001-001-1-1234567"></label>
+  <label>適格請求書登録番号 <input id="tnum"></label>
+  <button id="register" type="button">登録</button>
+ </form>
+ <div id="result"></div>
+ <table id="log"><thead><tr><th>基幹登録番号</th><th>申込番号</th><th>顧客名</th><th>登録時刻</th></tr></thead><tbody></tbody></table>
+</div>
+<script>
+ let seq = 0;
+ try { seq = Number(localStorage.getItem("kikanSeq") || "0"); } catch (e) { seq = 0; }
+ function register(){
+  const appNo = document.getElementById("appNo").value.trim();
+  const name = document.getElementById("custName").value.trim();
+  const price = Number(document.getElementById("price").value);
+  const res = document.getElementById("result");
+  if(!appNo || !name || !(price > 0)){ res.textContent = "エラー: 必須項目が未入力または不正です"; res.dataset.status="NG"; res.dataset.regno=""; return; }
+  seq += 1;
+  try { localStorage.setItem("kikanSeq", String(seq)); } catch (e) {}
+  const regNo = "K2026-" + String(seq).padStart(6,"0");
+  const now = new Date();
+  const ts = now.getFullYear()+"/"+String(now.getMonth()+1).padStart(2,"0")+"/"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  res.textContent = "登録完了: 基幹登録番号 " + regNo;
+  res.dataset.status = "OK"; res.dataset.regno = regNo; res.dataset.at = ts;
+  const tr = document.createElement("tr");
+  tr.innerHTML = "<td>"+regNo+"</td><td>"+appNo+"</td><td>"+name+"</td><td>"+ts+"</td>";
+  document.querySelector("#log tbody").prepend(tr);
+  document.getElementById("f").reset();
+ }
+ document.getElementById("register").addEventListener("click", register);
+</script>
+</body>
+</html>

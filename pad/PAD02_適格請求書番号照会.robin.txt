@@ -1,0 +1,25 @@
+/# PAD02 適格請求書発行事業者 登録番号の照会(国税庁 公表システム Web-API)
+   役割: Office Script 07(mode=list)が返した「10件ずつカンマ区切り」の配列を受け取り、Web-API を呼んで応答JSONを配列で返す。
+        Office Scripts は Power Automate 実行時に fetch が使えないため、外部照会を PAD 側で肩代わりする構成。
+        クラウドフローの HTTP アクション(Premium)を使わずに済む点がこの方式の利点。
+   前提: 公表システムのアプリケーションID(13桁)を取得済み(届出後 約1〜1.5か月・無料)。
+        1リクエスト最大10件、短時間の大量アクセス禁止(利用規約)。ここでは各呼び出しの間に 1 秒待つ。
+   入力変数: BatchesJson (テキスト) 例 ["T1000000007919,T1000000015838", "T..."]
+             AppId (テキスト・機密としてマーク) … アプリケーションID
+   出力変数: ResponsesJson (テキスト) … API応答(JSON)を要素とする配列の JSON 文字列
+   出典: https://www.invoice-kohyo.nta.go.jp/web-api/index.html (仕様書: 登録番号指定 /1/num, type=21 が JSON) #/
+Variables.ConvertJsonToCustomObject Json: BatchesJson CustomObject=> Batches
+Variables.CreateNewList List=> Responses
+SET BaseUrl TO $'''https://web-api.invoice-kohyo.nta.go.jp/1/num'''
+LOOP FOREACH Batch IN Batches
+    SET Url TO $'''%BaseUrl%?id=%AppId%&number=%Batch%&type=21&history=0'''
+    Web.InvokeWebService.InvokeWebService Url: Url Method: Web.Method.Get Accept: $'''application/json''' ContentType: $'''application/json''' ConnectionTimeout: 30 FollowRedirection: True ClearCookies: False FailOnErrorStatus: False EncodeRequestBody: True UserAgent: $'''PAD-InvoiceCheck/1.0''' Encoding: Web.Encoding.AutoDetect AcceptUntrustedCertificates: False ResponseHeaders=> ResponseHeaders Response=> Response StatusCode=> StatusCode
+    IF StatusCode = 200 THEN
+        Variables.ConvertJsonToCustomObject Json: Response CustomObject=> ResponseObject
+        Variables.AddItemToList Item: ResponseObject List: Responses
+    ELSE
+        Logging.LogMessage Message: $'''Web-API 応答異常 status=%StatusCode% batch=%Batch%''' LogLevel: Logging.LogLevel.WarningLevel
+    END
+    WAIT 1
+END
+Variables.ConvertCustomObjectToJson CustomObject: Responses Json=> ResponsesJson

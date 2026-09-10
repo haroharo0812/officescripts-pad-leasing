@@ -1,0 +1,255 @@
+### Excel
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Excel.Actions ) | AssemblyFileVersionAttribute(1.13.0.0 ) | AssemblyInformationalVersionAttribute(1.13.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Excel ) | InternalsVisibleToAttribute(Microsoft.Flow.RPA.Desktop.Modules.Excel.Actions.Tests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100b5fc90e7027f67871e773a8fde8938c81dd402ba65b9201d60593e96c492651e889cc13f1415ebb53fac1131ae0bd333c5ee6021672d9718ea31a8aebd0da0072f25d87dba6fc90ffd598ed4da35e44c398c454307e8e33b8426143daec9f596836f97c8f74750e5975c64e2189f45def46b2a2b1247adc3652bf5c308055da9 )
+ENUM AppendMode : ActiveSheet,NamedCell
+ENUM AutoFillCellsMode : NamedCells,CellCoordinates
+ENUM ClearFilterMode : ActiveSheet,Table
+ENUM CloseExcelMode : DoNotSave,Save,SaveAs
+ENUM ColorMode : Name,HexValue
+ENUM DeleteCellsMode : SingleCell,RangeOfCells
+ENUM EmptyCellsOperation : FirstEmptyCell,FirstEmptyCellInColumn,FirstEmptyCellInRow,AllEmptyCells
+ENUM EmptyCellsSearchDirection : Rows,Columns
+ENUM ExcelFormat : FromExtension,OpenXmlWorkbook,OpenXmlWorkbookMacroEnabled,Excel8,WebPage,Template,TemplateMacroEnabled,Template8,Text,UnicodeText,TextMacintosh,TextDOS,XMLSpreadsheet,Excel595,CSV,DIF,SYLK,ExcelAddIn,Excel972003AddIn,StrictOpenXmlWorkbook,OpenDocumentSpreadsheet,XmlData,ExcelBinaryWorkbook
+ENUM XlYesNoGuess : xlGuess,xlYes,xlNo
+ENUM XlSortOrder : xlAscending,xlDescending
+ENUM XlSortOn : SortOnValues,SortOnCellColor,SortOnFontColor,SortOnIcon
+ENUM XlSortDataOption : xlSortNormal,xlSortTextAsNumbers
+ENUM XlAutoFilterOperator : xlAnd,xlOr,xlTop10Items,xlBottom10Items,xlTop10Percent,xlBottom10Percent,xlFilterValues,xlFilterCellColor,xlFilterFontColor,xlFilterIcon,xlFilterDynamic
+ENUM FilterConditionOperator : None,Equal,GreaterThan,GreaterThanOrEqual,LessThan,LessThanOrEqual,NotEqual,IsEmpty,IsNotEmpty,StartsWith,EndsWith,Contains,NotStartsWith,NotEndsWith,NotContains
+ENUM FilterLogicalOperator : IsOr,IsAnd
+ENUM FilterMode : ActiveSheet,Table,Range
+ENUM FilterRangeMode : NamedCell,Coordinates
+ENUM FindAndReplaceMode : Find,FindAndReplace
+ENUM FindWorksheetBy : Index,Name
+ENUM GetCellContentsMode : TypedValues,PlainText,FormattedTextValues
+ENUM GetEmptyCellsRangeMode : NamedCell,Coordinates
+ENUM HorizontalDirection : Left,Right
+ENUM LaunchExcelMode : NewDocument,StoredDocument
+ENUM LookAt : Whole,Part
+ENUM LookupMode : NamedCells,CellCoordinates
+ENUM ReadCellFormulaMode : CellCoordinates,NamedCell
+ENUM ReadExcelCellsMode : SingleCell,RangeOfCells,Selection,AllCells,NamedCells
+ENUM ResizeTarget : Column,Row
+ENUM ResizeType : Autofit,CustomSize
+ENUM SaveExcelMode : Save,SaveAs
+ENUM SearchDirection : Next,Previous
+ENUM SearchOrder : Rows,Columns
+ENUM SelectionRange : Single,Range,AllAvailable
+ENUM SetColorMode : SingleCell,CellCoordinates,NamedCell
+ENUM ShiftCellsDirection : Left,Up
+ENUM SortMode : Sheet,Table,Range
+ENUM SortRangeMode : NamedCell,Coordinates
+ENUM SpecifyCellsActivationMode : Absolute,Relative,NamedCells
+ENUM SpecifyCellsClearMode : Absolute,Relative,NamedCells,SingleCell
+ENUM SpecifyCellsSelectionMode : Absolute,Relative,NamedCells
+ENUM TwoDimensionalDirection : Left,Right,Above,Below
+ENUM VerticalDirection : Above,Below
+ENUM WorksheetPosition : First,Last
+ENUM WriteExcelMode : SpecifiedCell,ActiveCell,NamedCells
+ENUM LeiCheckpointsEnum : None,TryLaunchExcel,TryGetWorkbooks,TryOpenFilepathSpecified,TryAddAnEmptyWorkbook,TryGetActiveWorkbook
+### File
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(1132a5af-de54-41ff-9842-f07915965d9d ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.File.Actions ) | AssemblyFileVersionAttribute(1.4.0.0 ) | AssemblyInformationalVersionAttribute(1.4.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(File )
+ENUM AddTextPosition : AfterName,BeforeName
+ENUM AllEncodings : Default,UTF8,Unicode,BigEndianUnicode,UTF8NoBOM,UnicodeNoBOM,ASCII
+ENUM CSVEncoding : SystemDefault,UTF8,Unicode,BigEndianUnicode,UTF8NoBOM,UnicodeNoBOM,ASCII
+ENUM DateTimeToAdd : Current,CreationTime,LastAccessed,LastModified
+ENUM FileEncoding : DefaultEncoding,UTF8,Unicode,BigEndianUnicode,UTF8NoBOM,UnicodeNoBOM,ANSI
+ENUM IfExists : DoNothing,Overwrite
+ENUM IfFile : Exists,DoesNotExist
+ENUM IfFileExists : Overwrite,Append
+ENUM ReadTextAs : SingleTextValue,List
+ENUM RenameScheme : SetNewName,AddText,RemoveText,ReplaceText,ChangeExtension,AddDateTime,MakeSequential
+ENUM Separator : Nothing,Space,Dash,Period,Underscore
+ENUM TextFileEncoding : DefaultEncoding,UTF8,Unicode,BigEndianUnicode,ANSI
+ENUM WaitForFile : ToBeCreated,ToBeDeleted
+### Folder
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(9bb13470-b13e-4029-98e9-63f850dcddbd ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Folder.Actions ) | AssemblyFileVersionAttribute(1.0.0.0 ) | AssemblyInformationalVersionAttribute(1.0.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Folder )
+ENUM IfExists : DoNothing,Overwrite
+ENUM IfFolder : Exists,DoesNotExist
+ENUM SortBy : NoSort,FullName,RootPath,Directory,Name,NameWithoutExtension,Extension,Size,CreationTime,LastAccessed,LastModified,IsHidden,IsSystem,IsReadOnly,IsArchive,Exists
+ENUM SpecialFolder : Programs,Personal,Favorites,Startup,Recent,SendTo,StartMenu,MyMusic,DesktopDirectory,Templates,ApplicationData,LocalApplicationData,InternetCache,Cookies,History,CommonApplicationData,System,ProgramFiles,MyPictures,CommonProgramFiles
+### Web
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(c4dc9352-f2e1-4c92-9d50-10b0c66ad5b7 ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Web.Actions ) | AssemblyFileVersionAttribute(1.4.0.0 ) | AssemblyInformationalVersionAttribute(1.4.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Web )
+ENUM DownloadMethod : Get,Post
+ENUM Encoding : AutoDetect,IBM037,IBM437,IBM500,ASMO_708,DOS_720,ibm737,ibm775,ibm850,ibm852,IBM855,ibm857,IBM00858,IBM860,ibm861,DOS_862,IBM863,IBM864,IBM865,cp866,ibm869,IBM870,windows_874,cp875,shift_jis,gb2312,ks_c_5601_1987,big5,IBM1026,IBM01047,IBM01140,IBM01141,IBM01142,IBM01143,IBM01144,IBM01145,IBM01146,IBM01147,IBM01148,IBM01149,utf_16,utf_16BE,windows_1250,windows_1251,Windows_1252,windows_1253,windows_1254,windows_1255,windows_1256,windows_1257,windows_1258,Johab,macintosh,x_mac_japanese,x_mac_chinesetrad,x_mac_korean,x_mac_arabic,x_mac_hebrew,x_mac_greek,x_mac_cyrillic,x_mac_chinesesimp,x_mac_romanian,x_mac_ukrainian,x_mac_thai,x_mac_ce,x_mac_icelandic,x_mac_turkish,x_mac_croatian,utf_32,utf_32BE,x_Chinese_CNS,x_cp20001,x_Chinese_Eten,x_cp20003,x_cp20004,x_cp20005,x_IA5,x_IA5_German,x_IA5_Swedish,x_IA5_Norwegian,us_ascii,x_cp20261,x_cp20269,IBM273,IBM277,IBM278,IBM280,IBM284,IBM285,IBM290,IBM297,IBM420,IBM423,IBM424,x_EBCDIC_KoreanExtended,IBM_Thai,koi8_r,IBM871,IBM880,IBM905,IBM00924,EUC_JP_20932,x_cp20936,x_cp20949,cp1025,koi8_u,iso_8859_1,iso_8859_2,iso_8859_3,iso_8859_4,iso_8859_5,iso_8859_6,iso_8859_7,iso_8859_8,iso_8859_9,iso_8859_13,iso_8859_15,x_Europa,iso_8859_8_i,iso_2022_jp_50220,csISO2022JP,iso_2022_jp_50222,iso_2022_kr,x_cp50227,euc_jp_51932,EUC_CN,euc_kr,hz_gb_2312,GB18030,x_iscii_de,x_iscii_be,x_iscii_ta,x_iscii_te,x_iscii_as,x_iscii_or,x_iscii_ka,x_iscii_ma,x_iscii_gu,x_iscii_pa,utf_7,utf_8
+ENUM FileName : KeepOriginal,SpecifyFullPath
+ENUM Method : Get,Post,Connect,Head,Put,Delete,Options,Trace,Patch
+ENUM SaveResponse : ToVariable,ToFile
+ENUM UploadType : FilePath,Binary
+### System
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(cead0909-6968-46ac-9cc3-3c5d5bbe44ca ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.System.Actions ) | AssemblyFileVersionAttribute(1.7.0.0 ) | AssemblyInformationalVersionAttribute(1.7.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(System ) | InternalsVisibleToAttribute(Microsoft.Flow.RPA.Desktop.Robin.DotNetEngine.Tests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100b5fc90e7027f67871e773a8fde8938c81dd402ba65b9201d60593e96c492651e889cc13f1415ebb53fac1131ae0bd333c5ee6021672d9718ea31a8aebd0da0072f25d87dba6fc90ffd598ed4da35e44c398c454307e8e33b8426143daec9f596836f97c8f74750e5975c64e2189f45def46b2a2b1247adc3652bf5c308055da9 ) | InternalsVisibleToAttribute(Microsoft.Flow.RPA.Desktop.PythonAgent.Tests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100b5fc90e7027f67871e773a8fde8938c81dd402ba65b9201d60593e96c492651e889cc13f1415ebb53fac1131ae0bd333c5ee6021672d9718ea31a8aebd0da0072f25d87dba6fc90ffd598ed4da35e44c398c454307e8e33b8426143daec9f596836f97c8f74750e5975c64e2189f45def46b2a2b1247adc3652bf5c308055da9 )
+SPECIAL ControlScreenSaver : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=15),IconAttribute(Code=ED26)
+SPECIAL EmptyRecycleBin : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=13),IconAttribute(Code=EF88)
+SPECIAL GetDefaultPrinter : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=7),IconAttribute(Code=E749),ThrowsAttribute()
+SPECIAL GetScreenResolution : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=22),IconAttribute(Code=E8FC),ThrowsAttribute()
+SPECIAL LockWorkstation : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=11),IconAttribute(Code=E72E),ThrowsAttribute(),ThrowsAttribute()
+SPECIAL PlaySoundBase : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Id=PlaySound,Order=12),IconAttribute(Code=F021),ThrowsAttribute(),ThrowsAttribute()
+SPECIAL PrintDocument : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=6),IconAttribute(Code=E749),ThrowsAttribute(),ThrowsAttribute(),ThrowsAttribute()
+SPECIAL RunDosCommandAction : VirtualModuleAttribute(Name=Scripting),ActionAttribute(Id=RunDOSCommand,Order=2),IconAttribute(Code=E756),GroupAttribute(IsDefault=True,Name=General,Order=1),GroupAttribute(Name=Advanced,Order=2),ThrowsAttribute(),ThrowsAttribute()
+SPECIAL RunDotNetScript : VirtualModuleAttribute(Name=Scripting),ActionAttribute(Order=31),IconAttribute(Code=F1FD),SupportsCustomSummaryAttribute(ResourceKey=ScriptDescription),ThrowsAttribute(),DynamicArgumentsLogSizeAttribute(DynamicOutputsMaxLogCharacters=10000)
+SPECIAL RunJavascript : VirtualModuleAttribute(Name=Scripting),ActionAttribute(Order=20),IconAttribute(Code=EBF0),GroupAttribute(IsDefault=True,Name=General,Order=1),ThrowsAttribute()
+SPECIAL RunPowershellScript : VirtualModuleAttribute(Name=Scripting),ActionAttribute(Order=21),IconAttribute(Code=F1FD),GroupAttribute(IsDefault=True,Name=General,Order=1),ThrowsAttribute(),ThrowsAttribute()
+SPECIAL RunPythonScript : VirtualModuleAttribute(Name=Scripting),ActionAttribute(Order=24),IconAttribute(Code=F2F9),GroupAttribute(IsDefault=True,Name=General,Order=1),GroupAttribute(Name=Advanced,Order=2),ThrowsAttribute(),ThrowsAttribute()
+SPECIAL RunVBScript : VirtualModuleAttribute(Name=Scripting),ActionAttribute(Order=3),IconAttribute(Code=F075),GroupAttribute(IsDefault=True,Name=General,Order=1),ThrowsAttribute()
+SPECIAL SetDefaultPrinter : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=8),IconAttribute(Code=E749),ThrowsAttribute()
+SPECIAL SetScreenResolution : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=23),IconAttribute(Code=E8FC),ThrowsAttribute()
+SPECIAL ShowDesktop : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Order=10),IconAttribute(Code=E341)
+SPECIAL TakeScreenshotBase : VirtualModuleAttribute(Name=Workstation),ActionAttribute(Id=TakeScreenshot,Order=14),IconAttribute(Code=E722),ThrowsAttribute(),ThrowsAttribute(),ThrowsAttribute(),ThrowsAttribute()
+ENUM ParseArgumentResultType : Success,Error
+ENUM DesktopOperation : Show,Hide
+ENUM DotNetActionLanguageType : CSharp,VisualBasic
+ENUM EnvironmentVariableType : User,System
+ENUM IfProcess : IsRunning,IsNotRunning
+ENUM ImageFormat : Bmp,Gif,Jpg,Png,Tiff
+ENUM PlaySoundFrom : System,File
+ENUM PythonEngine : IronPython2,IronPython3,CPython
+ENUM ScreenCaptureOption : AllScreens,PrimaryScreen,SelectScreen,ForegroundWindow
+ENUM ScreenSaverAction : Enable,Disabled,Start,Stop
+ENUM ShutdownOption : Shutdown,Restart,Suspend,Hibernate
+ENUM SpecifyProcessBy : Id,Name
+ENUM StoreScreenshotInto : Clipboard,File
+ENUM SystemSound : Asterisk,Beep,Exclamation,Hand,Question
+ENUM WaitForApplication : DoNotWait,WaitToLoad,WaitToComplete
+ENUM WaitForProcess : Start,Stop
+### Variables
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(b9731b41-1867-44b9-ac48-93a5dfb50c6c ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Variables.Actions ) | AssemblyFileVersionAttribute(1.5.0.0 ) | AssemblyInformationalVersionAttribute(1.5.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Variables ) | InternalsVisibleToAttribute(Microsoft.Flow.RPA.Desktop.Modules.Variables.Actions.Tests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100b5fc90e7027f67871e773a8fde8938c81dd402ba65b9201d60593e96c492651e889cc13f1415ebb53fac1131ae0bd333c5ee6021672d9718ea31a8aebd0da0072f25d87dba6fc90ffd598ed4da35e44c398c454307e8e33b8426143daec9f596836f97c8f74750e5975c64e2189f45def46b2a2b1247adc3652bf5c308055da9 )
+ENUM AddColumnMode : LastColumn,BeforeColumnIndex
+ENUM AddRowMode : BeforeRowIndex,EndOfDataTable
+ENUM ColumnSpecifier : Name,Index
+ENUM FilterConditionOperator : Equal,NotEqual,GreaterThan,GreaterThanOrEqual,LessThan,LessThanOrEqual,IsEmpty,IsNotEmpty,IsBlank,IsNotBlank,StartsWith,EndsWith,Contains,NotContains,NotStartsWith,NotEndsWith
+ENUM FilterLogicalOperator : Or,And
+ENUM FindOrReplaceDataTableSearchArea : Everywhere,OnColumn
+ENUM FindOrReplaceDataTableSearchMode : Find,FindAndReplace
+ENUM JoinComparisonOperator : Equal,NotEqual,GreaterThan,GreaterThanOrEqual,LessThan,LessThanOrEqual
+ENUM JoinOperationType : Inner,Left,Full
+ENUM MergeMode : AddExtraColumns,IgnoreExtraColumns,ErrorOnExtraColumns
+ENUM RemoveItemFromListMode : ByIndex,ByValue
+ENUM SortDirection : Ascending,Descending
+ENUM TruncateOperation : GetIntegerPart,GetDecimalPart,RoundAtNthDecimalDigits
+### Text
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(f586c875-01a7-449d-ae81-0708fbd71f33 ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Text.Actions ) | AssemblyFileVersionAttribute(1.4.0.0 ) | AssemblyInformationalVersionAttribute(1.4.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Text )
+ENUM CaseOption : UpperCase,LowerCase,TitleCase,SentenceCase
+ENUM CropTextMode : GetTextBeforeFlag,GetTextAfterFlag,GetTextBetweenFlags
+ENUM DateTimeConversionFormat : Standard,Custom
+ENUM JoinTextDelimiter : None,Standard,Custom
+ENUM PadPosition : Left,Right
+ENUM RecognizerLanguage : English,Chinese,Spanish,SpanishMexican,Portuguese,French,German,Italian,Japanese,Dutch,Korean,Swedish,Turkish,Hindi
+ENUM RecognizerMode : DateTime,Dimension,Temperature,Currency,NumberRange,Number,Ordinal,Percentage,PhoneNumber,Email,IpAddress,Mention,Hashtag,Url,Guid,QuotedText
+ENUM SplitTextDelimiter : Standard,Custom,NumberOfCharacters
+ENUM StandardDelimiter : Space,Tab,NewLine
+ENUM SubtextLength : EndOfText,NumberOfChars
+ENUM SubtextStartIndex : StartOfText,CharacterPosition
+ENUM TextComparisonType : CultureSensitive,Ordinal
+ENUM TrimOption : FromStart,ToEnd,Both
+ENUM WellKnownDateTimeFormat : ShortDate,LongDate,ShortTime,LongTime,FullDateTimeShortTime,FullDateTimeLongTime,GeneralDateTimeShortTime,GeneralDateTimeLongTime,SortableDateTime
+### DateTime
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(927a4b43-0fef-4f6b-a8ee-4ccead49014a ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.DateTime.Actions ) | AssemblyFileVersionAttribute(1.2.0.0 ) | AssemblyInformationalVersionAttribute(1.2.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(DateTime )
+ENUM DateTimeFormat : DateAndTime,DateOnly
+ENUM DifferenceTimeUnit : Seconds,Minutes,Hours,Days
+ENUM InputType : Offset,Windows
+ENUM TimeUnit : Seconds,Minutes,Hours,Days,Months,Years
+ENUM TimeZoneLocation : DatelineStandardTime,UTC11,AleutianStandardTime,HawaiianStandardTime,MarquesasStandardTime,AlaskanStandardTime,UTC09,PacificStandardTimeMexico,UTC08,PacificStandardTime,USMountainStandardTime,MountainStandardTimeMexico,MountainStandardTime,YukonStandardTime,CentralAmericaStandardTime,CentralStandardTime,EasterIslandStandardTime,CentralStandardTimeMexico,CanadaCentralStandardTime,SAPacificStandardTime,EasternStandardTimeMexico,EasternStandardTime,HaitiStandardTime,CubaStandardTime,USEasternStandardTime,TurksAndCaicosStandardTime,ParaguayStandardTime,AtlanticStandardTime,VenezuelaStandardTime,CentralBrazilianStandardTime,SAWesternStandardTime,PacificSAStandardTime,NewfoundlandStandardTime,TocantinsStandardTime,ESouthAmericaStandardTime,SAEasternStandardTime,ArgentinaStandardTime,GreenlandStandardTime,MontevideoStandardTime,MagallanesStandardTime,SaintPierreStandardTime,BahiaStandardTime,UTC02,MidAtlanticStandardTime,AzoresStandardTime,CapeVerdeStandardTime,UTC,GMTStandardTime,GreenwichStandardTime,SaoTomeStandardTime,MoroccoStandardTime,WEuropeStandardTime,CentralEuropeStandardTime,RomanceStandardTime,CentralEuropeanStandardTime,WCentralAfricaStandardTime,GTBStandardTime,MiddleEastStandardTime,EgyptStandardTime,EEuropeStandardTime,SyriaStandardTime,WestBankStandardTime,SouthAfricaStandardTime,FLEStandardTime,IsraelStandardTime,SouthSudanStandardTime,KaliningradStandardTime,SudanStandardTime,LibyaStandardTime,NamibiaStandardTime,JordanStandardTime,ArabicStandardTime,TurkeyStandardTime,ArabStandardTime,BelarusStandardTime,RussianStandardTime,EAfricaStandardTime,VolgogradStandardTime,IranStandardTime,ArabianStandardTime,AstrakhanStandardTime,AzerbaijanStandardTime,RussiaTimeZone3,MauritiusStandardTime,SaratovStandardTime,GeorgianStandardTime,CaucasusStandardTime,AfghanistanStandardTime,WestAsiaStandardTime,EkaterinburgStandardTime,PakistanStandardTime,QyzylordaStandardTime,IndiaStandardTime,SriLankaStandardTime,NepalStandardTime,BangladeshStandardTime,CentralAsiaStandardTime,OmskStandardTime,MyanmarStandardTime,SEAsiaStandardTime,AltaiStandardTime,WMongoliaStandardTime,NorthAsiaStandardTime,NCentralAsiaStandardTime,TomskStandardTime,ChinaStandardTime,NorthAsiaEastStandardTime,SingaporeStandardTime,WAustraliaStandardTime,TaipeiStandardTime,UlaanbaatarStandardTime,AusCentralWStandardTime,TransbaikalStandardTime,TokyoStandardTime,NorthKoreaStandardTime,KoreaStandardTime,YakutskStandardTime,CenAustraliaStandardTime,AUSCentralStandardTime,EAustraliaStandardTime,AUSEasternStandardTime,WestPacificStandardTime,TasmaniaStandardTime,VladivostokStandardTime,LordHoweStandardTime,BougainvilleStandardTime,RussiaTimeZone10,MagadanStandardTime,NorfolkStandardTime,SakhalinStandardTime,CentralPacificStandardTime,RussiaTimeZone11,NewZealandStandardTime,UTC12,FijiStandardTime,KamchatkaStandardTime,ChathamIslandsStandardTime,UTC13,TongaStandardTime,SamoaStandardTime,LineIslandsStandardTime
+ENUM TimeZoneMode : System,Specific,Windows,Custom
+ENUM ZoneLocation : EuropeAndorra,AsiaDubai,AsiaKabul,AmericaAntigua,AmericaAnguilla,EuropeTirane,AsiaYerevan,AfricaLuanda,AntarcticaMcMurdo,AntarcticaCasey,AntarcticaDavis,AntarcticaDumontDUrville,AntarcticaMawson,AntarcticaPalmer,AntarcticaRothera,AntarcticaSyowa,AntarcticaTroll,AntarcticaVostok,AmericaArgentinaBuenos_Aires,AmericaArgentinaCordoba,AmericaArgentinaSalta,AmericaArgentinaJujuy,AmericaArgentinaTucuman,AmericaArgentinaCatamarca,AmericaArgentinaLa_Rioja,AmericaArgentinaSan_Juan,AmericaArgentinaMendoza,AmericaArgentinaSan_Luis,AmericaArgentinaRio_Gallegos,AmericaArgentinaUshuaia,PacificPago_Pago,EuropeVienna,AustraliaLord_Howe,AntarcticaMacquarie,AustraliaHobart,AustraliaCurrie,AustraliaMelbourne,AustraliaSydney,AustraliaBroken_Hill,AustraliaBrisbane,AustraliaLindeman,AustraliaAdelaide,AustraliaDarwin,AustraliaPerth,AustraliaEucla,AmericaAruba,EuropeMariehamn,AsiaBaku,EuropeSarajevo,AmericaBarbados,AsiaDhaka,EuropeBrussels,AfricaOuagadougou,EuropeSofia,AsiaBahrain,AfricaBujumbura,AfricaPortoNovo,AmericaSt_Barthelemy,AtlanticBermuda,AsiaBrunei,AmericaLa_Paz,AmericaKralendijk,AmericaNoronha,AmericaBelem,AmericaFortaleza,AmericaRecife,AmericaAraguaina,AmericaMaceio,AmericaBahia,AmericaSao_Paulo,AmericaCampo_Grande,AmericaCuiaba,AmericaSantarem,AmericaPorto_Velho,AmericaBoa_Vista,AmericaManaus,AmericaEirunepe,AmericaRio_Branco,AmericaNassau,AsiaThimphu,AfricaGaborone,EuropeMinsk,AmericaBelize,AmericaSt_Johns,AmericaHalifax,AmericaGlace_Bay,AmericaMoncton,AmericaGoose_Bay,AmericaBlancSablon,AmericaToronto,AmericaNipigon,AmericaThunder_Bay,AmericaIqaluit,AmericaPangnirtung,AmericaAtikokan,AmericaWinnipeg,AmericaRainy_River,AmericaResolute,AmericaRankin_Inlet,AmericaRegina,AmericaSwift_Current,AmericaEdmonton,AmericaCambridge_Bay,AmericaYellowknife,AmericaInuvik,AmericaCreston,AmericaDawson_Creek,AmericaFort_Nelson,AmericaVancouver,AmericaWhitehorse,AmericaDawson,IndianCocos,AfricaKinshasa,AfricaLubumbashi,AfricaBangui,AfricaBrazzaville,EuropeZurich,AfricaAbidjan,PacificRarotonga,AmericaSantiago,AmericaPunta_Arenas,PacificEaster,AfricaDouala,AsiaShanghai,AsiaUrumqi,AmericaBogota,AmericaCosta_Rica,AmericaHavana,AtlanticCape_Verde,AmericaCuracao,IndianChristmas,AsiaNicosia,AsiaFamagusta,EuropePrague,EuropeBerlin,EuropeBusingen,AfricaDjibouti,EuropeCopenhagen,AmericaDominica,AmericaSanto_Domingo,AfricaAlgiers,AmericaGuayaquil,PacificGalapagos,EuropeTallinn,AfricaCairo,AfricaEl_Aaiun,AfricaAsmara,EuropeMadrid,AfricaCeuta,AtlanticCanary,AfricaAddis_Ababa,EuropeHelsinki,PacificFiji,AtlanticStanley,PacificChuuk,PacificPohnpei,PacificKosrae,AtlanticFaroe,EuropeParis,AfricaLibreville,EuropeLondon,AmericaGrenada,AsiaTbilisi,AmericaCayenne,EuropeGuernsey,AfricaAccra,EuropeGibraltar,AmericaGodthab,AmericaDanmarkshavn,AmericaScoresbysund,AmericaThule,AfricaBanjul,AfricaConakry,AmericaGuadeloupe,AfricaMalabo,EuropeAthens,AtlanticSouth_Georgia,AmericaGuatemala,PacificGuam,AfricaBissau,AmericaGuyana,AsiaHong_Kong,AmericaTegucigalpa,EuropeZagreb,AmericaPortauPrince,EuropeBudapest,AsiaJakarta,AsiaPontianak,AsiaMakassar,AsiaJayapura,EuropeDublin,AsiaJerusalem,EuropeIsle_of_Man,AsiaKolkata,IndianChagos,AsiaBaghdad,AsiaTehran,AtlanticReykjavik,EuropeRome,EuropeJersey,AmericaJamaica,AsiaAmman,AsiaTokyo,AfricaNairobi,AsiaBishkek,AsiaPhnom_Penh,PacificTarawa,PacificEnderbury,PacificKiritimati,IndianComoro,AmericaSt_Kitts,AsiaPyongyang,AsiaSeoul,AsiaKuwait,AmericaCayman,AsiaAlmaty,AsiaQyzylorda,AsiaAqtobe,AsiaAqtau,AsiaAtyrau,AsiaOral,AsiaVientiane,AsiaBeirut,AmericaSt_Lucia,EuropeVaduz,AsiaColombo,AfricaMonrovia,AfricaMaseru,EuropeVilnius,EuropeLuxembourg,EuropeRiga,AfricaTripoli,AfricaCasablanca,EuropeMonaco,EuropeChisinau,EuropePodgorica,AmericaMarigot,IndianAntananarivo,PacificMajuro,PacificKwajalein,EuropeSkopje,AfricaBamako,AsiaYangon,AsiaUlaanbaatar,AsiaHovd,AsiaChoibalsan,AsiaMacau,PacificSaipan,AmericaMartinique,AfricaNouakchott,AmericaMontserrat,EuropeMalta,IndianMauritius,IndianMaldives,AfricaBlantyre,AmericaMexico_City,AmericaCancun,AmericaMerida,AmericaMonterrey,AmericaMatamoros,AmericaMazatlan,AmericaChihuahua,AmericaOjinaga,AmericaHermosillo,AmericaTijuana,AmericaBahia_Banderas,AsiaKuala_Lumpur,AsiaKuching,AfricaMaputo,AfricaWindhoek,PacificNoumea,AfricaNiamey,PacificNorfolk,AfricaLagos,AmericaManagua,EuropeAmsterdam,EuropeOslo,AsiaKathmandu,PacificNauru,PacificNiue,PacificAuckland,PacificChatham,AsiaMuscat,AmericaPanama,AmericaLima,PacificTahiti,PacificMarquesas,PacificGambier,PacificPort_Moresby,PacificBougainville,AsiaManila,AsiaKarachi,EuropeWarsaw,AmericaMiquelon,PacificPitcairn,AmericaPuerto_Rico,AsiaGaza,AsiaHebron,EuropeLisbon,AtlanticMadeira,AtlanticAzores,PacificPalau,AmericaAsuncion,AsiaQatar,IndianReunion,EuropeBucharest,EuropeBelgrade,EuropeKaliningrad,EuropeMoscow,EuropeSimferopol,EuropeVolgograd,EuropeKirov,EuropeAstrakhan,EuropeSaratov,EuropeUlyanovsk,EuropeSamara,AsiaYekaterinburg,AsiaOmsk,AsiaNovosibirsk,AsiaBarnaul,AsiaTomsk,AsiaNovokuznetsk,AsiaKrasnoyarsk,AsiaIrkutsk,AsiaChita,AsiaYakutsk,AsiaKhandyga,AsiaVladivostok,AsiaUstNera,AsiaMagadan,AsiaSakhalin,AsiaSrednekolymsk,AsiaKamchatka,AsiaAnadyr,AfricaKigali,AsiaRiyadh,PacificGuadalcanal,IndianMahe,AfricaKhartoum,EuropeStockholm,AsiaSingapore,AtlanticSt_Helena,EuropeLjubljana,ArcticLongyearbyen,EuropeBratislava,AfricaFreetown,EuropeSan_Marino,AfricaDakar,AfricaMogadishu,AmericaParamaribo,AfricaJuba,AfricaSao_Tome,AmericaEl_Salvador,AmericaLower_Princes,AsiaDamascus,AfricaMbabane,AmericaGrand_Turk,AfricaNdjamena,IndianKerguelen,AfricaLome,AsiaBangkok,AsiaDushanbe,PacificFakaofo,AsiaDili,AsiaAshgabat,AfricaTunis,PacificTongatapu,EuropeIstanbul,AmericaPort_of_Spain,PacificFunafuti,AsiaTaipei,AfricaDar_es_Salaam,EuropeKyiv,EuropeUzhgorod,EuropeZaporozhye,AfricaKampala,PacificMidway,PacificWake,AmericaNew_York,AmericaDetroit,AmericaKentuckyLouisville,AmericaKentuckyMonticello,AmericaIndianaIndianapolis,AmericaIndianaVincennes,AmericaIndianaWinamac,AmericaIndianaMarengo,AmericaIndianaPetersburg,AmericaIndianaVevay,AmericaChicago,AmericaIndianaTell_City,AmericaIndianaKnox,AmericaMenominee,AmericaNorth_DakotaCenter,AmericaNorth_DakotaNew_Salem,AmericaNorth_DakotaBeulah,AmericaDenver,AmericaBoise,AmericaPhoenix,AmericaLos_Angeles,AmericaAnchorage,AmericaJuneau,AmericaSitka,AmericaMetlakatla,AmericaYakutat,AmericaNome,AmericaAdak,PacificHonolulu,AmericaMontevideo,AsiaSamarkand,AsiaTashkent,EuropeVatican,AmericaSt_Vincent,AmericaCaracas,AmericaTortola,AmericaSt_Thomas,AsiaHo_Chi_Minh,PacificEfate,PacificWallis,PacificApia,AsiaAden,IndianMayotte,AfricaJohannesburg,AfricaLusaka,AfricaHarare
+### Display
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Display.Actions ) | AssemblyFileVersionAttribute(1.1.0.0 ) | AssemblyInformationalVersionAttribute(1.1.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Display )
+ENUM Buttons : OK,OKCancel,YesNo,YesNoCancel,AbortRetryIgnore,RetryCancel
+ENUM DateDialogFormat : DateOnly,DateAndTime
+ENUM DateDialogType : SingleDate,DateRange
+ENUM DefaultButton : Button1,Button2,Button3
+ENUM Icon : None,Information,Question,Warning,ErrorIcon
+ENUM InputType : SingleLine,Password,Multiline
+ENUM SHGSI : ICON
+ENUM SHSTOCKICONID : SIID_HELP,SIID_WARNING,SIID_INFO,SIID_ERROR
+### FlowControl
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(b7f85439-3b5f-40e5-b70a-ad4e469a61ff ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.FlowControl.Actions ) | AssemblyFileVersionAttribute(1.1.0.0 ) | AssemblyInformationalVersionAttribute(1.1.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(FlowControl )
+### PowerPlatform
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(b440f443-7ef1-4d3d-bde6-c0f5628dbccd ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.PowerPlatform.Actions ) | AssemblyFileVersionAttribute(1.0.0.0 ) | AssemblyInformationalVersionAttribute(1.0.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(PowerPlatform ) | InternalsVisibleToAttribute(Microsoft.Flow.RPA.Desktop.Modules.PowerPlatform.Actions.Tests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100b5fc90e7027f67871e773a8fde8938c81dd402ba65b9201d60593e96c492651e889cc13f1415ebb53fac1131ae0bd333c5ee6021672d9718ea31a8aebd0da0072f25d87dba6fc90ffd598ed4da35e44c398c454307e8e33b8426143daec9f596836f97c8f74750e5975c64e2189f45def46b2a2b1247adc3652bf5c308055da9 )
+ENUM PowerAppApi : AppLoaded,AppClosed,AppFailed,ReadyToHandleMessages,SendTrigger,SendTriggerResponse
+ENUM PowerAppErrorCode : PowerAppNotFound,LoadPowerAppError,InvalidPowerAppRequest,PowerAppNetworkError,PowerAppAuthenticationError,PowerAppProxyError,PowerAppCertificateError,NavigationFailed,UnexpectedNavigationError,UnknownNavigationError,UnexpectedRunSubflowError,PowerAppMessageParsingError,UnexpectedPowerAppError
+### WorkQueues
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(C4DC7BA7-BA76-45DF-8F76-5FECE08979B0 ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.WorkQueues.Actions ) | AssemblyFileVersionAttribute(1.10.0.0 ) | AssemblyInformationalVersionAttribute(1.10.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(WorkQueues ) | InternalsVisibleToAttribute(Microsoft.Flow.RPA.Desktop.Modules.WorkQueues.Actions.Tests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100b5fc90e7027f67871e773a8fde8938c81dd402ba65b9201d60593e96c492651e889cc13f1415ebb53fac1131ae0bd333c5ee6021672d9718ea31a8aebd0da0072f25d87dba6fc90ffd598ed4da35e44c398c454307e8e33b8426143daec9f596836f97c8f74750e5975c64e2189f45def46b2a2b1247adc3652bf5c308055da9 )
+ENUM WorkQueueResultCode : Success,NoMoreItemsToProcess
+ENUM WorkQueueActionErrorCode : Unknown,UnhandledError,InternalServerError,TimeoutError,FailedToRetrieveExecutionContextValue,RouteNotFound,ConnectivityForbiddenError,ThrottlingError,AuthenticationFailed,WorkQueueNotFoundError,WorkQueueIdIsNotGuid,WorkQueueItemNotFoundError,WorkQueueItemOnHoldError,WorkQueuePausedOrStoppedError,WorkQueueItemInputUpdateNotAllowed,InvalidFetchXmlQuery,WorkQueueItemInvalidSchema,DesktopFlowSolutionOutdated,FeatureDisabled,DuplicateWorkQueueItemReferenceId,InvalidDataTableSchema,InvalidDataInDataTable,WorkQueueItemListMissingRequiredColumns,WorkQueueItemProcessingHistoryUpdateNotAllowed,BatchRequestsLimitExceeded,ProxyAuthenticationError,ConnectivityError,InvalidRequestContentError,NonJsonResponse,InvalidWorkQueue,InvalidWorkQueueItem,GenericServiceError,ExpiredWorkQueueItem
+ENUM WorkQueueItemEnqueueStatus : Queued,Paused
+ENUM WorkQueueItemPriority : High,Normal,Low
+ENUM WorkQueueItemStatus : Unchanged,Processed,GenericException,ITException,BusinessException,ProcessingTimeout
+ENUM WorkQueueItemStatusExtended : Unchanged,Queued,Processing,Processed,Paused,GenericException,ITException,BusinessException,ProcessingTimeout
+### Word
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(6565e554-e8aa-4b12-a765-0c1ea5888cd8 ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Word.Actions ) | AssemblyFileVersionAttribute(1.0.0.0 ) | AssemblyInformationalVersionAttribute(1.0.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Word )
+ENUM CloseWordMode : DoNotSave,Save,SaveAs
+ENUM ImageSource : File,Clipboard
+ENUM InsertImageMode : StartOfDocument,EndOfDocument,StartOfBookmark,EndOfBookmark,StartOfText,EndOfText
+ENUM LaunchWordMode : NewDocument,StoredDocument
+ENUM ReadWordMode : WholeDocument,Page,Bookmark
+ENUM SaveWordMode : Save,SaveAs
+ENUM WordFormat : DOCX,DOCM,DOC,DOTX,DOTM,DOT,PDF,XPS,WebPageArchive,WebPage,WebPageFiltered,RTF,Text,TextLineBreaks,DOSText,DOSTextLineBreaks,UnicodeText,XML,StrictOpenXMLDocument,ODT,FromExtension
+ENUM WriteWordMode : StartOfDocument,EndOfDocument,StartOfBookmark,EndOfBookmark
+### PDF
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(fc76c74f-cccd-4109-b20e-b04a69d72dc2 ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.PDF.Actions ) | AssemblyFileVersionAttribute(1.1.0.0 ) | AssemblyInformationalVersionAttribute(1.1.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Pdf )
+ENUM BitmapFormat : Unknown,Gray,BGR,BGRx,BGRA
+ENUM FailureReason : Success,Unknown,File,Format,Password,Security,Page
+ENUM PageObjectType : Unknown,Text,Path,Image,Shading,Form
+ENUM ExtractionMode : All,Single,Range
+ENUM IfFileExists : Overwrite,DoNotModifyFiles,AddSequentialSuffix
+ENUM AnnotFlags : FPDF_ANNOT_FLAG_NONE,FPDF_ANNOT_FLAG_INVISIBLE,FPDF_ANNOT_FLAG_HIDDEN,FPDF_ANNOT_FLAG_PRINT,FPDF_ANNOT_FLAG_NOZOOM,FPDF_ANNOT_FLAG_NOROTATE,FPDF_ANNOT_FLAG_NOVIEW,FPDF_ANNOT_FLAG_READONLY,FPDF_ANNOT_FLAG_LOCKED,FPDF_ANNOT_FLAG_TOGGLENOVIEW
+ENUM FormFieldType : kUnknown,kPushButton,kCheckBox,kRadioButton,kComboBox,kListBox,kTextField,kSignature,kXFA,kXFA_CheckBox,kXFA_ComboBox,kXFA_ImageField,kXFA_ListBox,kXFA_PushButton,kXFA_Signature,kXFA_TextField
+ENUM FPDF : ANNOT,LCD_TEXT,NO_NATIVETEXT,GRAYSCALE,REVERSE_BYTE_ORDER,DEBUG_INFO,NO_CATCH,RENDER_LIMITEDIMAGECACHE,RENDER_FORCEHALFTONE,PRINTING
+ENUM FPDF_CHAR_FLAG : NORMAL,GENERATED,NONUNICODE,HYPHEN,PIECE
+ENUM FPDF_ERR : SUCCESS,UNKNOWN,FILE,FORMAT,PASSWORD,SECURITY,PAGE
+ENUM FPDF_OBJECT_TYPE : UNKNOWN,BOOLEAN,NUMBER,STRING,NAME,ARRAY,DICTIONARY,STREAM,NULLOBJ,REFERENCE
+ENUM FPDF_PAGEOBJ : UNKNOWN,TEXT,PATH,IMAGE,SHADING,FORM
+ENUM FPDF_SEGMENT : LINETO,BEZIERTO,MOVETO,UNKNOWN
+ENUM FPDF_TEXTRENDERMODE : FILL,STROKE,FILL_STROKE,INVISIBLE,FILL_CLIP,STROKE_CLIP,FILL_STROKE_CLIP,CLIP
+ENUM FPDFBitmapFormat : FPDFBitmap_Unknown,FPDFBitmap_Gray,FPDFBitmap_BGR,FPDFBitmap_BGRx,FPDFBitmap_BGRA
+ENUM FPDFDOC_AACTION : WC,WS,DS,WP,DP
+ENUM FPDFPAGE_AACTION : OPEN,CLOSE
+### Outlook
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(F1F04CAD-5391-42D7-844B-DC472F1FC7DC ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Outlook.Actions ) | AssemblyFileVersionAttribute(1.2.0.0 ) | AssemblyInformationalVersionAttribute(1.2.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Outlook )
+ENUM AttachmentsOptions : Save,DoNotSave
+ENUM MessageType : TextOnly,OutlookTemplate,OutlookMessageFormat,OutlookMessageFormatUnicode,Html,MhtFiles
+ENUM ProcessEmailOperation : Delete,Move,MarkAsUnread
+ENUM ResponseAction : Reply,ReplyAll,Forward
+ENUM RetrieveMessagesMode : All,Unread,Read
+ENUM SaveAsMode : DefaultName,CustomName
+ENUM SendEmailFrom : Account,OtherMailbox
+### UIAutomation
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(7082ca21-dfd3-4110-8f49-e710a4b67566 ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.UIAutomation.Actions ) | AssemblyFileVersionAttribute(1.11.0.0 ) | AssemblyInformationalVersionAttribute(1.11.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(UIAutomation )
+ENUM CheckboxState : Checked,Unchecked
+ENUM CheckRemoteDesktopAvailabilityMode : IsAvailable,IsNotAvailable
+ENUM ClickType : LeftClick,RightClick,DoubleClick,LeftButtonDown,LeftButtonUp,RightButtonDown,RightButtonUp,MiddleClick
+ENUM ContainsMode : ContainsElement,DoesNotContainElement,ContainsText,DoesNotContainText
+ENUM DesktopClickType : LeftClick,RightClick,DoubleClick
+ENUM DragAndDropClickType : LeftClick,RightClick
+ENUM DropDownListOperation : ClearAllOptions,SelectOptionsByName,SelectOptionsByIndex
+ENUM GetWindowMode : SpecificWindow,ForegroundWindow
+ENUM IfImageExists : Exists,DoesNotExist
+ENUM IfWindow : IsOpen,IsNotOpen,IsFocused,IsNotFocused
+ENUM ImageFormat : Bmp,Gif,Jpeg,Png,Tiff
+ENUM PopulateMouseClickType : SingleClick,DoubleClick,None
+ENUM PopulateTextMode : Replace,Append
+ENUM RectangleEdgePoint : TopLeft,TopCenter,TopRight,MiddleLeft,MiddleCenter,MiddleRight,BottomLeft,BottomCenter,BottomRight
+ENUM SaveMode : Clipboard,File
+ENUM SearchMode : Whole,Subregion
+ENUM State : Enabled,Disabled
+ENUM StoreExtractedDataIn : ExcelSpreadsheet,Variable
+ENUM TreeNodeOperation : Expand,Collapse
+ENUM Visibility : Visible,Hidden
+ENUM WaitForImage : Appear,Disappear
+ENUM WaitForWindow : Open,Close,BecomeFocused,LoseFocus
+ENUM WindowProperties : Title,Text,Bounds,ProcessName
+ENUM WindowState : Restored,Maximized,Minimized
+### WebAutomation
+ASM-ATTRS: ExtensionAttribute( ) | CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(1E308569-133F-4AA8-A6F2-734EF374A2D9 ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Web Actions that can start and manage web applications on browsers ) | AssemblyFileVersionAttribute(1.20.0.0 ) | AssemblyInformationalVersionAttribute(1.20.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(WebAutomation ) | InternalsVisibleToAttribute(Modules.WebAutomation.Actions.Tests, PublicKey=0024000004800000940000000602000000240000525341310004000001000100b5fc90e7027f67871e773a8fde8938c81dd402ba65b9201d60593e96c492651e889cc13f1415ebb53fac1131ae0bd333c5ee6021672d9718ea31a8aebd0da0072f25d87dba6fc90ffd598ed4da35e44c398c454307e8e33b8426143daec9f596836f97c8f74750e5975c64e2189f45def46b2a2b1247adc3652bf5c308055da9 )
+ENUM TableColumns : CssSelectors,Attributes,Regexes,ColumnName
+### Logging
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(3933813f-f1dc-4814-8fa2-d051cabeaaab ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Logging.Actions ) | AssemblyFileVersionAttribute(1.0.0.0 ) | AssemblyInformationalVersionAttribute(1.0.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Logging )
+ENUM LogLevel : InfoLevel,WarningLevel,ErrorLevel
+### Cryptography
+ASM-ATTRS: CompilationRelaxationsAttribute(8 ) | RuntimeCompatibilityAttribute( WrapNonExceptionThrows=True) | DebuggableAttribute(2 ) | ComVisibleAttribute(False ) | GuidAttribute(7DA7367E-09DA-497A-BBC8-101B18C6E7DC ) | TargetFrameworkAttribute(.NETFramework,Version=v4.7.2 FrameworkDisplayName=.NET Framework 4.7.2) | AssemblyCompanyAttribute(Microsoft ) | AssemblyConfigurationAttribute(Release ) | AssemblyCopyrightAttribute(© Microsoft Corporation. All rights reserved. ) | AssemblyDescriptionAttribute(Microsoft.Flow.RPA.Desktop.Modules.Cryptography.Actions ) | AssemblyFileVersionAttribute(1.2.0.0 ) | AssemblyInformationalVersionAttribute(1.2.0.0000 ) | AssemblyProductAttribute(Microsoft Flow Robotic Process Automation ) | AssemblyTitleAttribute(Cryptography )
+ENUM AESKeySize : Bits128,Bits192,Bits256
+ENUM EncryptionEncoding : DefaultEncoding,ANSI,Unicode,BigEndianUnicode,UTF8
+ENUM EncryptionHashAlgorithm : SHA1,SHA256,SHA384,SHA512
+ENUM HashAlgorithm : SHA256,SHA384,SHA512
+ENUM IfFileExists : Overwrite,DoNotModifyFiles,AddSequentialSuffix
+ENUM KeyedHashAlgorithm : HMACSHA256,HMACSHA384,HMACSHA512
+ENUM PaddingMode : None,PKCS7,Zeros,ANSIX923,ISO10126

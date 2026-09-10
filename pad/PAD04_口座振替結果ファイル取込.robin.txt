@@ -1,0 +1,36 @@
+/# PAD04 口座振替結果ファイル(銀行から取得した Shift_JIS 固定長)の取込(有人)
+   役割: 担当者がポータルからダウンロードした結果ファイル(全銀 種別91)を監視フォルダーから拾い、
+        UTF-8 に変換して SharePoint/OneDrive 同期フォルダーへ配置する。配置をトリガーにクラウドフローが
+        「ファイルの作成」トリガーで起動し、Office Script 06 を実行して消込を行う(PAD→クラウドは"ファイル経由"で疎結合)。
+   入力変数: WatchFolder (テキスト) 例 C:\Bank\Download
+             TargetFolder (テキスト) 例 C:\Users\<user>\<テナント名>\経理 - 口座振替結果   ※SharePointライブラリの同期先
+   出力変数: ProcessedCount (数値) / ProcessedFiles (テキスト)
+   備考: PAD→クラウドフロー起動の専用アクションは公式ドキュメントに無い(HTTP要求トリガーは有償)。
+        同期フォルダー経由は標準コネクタのみで成立する。 #/
+SET ProcessedCount TO 0
+SET ProcessedFiles TO $''''''
+Folder.GetFiles Folder: WatchFolder FileFilter: $'''*.txt''' IncludeSubfolders: False FailOnAccessDenied: True SortBy1: Folder.SortBy.LastModified SortDescending1: False SortBy2: Folder.SortBy.NoSort SortDescending2: False SortBy3: Folder.SortBy.NoSort SortDescending3: False Files=> Files
+LOOP FOREACH CurrentFile IN Files
+    File.ReadTextFromFile.ReadTextAsList File: CurrentFile Encoding: File.TextFileEncoding.ANSI Contents=> Lines
+    SET IsResultFile TO False
+    IF Lines.Count > 0 THEN
+        Text.GetSubtext.GetSubtext Text: Lines[0] CharacterPosition: 0 NumberOfChars: 3 Subtext=> Head
+        IF Head = $'''191''' THEN
+            SET IsResultFile TO True
+        END
+    END
+    IF IsResultFile THEN
+        DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> Now
+        Text.ConvertDateTimeToText.FromCustomDateTime DateTime: Now CustomFormat: $'''yyyyMMdd_HHmmss''' Result=> Stamp
+        SET TargetFile TO $'''%TargetFolder%\\furikae_result_%Stamp%.txt'''
+        Text.JoinText.JoinWithDelimiter List: Lines StandardDelimiter: Text.StandardDelimiter.NewLine DelimiterTimes: 1 Result=> Joined
+        File.WriteText File: TargetFile TextToWrite: Joined AppendNewLine: True IfFileExists: File.IfFileExists.Overwrite Encoding: File.FileEncoding.UTF8NoBOM
+        Folder.Create FolderPath: WatchFolder FolderName: $'''processed''' Folder=> ProcessedFolder
+        File.Move Files: CurrentFile Destination: ProcessedFolder IfFileExists: File.IfExists.Overwrite MovedFiles=> MovedFiles
+        SET ProcessedCount TO ProcessedCount + 1
+        SET ProcessedFiles TO $'''%ProcessedFiles%%TargetFile%;'''
+        Logging.LogMessage Message: $'''取込 %CurrentFile% → %TargetFile%''' LogLevel: Logging.LogLevel.InfoLevel
+    ELSE
+        Logging.LogMessage Message: $'''対象外(先頭が191でない): %CurrentFile%''' LogLevel: Logging.LogLevel.WarningLevel
+    END
+END

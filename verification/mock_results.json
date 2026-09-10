@@ -1,0 +1,147 @@
+[
+ {
+  "name": "01 申込検証: OK4件/NG4件・エラー理由",
+  "ok": true,
+  "info": {
+   "ok": 4,
+   "ng": 4
+  }
+ },
+ {
+  "name": "02 結果書き戻し: 2件更新・1件不明",
+  "ok": true,
+  "info": {
+   "updated": 2,
+   "notFound": [
+    "L9999-0000"
+   ]
+  }
+ },
+ {
+  "name": "03 市区町村別分割: 稼働のみ・合計整合",
+  "ok": true,
+  "info": {
+   "municipalities": 11,
+   "assets": 32
+  }
+ },
+ {
+  "name": "04 満了予定: 期間内のみ・残日数昇順",
+  "ok": true,
+  "info": {
+   "count": 8,
+   "first": {
+    "contractNo": "L2022-0038",
+    "customerCode": "C0002",
+    "customerName": "北海運輸",
+    "asset": "業務用厨房設備",
+    "expiryDate": "2026/10/31",
+    "daysLeft": 60,
+    "monthlyFee": 112500,
+    "kind": "OL",
+    "noticeType": "最終案内"
+   }
+  }
+ },
+ {
+  "name": "05 全銀91: 全レコード120バイト・件数金額整合・半角カナ変換",
+  "ok": true,
+  "info": {
+   "count": 32,
+   "total": 11170170
+  }
+ },
+ {
+  "name": "06 口座振替結果消込: サンプル結果ファイルと突合",
+  "ok": true,
+  "info": {
+   "records": 32,
+   "failed": [
+    "L2024-0005:資金不足",
+    "L2024-0026:預金者都合"
+   ],
+   "totalOk": 11018480
+  }
+ },
+ {
+  "name": "07 登録番号: list=10件ずつ / apply=未登録・失効判定",
+  "ok": true,
+  "info": {
+   "checked": 32,
+   "batches": 4,
+   "unregistered": 3
+  }
+ },
+ {
+  "name": "08 リース負債: 年金現価係数と一致・最終残高0",
+  "ok": true,
+  "info": {
+   "contracts": 3,
+   "totalLiability": 248698704
+  }
+ },
+ {
+  "name": "09 電帳法索引: 命名規則・禁則置換・連番・NG理由",
+  "ok": true,
+  "info": {
+   "ok": 5,
+   "ng": 2,
+   "sample": "20260805_1320000_山田製作所_請求書.pdf"
+  }
+ },
+ {
+  "name": "10 月次サマリ: 稼働件数一致・グラフ1件",
+  "ok": true,
+  "info": {
+   "activeContracts": 32,
+   "activePrice": 573300000,
+   "activeMonthlyFee": 10154700,
+   "blocks": [
+    {
+     "name": "物件区分別(稼働)",
+     "rows": 4
+    },
+    {
+     "name": "契約区分別(稼働)",
+     "rows": 2
+    },
+    {
+     "name": "状態別(全件)",
+     "rows": 3
+    }
+   ]
+  }
+ },
+ {
+  "name": "11 基幹突合: 差異4種を検出",
+  "ok": true,
+  "info": {
+   "compared": 48,
+   "diffs": 22
+  }
+ },
+ {
+  "name": "12 残高確認書: 顧客別シート・未経過リース料",
+  "ok": true,
+  "info": [
+   {
+    "code": "C0001",
+    "contracts": 3,
+    "remaining": 9891600
+   },
+   {
+    "code": "C0002",
+    "contracts": 3,
+    "remaining": 1730000
+   }
+  ]
+ },
+ {
+  "name": "13 CSV取込: クォート・CRLF・数値変換・11との連結",
+  "ok": true,
+  "info": {
+   "rows": 2,
+   "diffs": 52
+  }
+ }
+]

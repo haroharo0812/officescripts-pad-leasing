@@ -1,0 +1,36 @@
+/# PAD05 電子帳簿保存法対応: ファイルサーバー上の PDF を索引簿に基づき改名し、年\月 フォルダーへ移動する
+   役割: Office Script 09 が返した renames(from/to/folder)を受け取り、ファイル操作だけを担当する。
+        判断(3要素の妥当性)は Excel 側で済ませ、PAD は「決まった通りに動かす」だけにして保守を軽くする。
+   入力変数: RenamesJson (テキスト) … [{"from":"scan_0001.pdf","to":"20260805_1320000_山田製作所_請求書.pdf","folder":"2026\\08"}, ...]
+             SourceFolder (テキスト) 例 \\fileserver\scan\inbox
+             ArchiveRoot (テキスト) 例 \\fileserver\denshi-torihiki
+   出力変数: ResultJson (テキスト) … [{"key":"scan_0001.pdf","registeredNo":"<移動先パス>","result":"OK|NG","at":"..."}]
+             (Office Script 02 と同じ形にして台帳へ書き戻せるようにする。keyColumn=ファイル名(現) を指定)
+   無人実行可(UI操作なし)。失敗時はブロックエラーで捕捉し1件ごとに結果を残す。 #/
+Variables.ConvertJsonToCustomObject Json: RenamesJson CustomObject=> Renames
+Variables.CreateNewList List=> Results
+LOOP FOREACH Item IN Renames
+    SET Status TO $'''NG'''
+    SET Dest TO $''''''
+    BLOCK 改名と移動
+    ON BLOCK ERROR
+        Logging.LogMessage Message: $'''失敗 %Item['from']%''' LogLevel: Logging.LogLevel.ErrorLevel
+    END
+        SET SourcePath TO $'''%SourceFolder%\\%Item['from']%'''
+        SET TargetDir TO $'''%ArchiveRoot%\\%Item['folder']%'''
+        IF (File.IfFile.Exists File: SourcePath) THEN
+            Folder.Create FolderPath: ArchiveRoot FolderName: Item['folder'] Folder=> TargetFolder
+            File.RenameFiles.Rename Files: SourcePath NewName: Item['to'] KeepExtension: False IfFileExists: File.IfExists.Overwrite RenamedFiles=> RenamedFiles
+            File.Move Files: RenamedFiles Destination: TargetDir IfFileExists: File.IfExists.Overwrite MovedFiles=> MovedFiles
+            SET Dest TO MovedFiles[0].FullName
+            SET Status TO $'''OK'''
+        ELSE
+            Logging.LogMessage Message: $'''元ファイルなし %SourcePath%''' LogLevel: Logging.LogLevel.WarningLevel
+        END
+    END
+    DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> Now
+    Text.ConvertDateTimeToText.FromCustomDateTime DateTime: Now CustomFormat: $'''yyyy/MM/dd HH:mm:ss''' Result=> NowText
+    SET ResultItem TO { 'key': Item['from'], 'registeredNo': Dest, 'result': Status, 'at': NowText }
+    Variables.AddItemToList Item: ResultItem List: Results
+END
+Variables.ConvertCustomObjectToJson CustomObject: Results Json=> ResultJson

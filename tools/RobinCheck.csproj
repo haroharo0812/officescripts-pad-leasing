@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RobinCheck</AssemblyName>
+    <OutDir>C:\Users\HideoA\AppData\Local\Temp\claude\C--Users-HideoA-Desktop-Calude\a440d02a-2d67-464b-b26d-6f165f4a4718\scratchpad\robin</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Flow.RPA.Desktop.Robin.Language"><HintPath>C:\Users\HideoA\AppData\Local\Temp\claude\C--Users-HideoA-Desktop-Calude\a440d02a-2d67-464b-b26d-6f165f4a4718\scratchpad\robin\Microsoft.Flow.RPA.Desktop.Robin.Language.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Antlr4.Runtime.Standard"><HintPath>C:\Users\HideoA\AppData\Local\Temp\claude\C--Users-HideoA-Desktop-Calude\a440d02a-2d67-464b-b26d-6f165f4a4718\scratchpad\robin\Antlr4.Runtime.Standard.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

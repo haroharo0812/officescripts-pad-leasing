@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Scripts × Power Automate for desktop 連携 効率化例集(リース会社 管理部門向け想定)</title>
+<style>
+:root{--ink:#1f2430;--sub:#5a6270;--line:#dde1e8;--bg:#f2f4f7;--card:#fff;--accent:#0b5d8a;--accent2:#0b7a5c;--warn:#b45309;--danger:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+a{color:#0f5fa8;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 80px}
+header.hero{background:linear-gradient(135deg,#0d2b45 0%,#0b5d8a 55%,#0b7a5c 100%);color:#fff;padding:44px 18px 38px;margin-bottom:26px}
+header.hero .inner{max-width:1140px;margin:0 auto}
+header.hero h1{font-size:25px;margin:0 0 10px;line-height:1.45}
+header.hero p{margin:4px 0;opacity:.92;font-size:13.5px}
+.meta-chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.meta-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:12px}
+section.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:26px;scroll-margin-top:16px}
+h2{font-size:21px;border-left:6px solid var(--accent);padding-left:12px;margin:4px 0 16px;line-height:1.4}
+h2 .num{color:var(--accent);font-size:13px;display:block;letter-spacing:.08em}
+h3{font-size:16.5px;margin:26px 0 10px;padding:6px 10px;background:#eaf3f9;border-radius:6px;border-left:4px solid var(--accent)}
+h4{font-size:15px;margin:18px 0 8px;color:#0d2b45}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:24px}li{margin:4px 0}
+.lead{font-size:15px;color:#33404f;background:#f4f8fb;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0 16px}
+.tblwrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#e9f1f7;font-size:12.5px;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbfd}
+.small{font-size:12px;color:var(--sub)}
+.badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;vertical-align:1px;margin-right:4px}
+.b-official{background:#0b7a5c}.b-vendor{background:#0f5fa8}.b-media{background:#b45309}.b-comm{background:#7c3aed}.b-unv{background:#6b7280}.b-verified{background:#155e2f}.b-fixed{background:#b3261e}.b-local{background:#8a5a00}
+.note{background:#fff8e6;border:1px solid #f0d488;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13.5px}
+.note.red{background:#fdf0ef;border-color:#e6b1ac}.note.green{background:#eef8f2;border-color:#a9d8bd}.note.blue{background:#eaf3f9;border-color:#a9c8dd}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.kpi{background:#f4f8fb;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .t{font-weight:700;color:#0d2b45;font-size:13.5px;margin-bottom:4px}.kpi .d{font-size:12.5px;color:var(--sub)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;margin:8px 0}
+.toc a{display:block;background:#f4f8fb;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;color:var(--ink)}
+.toc a:hover{background:#e3eef6;text-decoration:none}.toc a b{color:var(--accent);margin-right:8px;font-size:12px}
+.excard{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.excard .hd{background:#0d2b45;color:#fff;padding:9px 14px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.excard .hd .lv{font-size:11px;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.excard .bd{padding:12px 16px}
+.excard dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:13.5px}
+.excard dt{font-weight:700;color:#0d2b45;white-space:nowrap}.excard dd{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow .step{background:#eaf3f9;border:1px solid #b9d3e5;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:#0d2b45}
+.flow .step.pad{background:#eef8f2;border-color:#a9d8bd;color:#0b4a3a}.flow .step.os{background:#fff3e0;border-color:#f0c48a;color:#6b3f00}
+.flow .arr{color:var(--accent);font-weight:700}
+code{background:#eef2f6;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:Consolas,"Courier New",monospace;font-size:12.5px}
+pre{background:#1f2430;color:#e8edf3;border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55}
+.rate{font-weight:700}.r-a{color:#0b7a5c}.r-b{color:#0f5fa8}.r-c{color:#b45309}.r-x{color:#b3261e}
+footer{max-width:1140px;margin:0 auto;padding:8px 18px 40px;color:var(--sub);font-size:12px}
+@media print{body{background:#fff}section.ch{border:none;padding:8px 0}header.hero{background:#0d2b45}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+<h1>Office Scripts × Power Automate for desktop 連携 効率化例集<br><span style="font-size:17px;font-weight:500">リース会社 管理部門向け(想定)— 連携方式の全列挙・実行可否・検証結果</span></h1>
+<p>Excel の Office Scripts(サーバーサイドで動く TypeScript)と Power Automate for desktop(PAD)を組み合わせたときに何ができ、何ができないかを、2026年9月時点の公式情報と手元の検証で整理した資料。姉妹編: <a href="build-guide.html" style="color:#fff;text-decoration:underline">構築手順書</a></p>
+<div class="meta-chips"><span>作成日: 2026-09-09</span><span>想定: 総合リース会社(法人向け・上場規模)の管理部門</span><span>検証: Office Scripts 13本(型検査+モック実行)/ PADフロー 7本(PAD本体パーサ+実機定義突合)</span><span>未実施: テナント上での実行(Excel/Power Automate/PAD の実機実行)</span></div>
+</div></header>
+
+<div class="wrap">
+
+<section class="ch" id="toc">
+<h2><span class="num">目次</span>全10章</h2>
+<div class="toc">
+<a href="#c1"><b>01</b>要旨 — 3つの結論</a>
+<a href="#c2"><b>02</b>前提と想定する業務像</a>
+<a href="#c3"><b>03</b>連携方式の全列挙と実行可否</a>
+<a href="#c4"><b>04</b>役割分担の設計原則(公式制限に基づく)</a>
+<a href="#c5"><b>05</b>効率化例 一覧(20件)</a>
+<a href="#c6"><b>06</b>検証済み12例の詳細カード</a>
+<a href="#c7"><b>07</b>できないこと・条件付きのこと</a>
+<a href="#c8"><b>08</b>ライセンスと費用の境界</a>
+<a href="#c9"><b>09</b>検証の方法と結果(訂正履歴つき)</a>
+<a href="#c10"><b>10</b>未確認事項・出典</a>
+</div>
+<div class="note">ラベルの意味: <span class="badge b-official">公式</span>Microsoft Learn/官公庁・業界団体の一次情報 <span class="badge b-vendor">ベンダー</span>当該企業・製品ベンダーの公開情報 <span class="badge b-media">報道</span> <span class="badge b-comm">コミュニティ</span> <span class="badge b-verified">検証済</span>本資料の作成時に手元で確認 <span class="badge b-local">実機</span>この PC の PAD/Excel 実機バイナリから確認 <span class="badge b-unv">未確認</span>一次情報で確認できていない。本資料は「〇〇が良いと想定する」を推奨の表現とし、実施は実施対応者が確認と指示の上で行う前提で書いている。</div>
+</section>
+
+<section class="ch" id="c1">
+<h2><span class="num">第1章</span>要旨 — 3つの結論</h2>
+<div class="kpi-grid">
+<div class="kpi"><div class="t">① PAD から Office Scripts を直接実行するアクションは存在しない</div><div class="d">PAD の Excel アクション一覧(全41、2025-12-11版)にも 2024〜2026 のリリースノートにも無い。あるのは VBA 用の「Excel マクロの実行」だけ。したがって連携は <b>クラウドフロー経由(公式)</b> か <b>ファイル経由(標準コネクタで成立)</b> の2系統に集約され、Excel デスクトップの「自動化」タブを UI 操作する方式は成立するが公式手順が無い(第3章)。<span class="badge b-official">公式</span><span class="badge b-local">実機</span></div></div>
+<div class="kpi"><div class="t">② 役割分担は「判断・計算・整形は Office Scripts、画面・ファイル・文字コード・外部通信は PAD」</div><div class="d">Office Scripts は E3 等に追加費用なしで使えるサーバーサイド Excel だが、Power Automate 実行時は fetch 不可・UTC 固定・120秒・5MB という制限がある。逆に PAD は Shift_JIS 変換、基幹画面入力、国税庁 Web-API 呼び出し、ファイルサーバー操作を担える。この分担で 20 の業務例を組んだ(第4〜5章)。<span class="badge b-official">公式</span></div></div>
+<div class="kpi"><div class="t">③ 手元検証: スクリプト13本・フロー7本は「書いた通りに動く形」まで確認、実機実行は残課題</div><div class="d">Office Scripts は公式型定義で型検査し、サンプル台帳(契約48件)でモック実行 13/13 合格。PAD フローは PAD 本体の文法パーサと実機の 833 アクション定義に突合して 7/7 合格(検証中に 6 種の誤りを検出・訂正)。<b>テナント上での実行(Excel/Power Automate/PAD)はこの環境ではサインインできず未実施</b>。手順書の受入テスト表で貴社環境の確認に回す(第9章)。<span class="badge b-verified">検証済</span></div></div>
+</div>
+<p class="lead">読み方の目安: 連携の可否だけ知りたい場合は第3章と第7章、業務例を見たい場合は第5〜6章、費用は第8章、そのまま構築するなら姉妹編の<a href="build-guide.html">構築手順書</a>へ。</p>
+</section>
+
+<section class="ch" id="c2">
+<h2><span class="num">第2章</span>前提と想定する業務像</h2>
+<h3>2-1. 想定する貴社像(仮定)</h3>
+<ul>
+<li>法人向け総合リース(ファイナンス・リース/オペレーティング・リース)を主業とし、販売会社(ベンダー)経由の申込も多い。従業員数千名規模・上場。</li>
+<li>基幹システム(契約・債権・物件管理)はオンプレミス。Windows クライアントまたは端末エミュレーター画面で操作し、外部 API は無い(=公式が RPA の適用対象とする「コネクタも API も無いアプリケーション」)。<span class="badge b-official">公式</span></li>
+<li>Microsoft 365 は E3/E5 相当で、Excel Online (Business) コネクタと Office Scripts が利用可能。Power Automate の有償プラン(Premium/Process)は検討中。PAD は Windows 11 にプレインストール。</li>
+<li>管理部門(経理・審査・業務・営業事務)は Excel 台帳を多数運用し、基幹への転記・帳票整形・銀行/官公庁システムへの投入が手作業になっている。</li>
+</ul>
+<h3>2-2. 業務ドメインの根拠(公開情報)</h3>
+<div class="tblwrap"><table>
+<tr><th>領域</th><th>本資料で用いた事実</th><th>出典</th></tr>
+<tr><td>契約プロセス</td><td>見積→申込(財務諸表3期分)→審査→契約→発注→納品→検収・借受証・第1回リース料→満了(再リース/返却)。標準契約書は物件の保険・規定損害金・再リース・返還清算の条項を持つ</td><td><a href="https://www.tokyocentury.co.jp/jp/business/service/knowledge/flow.html" target="_blank" rel="noopener">契約の流れ(東京センチュリー)</a> <span class="badge b-vendor">ベンダー</span> / <a href="https://www.leasing.or.jp/information/joukou.html" target="_blank" rel="noopener">リース契約書の条項(リース事業協会)</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>新リース会計基準</td><td>企業会計基準第34号。2027年4月1日以後開始する事業年度から強制適用、早期適用は2025年4月1日以後開始分から。借手は原則すべてのリースで使用権資産・リース負債を計上。税務は FL/OL 区分が存置され申告調整が発生</td><td><a href="https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=157" target="_blank" rel="noopener">ASBJ</a> / <a href="https://www.leasing.or.jp/studies/docs/shinkaikei20250702.pdf" target="_blank" rel="noopener">税制の取扱い(リース事業協会 2025-07)</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>償却資産税</td><td>リース資産は原則所有者(リース会社)が、毎年1月1日現在の所在市町村へ1月31日までに申告。eLTAX PCdesk(DL版)は CSV 取込と提出先ごとの一括作成に対応。課税庁は全国1,719団体</td><td><a href="https://www.eltax.lta.go.jp/documents/02648" target="_blank" rel="noopener">複数申告書一括作成ガイド(eLTAX)</a> / <a href="https://www.eltax.lta.go.jp/news/02617" target="_blank" rel="noopener">償却資産 特設ページ</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>インボイス</td><td>公表システム Web-API はアプリケーション ID 必須、登録番号指定は1リクエスト最大10件、短時間の大量アクセス禁止。所有権移転外 FL は引渡時に全額の適格請求書を交付</td><td><a href="https://www.invoice-kohyo.nta.go.jp/web-api/index.html" target="_blank" rel="noopener">Web-API(国税庁)</a> / <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/99.pdf" target="_blank" rel="noopener">Q&amp;A 問99</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>全銀フォーマット</td><td>総合振込(種別21)・預金口座振替(種別91)は120バイト固定長。次期全銀システムは2028年5月稼動予定、固定長ファイルの廃止予定は見当たらない</td><td><a href="https://www.zenginkyo.or.jp/fileadmin/res/abstract/efforts/system/jba_protocol_pc.pdf" target="_blank" rel="noopener">全銀協 レコードフォーマット</a> / <a href="https://www.zengin-net.jp/announcement/pdf/announcement_241017-01.pdf" target="_blank" rel="noopener">全銀ネット 2024-10-17</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>電子帳簿保存法</td><td>電子取引データは「取引年月日・取引金額・取引先」で検索できること(索引簿方式/ファイル名方式)、改ざん防止措置(事務処理規程等)</td><td><a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/tokusetsu/pdf/0024011-003_01.pdf" target="_blank" rel="noopener">国税庁パンフレット(令和6年11月)</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>先行企業の RPA 実績</td><td>三井住友ファイナンス&amp;リース: UiPath で十数万時間相当を自動化(小口与信・FAX仕分け等)。芙蓉総合リース: 74シナリオで 847→414 時間(51.1%減)。三菱HCキャピタル: 見積書のシステム登録(年2.5万件超)を AI エージェント化し年1.2万時間削減見込み(2026-04)</td><td><a href="https://www.uipath.com/ja/resources/automation-case-studies/smfl" target="_blank" rel="noopener">UiPath</a> / <a href="https://www.keyence.co.jp/ss/products/software/rk-customers-voice/fuyo-general-lease.jsp" target="_blank" rel="noopener">キーエンス</a> <span class="badge b-vendor">ベンダー</span> / <a href="https://xtech.nikkei.com/atcl/nxt/column/18/00001/11635/" target="_blank" rel="noopener">日経xTECH</a> <span class="badge b-media">報道</span></td></tr>
+</table></div>
+<div class="note">「典型的な Excel 業務」を統計として示した公開資料は見当たらなかった。第5章の業務例は上記の制度・プロセスから導いた想定であり、貴社の実態は業務ヒアリングで置き換える前提。</div>
+</section>
+
+<section class="ch" id="c3">
+<h2><span class="num">第3章</span>連携方式の全列挙と実行可否</h2>
+<p class="lead">「Office Scripts と PAD をつなぐ」方法として考え得る経路を全て挙げ、公式情報と実機確認で可否を判定した。評価: <span class="rate r-a">◎</span>公式手順あり・追加費用の見通しが明確 / <span class="rate r-b">○</span>成立するが組合せの公式明記が無い、または条件付き / <span class="rate r-c">△</span>成立するが非推奨(UI依存・規約・有償トリガー等) / <span class="rate r-x">×</span>成立しない。</p>
+<div class="tblwrap"><table>
+<tr><th>#</th><th>経路</th><th>仕組み</th><th>実行形態</th><th>評価</th><th>根拠</th></tr>
+<tr><td>A1</td><td><b>クラウドフロー起点(標準形)</b><br>Run script → Run a flow built with PAD → Run script(書き戻し)</td><td>Excel Online (Business)「スクリプトの実行」でデータを判定・整形 → 「Power Automate for desktop で構築したフローを実行」に JSON を入力変数で渡す → PAD の出力変数を次の Run script に渡して台帳更新</td><td>有人(Premium)/無人(Process)</td><td><span class="rate r-a">◎</span></td><td><a href="https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration" target="_blank" rel="noopener">Office Scripts × Power Automate</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/trigger-desktop-flows" target="_blank" rel="noopener">Trigger desktop flows(2026-05-05)</a> <span class="badge b-official">公式</span>。入力上限 2MB、接続あたり 70実行/分</td></tr>
+<tr><td>A2</td><td>A1 + Work queues</td><td>Office Script が作った行を「作業キュー」に投入し、複数マシンの PAD が dequeue して処理。SLA・例外区分の統制つき</td><td>無人(Process×台数)</td><td><span class="rate r-a">◎</span></td><td>Work queues GA(2023-10)。姉妹編「確認依頼4項目 技術調査」第4章 <span class="badge b-official">公式</span></td></tr>
+<tr><td>A3</td><td>Run script from SharePoint library</td><td>スクリプト(.osts)を部門の SharePoint ライブラリに置き、作成者の OneDrive に依存しない運用にする。以降は A1 と同じ</td><td>同上</td><td><span class="rate r-a">◎</span></td><td><a href="https://learn.microsoft.com/en-us/office/dev/scripts/overview/script-storage" target="_blank" rel="noopener">Script storage(2026-07-24)</a> / <a href="https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/" target="_blank" rel="noopener">コネクタ参照(2026-07-11)</a> <span class="badge b-official">公式</span>。GA 告知記事は未発見 <span class="badge b-unv">未確認</span></td></tr>
+<tr><td>B1</td><td><b>PAD 起点・ファイル経由</b><br>PAD → SharePoint 同期フォルダーへ配置 → 「ファイルが作成されたとき」→ Run script</td><td>PAD がファイルを同期フォルダーに書く → SharePoint/OneDrive トリガー(標準)でクラウドフロー起動 → ファイル内容をパラメータで Run script へ。PAD→クラウドの起動を <b>標準コネクタだけ</b>で実現できる唯一の経路</td><td>有人/無人</td><td><span class="rate r-b">○</span></td><td>各要素は公式だが、この組合せを明示した公式文書は未発見 <span class="badge b-unv">未確認</span>。PAD の Excel/ファイル操作は同期フォルダーで「ファイルが見つからない」になり得る既知制限あり(<a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/actions-reference/excel" target="_blank" rel="noopener">Excel actions 既知の制限</a> <span class="badge b-official">公式</span>)→「常にこのデバイス上に保持」で回避</td></tr>
+<tr><td>B2</td><td>PAD → 「HTTP 要求の受信時」トリガー → Run script</td><td>PAD「Web サービスを呼び出します」でクラウドフローの HTTP エンドポイントを叩く。即時性は高い</td><td>有人/無人</td><td><span class="rate r-c">△</span></td><td>PAD からクラウドフローを直接呼ぶ公式アクション・公式手順は未発見(<span class="badge b-comm">コミュニティ</span>のみ)。HTTP 要求トリガーの Premium 区分は一次資料で未確認 <span class="badge b-unv">未確認</span></td></tr>
+<tr><td>B3</td><td>PAD → Dataverse/SharePoint リストへ書き込み → 行トリガー → Run script</td><td>PAD の PowerShell(PnP 等)や Dataverse 接続で行を作り、行作成トリガーで起動</td><td>有人/無人</td><td><span class="rate r-c">△</span></td><td>成立するが B1 より部品が多く、認証情報の保持が必要になるため本資料では採用しない</td></tr>
+<tr><td>C1</td><td><b>PAD → Excel デスクトップの「自動化」タブ/スクリプトボタンを UI 操作</b></td><td>Excel for Windows(Ver.2210 以降・WebView2 必須)で PAD が「自動化」タブの「スクリプトの実行」またはワークブック内のスクリプトボタンをクリックする</td><td>有人のみが現実的</td><td><span class="rate r-c">△</span></td><td>スクリプトボタンは書込権限者が実行可・Windows/Mac/Web で動作(<a href="https://learn.microsoft.com/en-us/office/dev/scripts/develop/script-buttons" target="_blank" rel="noopener">Script buttons 2026-02-26</a> <span class="badge b-official">公式</span>)が、PAD からの操作手順は公式に無い <span class="badge b-unv">未確認</span>。リボン UI 依存・サインイン必須・PAD の Excel アクションは COM 経由で「自動化」タブを扱えない</td></tr>
+<tr><td>C2</td><td>PAD → 「Excel マクロの実行」(VBA 温存)</td><td>Office Scripts の代わりに既存 VBA を PAD から呼ぶ。「Excel の起動」で「アドインとマクロを読み込む」を True にする</td><td>有人/無人</td><td><span class="rate r-b">○</span></td><td>PAD Excel actions <span class="badge b-official">公式</span><span class="badge b-local">実機</span>(引数 LoadAddInsAndMacros を実機 DLL で確認)。ただし「クラウド化」ではなく「リモート実行化」で、無人は Process 費用が要る</td></tr>
+<tr><td>D1</td><td>Office Script から PAD を直接起動</td><td>—</td><td>—</td><td><span class="rate r-x">×</span></td><td>Power Automate 実行時に fetch 不可(「fetch is not defined」)。スクリプトは戻り値でフローに結果を返すのみ(<a href="https://learn.microsoft.com/en-us/office/dev/scripts/testing/power-automate-troubleshooting" target="_blank" rel="noopener">Troubleshoot 2025-12-07</a> <span class="badge b-official">公式</span>)</td></tr>
+<tr><td>D2</td><td>PAD から Office Script を直接実行</td><td>—</td><td>—</td><td><span class="rate r-x">×</span></td><td>該当アクション無し(第1章①)。実機の Excel モジュール 41 アクション(貼り付け表記 118 種)を列挙して確認 <span class="badge b-local">実機</span></td></tr>
+<tr><td>D3</td><td>Office Scripts 単体のスケジュール実行</td><td>—</td><td>—</td><td><span class="rate r-x">×</span></td><td>「スクリプトのスケジュールは一時的に無効」(<a href="https://learn.microsoft.com/en-us/office/dev/scripts/overview/excel" target="_blank" rel="noopener">Office Scripts overview 2026-02-26</a> <span class="badge b-official">公式</span>)。定期実行はクラウドフローのスケジュールトリガー</td></tr>
+<tr><td>E1</td><td>Copilot Studio エージェント → PAD</td><td>—</td><td>—</td><td><span class="rate r-x">×</span></td><td>デスクトップフローは Copilot Studio のツールとして非サポート(2026 wave 1 で計画中)。姉妹編第3章 <span class="badge b-official">公式</span></td></tr>
+<tr><td>E2</td><td>PAD → Power Apps(Run Power App)→ Excel</td><td>2605 で「Run Power App」がプレビュー</td><td>有人</td><td><span class="rate r-c">△</span></td><td>プレビュー・実機に RunPowerApp アクション定義あり <span class="badge b-local">実機</span>。Office Scripts 連携の主経路にはならない</td></tr>
+</table></div>
+<h3>3-2. 採用した 2 系統の標準構成</h3>
+<h4>系統 A: クラウドフロー起点(基幹入力・照会・帳票の本命)</h4>
+<div class="flow"><span class="step">トリガー(手動/スケジュール/SharePoint/Forms)</span><span class="arr">→</span><span class="step os">Run script(判定・整形・JSON返却)</span><span class="arr">→</span><span class="step pad">Run a flow built with PAD(画面入力・外部API・ファイル)</span><span class="arr">→</span><span class="step os">Run script(結果書き戻し)</span><span class="arr">→</span><span class="step">Teams/メール通知</span></div>
+<h4>系統 B: PAD 起点・ファイル経由(銀行・官公庁・ファイルサーバーが相手のとき)</h4>
+<div class="flow"><span class="step pad">PAD(取得・文字コード変換・同期フォルダーへ配置)</span><span class="arr">→</span><span class="step">「ファイルが作成されたとき」トリガー</span><span class="arr">→</span><span class="step">ファイル コンテンツの取得</span><span class="arr">→</span><span class="step os">Run script(パース・突合・消込)</span><span class="arr">→</span><span class="step">通知</span></div>
+<div class="note green">系統 B は標準コネクタだけで PAD→クラウドの起動が成立する。PAD 側が有人でも、後続のクラウドフローと Office Script は自動で回るため、「銀行ポータルへのログインは人、その前後は自動」という金融系の統制要件と相性が良いと想定する。</div>
+</section>
+
+<section class="ch" id="c4">
+<h2><span class="num">第4章</span>役割分担の設計原則(公式制限に基づく)</h2>
+<div class="tblwrap"><table>
+<tr><th>制限・性質</th><th>値/内容</th><th>設計への反映(本資料の例での扱い)</th></tr>
+<tr><td>外部通信</td><td>Power Automate 実行時の Office Scripts は fetch 不可。SharePoint 保存スクリプトは Excel 内実行でも外部呼び出し不可</td><td>国税庁 Web-API 等の照会は PAD「Web サービスを呼び出します」またはクラウドフローの HTTP で行い、結果 JSON をパラメータで渡す(例07)</td></tr>
+<tr><td>同期タイムアウト</td><td>120秒</td><td>1回の Run script は「1シートの読み→配列処理→一括書き」に限定。48件×26列の台帳で各スクリプトはモック実行で瞬時(第9章)。数万行は分割呼び出し</td></tr>
+<tr><td>実行回数</td><td>1,600回/日/ユーザー、3回/10秒(接続=ユーザー単位)</td><td>サービスアカウント接続に集約すると上限を共有する。日次バッチは 1 実行にまとめる</td></tr>
+<tr><td>ペイロード</td><td>要求/応答 5MB、1レンジ 500万セル、パラメータ 28.6MB、対象ファイル 25MB</td><td>戻り値は要約(件数・キー・エラー)に絞り、明細はシートに書く</td></tr>
+<tr><td>時刻</td><td>Power Automate 実行時は常に UTC</td><td>基準日・日時は<b>必ず文字列パラメータ</b>で受け取り、スクリプト内で new Date() を業務判定に使わない(全13本で徹底)</td></tr>
+<tr><td>ピボット</td><td>PivotTable.refresh は何もせず成功を返す</td><td>集計は配列で計算して表に書く(例10)。グラフ追加は動作する</td></tr>
+<tr><td>ファイルロック</td><td>コネクタ最終利用後最大 6 分</td><td>同じブックに人が入力中の運用は避け、「入力用」と「処理用」のブックを分ける</td></tr>
+<tr><td>PAD 入力変数</td><td>2MB</td><td>PAD へは「処理対象行の JSON」だけ渡す(例01: OK 行のみ)</td></tr>
+<tr><td>PAD と同期フォルダー</td><td>OneDrive/SharePoint 同期上のファイルで「ファイルが見つからない」となり得る(既知の制限)</td><td>PAD の入出力はローカル一時フォルダーで行い、最後に同期フォルダーへコピー(PAD03/04/07)</td></tr>
+<tr><td>文字コード</td><td>全銀・eLTAX の CSV は Shift_JIS 前提が多い。クラウドフローの「ファイルの作成」は UTF-8</td><td>PAD が UTF-8 → ANSI(CP932)に変換する(PAD03/06)。逆方向は PAD04</td></tr>
+<tr><td>認証情報</td><td>—</td><td>銀行・eLTAX の認証は人が行う。PAD は「ファイルを準備し、画面を開き、手順を案内し、完了を待つ」までにとどめる(有人)。API の ID は「機密としてマーク」した入力変数</td></tr>
+<tr><td>判断の所在</td><td>—</td><td>「入力してよいか」「どの名前にするか」は Office Scripts 側で決め、PAD は決まった通りに動く。PAD のセレクター保守と業務ルールの保守を分離する</td></tr>
+</table></div>
+<p class="small">出典: <a href="https://learn.microsoft.com/en-us/office/dev/scripts/testing/platform-limits" target="_blank" rel="noopener">Platform limits(2025-10-29更新)</a> / <a href="https://learn.microsoft.com/en-us/office/dev/scripts/testing/power-automate-troubleshooting" target="_blank" rel="noopener">Troubleshoot Office Scripts in Power Automate(2025-12-07)</a> / <a href="https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/" target="_blank" rel="noopener">Excel Online (Business) コネクタ</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/trigger-desktop-flows" target="_blank" rel="noopener">Trigger desktop flows</a> <span class="badge b-official">公式</span></p>
+</section>
+
+<section class="ch" id="c5">
+<h2><span class="num">第5章</span>効率化例 一覧(20件)</h2>
+<p class="lead">リース会社の管理部門で想定される Excel 起点の事務を、第3章の経路に当てはめて列挙した。<b>成果物あり</b>の12件はスクリプト13本・フロー7本を本資料に同梱し検証済み(第6章・第9章)。効果は「削減対象になる手作業」を示すにとどめ、時間数は貴社の件数で見積もる前提とした(先行企業の公表値は第2章)。</p>
+<div class="tblwrap"><table>
+<tr><th>#</th><th>業務</th><th>現状で想定される手作業</th><th>経路</th><th>Office Scripts の役割</th><th>PAD の役割</th><th>形態</th><th>評価</th><th>成果物</th></tr>
+<tr><td>1</td><td>販売会社からのリース申込の一括登録</td><td>申込 Excel を目視チェックし基幹へ手入力、採番結果を台帳へ転記</td><td>A1</td><td>必須・形式・口座・登録番号の検証と OK 行の JSON 化(01)、結果の書き戻し(02)</td><td>基幹画面へ入力し採番を読み取る(PAD01)</td><td>有人→無人化可</td><td><span class="rate r-a">◎</span></td><td>01/02/PAD01</td></tr>
+<tr><td>2</td><td>償却資産税 申告明細の作成と eLTAX 取込</td><td>台帳から市区町村ごとに抜き出し PCdesk へ入力</td><td>A1+B1</td><td>稼働資産を市区町村別に分割・集計(03)</td><td>CSV を Shift_JIS で配置し PCdesk を起動、取込手順を案内(PAD06)。電子署名は人</td><td>有人</td><td><span class="rate r-b">○</span></td><td>03/PAD06</td></tr>
+<tr><td>3</td><td>リース満了案内・再リース/返却の意思確認</td><td>満了6か月前の契約を抽出し案内文を作成、担当へ連絡</td><td>A1</td><td>満了予定の抽出・一次/最終案内の区分(04)</td><td>窓付き封筒印刷・基幹の満了処理入力(任意)</td><td>有人</td><td><span class="rate r-a">◎</span></td><td>04</td></tr>
+<tr><td>4</td><td>口座振替依頼データ(全銀 91)の作成と銀行投入</td><td>基幹/Excel からデータを作り、変換ツールで固定長化、ポータルへアップロード</td><td>A1→B(有人)</td><td>120バイト固定長・半角カナ変換・件数金額の整合(05)</td><td>UTF-8→Shift_JIS 変換、桁検査、ポータル起動と案内(PAD03)。ログイン・承認は人</td><td>有人</td><td><span class="rate r-a">◎</span></td><td>05/PAD03</td></tr>
+<tr><td>5</td><td>口座振替結果の入金消込・未収一覧</td><td>結果ファイルを開いて台帳と突合、未収を色付け</td><td>B1</td><td>固定長パース・突合・消込結果シート(06)</td><td>ダウンロード済みファイルを UTF-8 化して同期フォルダーへ配置(PAD04)</td><td>有人→自動</td><td><span class="rate r-a">◎</span></td><td>06/PAD04</td></tr>
+<tr><td>6</td><td>適格請求書登録番号の一括確認</td><td>公表サイトで1件ずつ検索</td><td>A1</td><td>10件ずつの照会リスト作成、応答の反映・失効判定(07)</td><td>国税庁 Web-API を呼び出す(PAD02)。fetch 不可の肩代わり</td><td>無人可</td><td><span class="rate r-a">◎</span></td><td>07/PAD02</td></tr>
+<tr><td>7</td><td>新リース会計基準(借手側)の負債・使用権資産の試算</td><td>契約ごとに手計算・PV 関数を個別に組む</td><td>単独</td><td>年金現価で負債を計算しスケジュール表を生成(08)</td><td>不要</td><td>—</td><td><span class="rate r-a">◎</span></td><td>08</td></tr>
+<tr><td>8</td><td>電子取引データの索引簿・ファイル名整備</td><td>PDF を手で改名しフォルダー分け</td><td>A1</td><td>3要素の検証、命名規則・禁則文字・連番(09)</td><td>ファイルサーバーで改名・年月フォルダーへ移動(PAD05)</td><td>無人可</td><td><span class="rate r-a">◎</span></td><td>09/PAD05</td></tr>
+<tr><td>9</td><td>月次ポートフォリオ・サマリの整形</td><td>ピボットを作り直しグラフを貼る</td><td>単独</td><td>区分別集計・グラフ生成(10)</td><td>不要(印刷が要るなら PAD「ドキュメントの印刷」)</td><td>—</td><td><span class="rate r-a">◎</span></td><td>10</td></tr>
+<tr><td>10</td><td>基幹エクスポートと Excel 台帳の突合</td><td>基幹から帳票を出力し VLOOKUP で差異確認</td><td>B1</td><td>差異一覧(台帳のみ/基幹のみ/値相違)(11)</td><td>基幹の帳票出力を日次で実行し同期フォルダーへ配置(PAD07)。CSV の取込は 13</td><td>無人可</td><td><span class="rate r-a">◎</span></td><td>11/13/PAD07</td></tr>
+<tr><td>11</td><td>監査対応の残高確認書(顧客あて)</td><td>顧客ごとに契約を抜き出し確認書を作成</td><td>A1</td><td>顧客別シート・未経過リース料の集計(12)</td><td>印刷・発送記録の基幹入力(任意)</td><td>有人</td><td><span class="rate r-a">◎</span></td><td>12</td></tr>
+<tr><td>12</td><td>満了案内文書(Word)の自動生成</td><td>案内文を Word で1通ずつ作成</td><td>A1</td><td>04 の抽出結果を差し込みデータとして返す</td><td>PAD「Word」アクションで雛形に差し込み PDF 化(Word Online コネクタを使わず追加費用を避ける)</td><td>有人/無人</td><td><span class="rate r-b">○</span></td><td>04 を流用(フロー未同梱)</td></tr>
+<tr><td>13</td><td>動産総合保険の付保リスト作成と保険会社ポータル登録</td><td>検収済み物件を月次で抜き出し、ポータルへ入力</td><td>A1</td><td>当月検収分の抽出・保険料計算(04 と同型)</td><td>ポータルへの入力(有人・ログインは人)</td><td>有人</td><td><span class="rate r-b">○</span></td><td>未同梱(04 の派生)</td></tr>
+<tr><td>14</td><td>与信情報の取得と審査シートへの転記</td><td>調査会社サイトで検索し PDF/数値を転記</td><td>A1</td><td>審査シート整形</td><td>調査会社の <b>API 契約</b>経由で取得(TDB「COSMOSNET API」/TSR「API連携サービス」)。サイトのスクレイピングは利用条件上不可と読む</td><td>無人可</td><td><span class="rate r-c">△</span></td><td>未同梱(契約が前提)</td></tr>
+<tr><td>15</td><td>反社チェックの一括照会</td><td>1社ずつ照会</td><td>A1</td><td>名寄せ・照会リスト作成</td><td>ベンダー API(例: リスクモンスター「反社API」「反社個人API」2026-06)呼び出し</td><td>無人可</td><td><span class="rate r-c">△</span></td><td>未同梱(契約が前提)</td></tr>
+<tr><td>16</td><td>中途解約 規定損害金の計算書</td><td>契約条項に沿って手計算</td><td>単独</td><td>未経過リース料・規定損害金(期限の利益喪失型/契約解除型/折衷型)の計算</td><td>不要</td><td>—</td><td><span class="rate r-b">○</span></td><td>未同梱(12 の派生)</td></tr>
+<tr><td>17</td><td>販売会社向け見積書のシステム登録</td><td>見積書(様式が多様)を読んで登録</td><td>—</td><td>様式が定型なら 01 と同型</td><td>非定型は RPA/OCR では不十分(三菱HCキャピタルは AI エージェントで対応 <span class="badge b-media">報道</span>)</td><td>—</td><td><span class="rate r-c">△</span></td><td>定型部分のみ 01 を流用</td></tr>
+<tr><td>18</td><td>請求書 PDF の一括作成・配信</td><td>Excel 請求書を1枚ずつ PDF 保存</td><td>A1</td><td>顧客別シート生成(12 と同型)</td><td>不要(OneDrive「ファイルの変換」で PDF 化は標準コネクタ)</td><td>—</td><td><span class="rate r-a">◎</span></td><td>12 の派生</td></tr>
+<tr><td>19</td><td>端末エミュレーター(ホスト)画面への入力</td><td>ホスト画面へ手入力</td><td>A1</td><td>01 と同型の検証・JSON 化</td><td>PAD「ターミナル エミュレーション」アクション(実機モジュール確認)</td><td>有人/無人</td><td><span class="rate r-b">○</span></td><td>PAD01 の置換対象</td></tr>
+<tr><td>20</td><td>Excel VBA 帳票のクラウド化</td><td>xlsm マクロを手動実行</td><td>C2→A1</td><td>責務分割で Office Scripts へ移植(イベント・UserForm・他アプリ操作は移せない)</td><td>移植までの間は「Excel マクロの実行」で温存</td><td>—</td><td><span class="rate r-b">○</span></td><td>姉妹編第5章</td></tr>
+</table></div>
+</section>
+
+<section class="ch" id="c6">
+<h2><span class="num">第6章</span>検証済み12例の詳細カード</h2>
+<p class="lead">各カードの「検証」は第9章の方法による。スクリプトは <code>scripts/</code>、PAD フロー本文は <code>pad/</code>、サンプル台帳は <code>samples/</code> に同梱(<a href="build-guide.html">構築手順書</a>付録A)。</p>
+
+<div class="excard"><div class="hd">例1 販売会社からの申込 一括登録 <span class="lv">A1 / 有人→無人化可 / 01・02・PAD01</span></div><div class="bd">
+<dl>
+<dt>現状(想定)</dt><dd>販売会社から届く申込 Excel を担当者が確認し、基幹へ手入力。採番された登録番号を台帳に転記。1件数分×日数十件。</dd>
+<dt>構成</dt><dd><div class="flow"><span class="step">SharePoint「ファイルが作成されたとき」or 手動</span><span class="arr">→</span><span class="step os">01 検証(OK/NG・理由)</span><span class="arr">→</span><span class="step pad">PAD01 基幹入力(1件ずつ・例外捕捉)</span><span class="arr">→</span><span class="step os">02 書き戻し(登録番号/結果/日時)</span><span class="arr">→</span><span class="step">Teams で NG 一覧を担当へ</span></div></dd>
+<dt>Office Scripts</dt><dd>01 は 11 種の検証(必須/正数/期間12〜120/銀行4桁/支店3桁/預金種目/口座7桁/半角カナ/T+13桁)を行い、判定列を書き、OK 行だけを JSON で返す。02 はキー列(契約番号/申込番号)で索引を作り一括 setValues。</dd>
+<dt>PAD</dt><dd>検証用は模擬基幹画面(<code>samples/dummy-kikan.html</code>)を Edge で開き ExecuteJavascript で入力。実基幹はレコーダーで UI 要素を取り「テキストフィールドに入力」「UI 要素をクリック」に置換。1件ごとに BLOCK/ON BLOCK ERROR で例外を捕捉し結果リストに残す。</dd>
+<dt>制限・注意</dt><dd>PAD 入力変数は 2MB(OK 行のみ渡す)。無人化には Process ライセンス・RDP セッション要件・解像度固定。基幹の二重登録防止に「登録結果が空の行だけ対象」の条件を 01 に足すと良いと想定する。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>01: サンプル 8 件 → OK4/NG4、NG 理由 4 種を確認。02: 2 件更新・1 件不明を確認。PAD01: PAD 本体パーサ合格・10 アクションの引数を実機定義と突合。模擬画面の JavaScript は Browser で実行し「OK|K2026-000001|時刻」「NG||」を確認。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例2 償却資産税 申告明細と eLTAX PCdesk 取込 <span class="lv">A1+B1 / 有人 / 03・PAD06</span></div><div class="bd">
+<dl>
+<dt>現状(想定)</dt><dd>1月の繁忙。台帳から資産所在市区町村ごとに抜き出し、PCdesk(DL版)へ入力。提出先が多いほど転記量が増える(課税庁は全国 1,719 団体)。</dd>
+<dt>構成</dt><dd><div class="flow"><span class="step">スケジュール(12月)</span><span class="arr">→</span><span class="step os">03 市区町村別分割・集計(基準日=翌1/1)</span><span class="arr">→</span><span class="step">「申告_明細」を CSV として保存(標準コネクタ)</span><span class="arr">→</span><span class="step pad">PAD06 Shift_JIS 変換・配置・PCdesk 起動・手順案内</span><span class="arr">→</span><span class="step">人が取込・分割・電子署名・送信</span></div></dd>
+<dt>Office Scripts</dt><dd>状態=稼働かつ基準日時点で開始済みの行を対象に、都道府県+市区町村で集計(件数・取得価額合計)と明細(資産コード=契約番号・名称・種類・取得年月・取得価額・耐用年数)を作る。</dd>
+<dt>PAD</dt><dd>PCdesk の画面操作は同梱していない(バージョン更新で UI が変わり得るため、レコーダーで取得して追加する)。CSV の列順は eLTAX 公開の「種類別明細書 CSV レイアウト仕様書」に合わせて調整が必要。</dd>
+<dt>制限・注意</dt><dd>電子署名・送信は人。評価額の計算は「一般方式」なら自治体側。電算処理方式(全資産申告)の場合は自社計算の評価額列が必要。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>03: 稼働 32 件→11 市区町村、取得価額合計が台帳合計と一致。PAD06: パーサ合格・11 アクション突合(RunApplication の WindowStyle 列挙は .NET 標準型のため実機 DLL 外=未検証扱い)。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例3 リース満了予定の抽出と案内 <span class="lv">A1 / 有人 / 04</span></div><div class="bd">
+<dl>
+<dt>現状(想定)</dt><dd>満了 6 か月前・3 か月前に契約を抽出し、担当ごとに案内・意思確認(再リース/返却/購入)。</dd>
+<dt>構成</dt><dd><div class="flow"><span class="step">スケジュール(月初)</span><span class="arr">→</span><span class="step os">04 満了予定(基準日・月数はパラメータ)</span><span class="arr">→</span><span class="step">Apply to each → 担当者へ Teams/メール</span><span class="arr">→</span><span class="step pad">(任意)窓付き封筒印刷・基幹の満了処理入力</span></div></dd>
+<dt>Office Scripts</dt><dd>残日数 90 日以下を「最終案内」、それ以外を「一次案内」に区分し、残日数昇順で「満了予定」シートに出力。UTC 固定を避けるため基準日は文字列で受ける。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>基準日 2026/09/01・12 か月で 8 件抽出、期間内・昇順を確認。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例4 口座振替依頼データ(全銀 91)の作成と銀行投入 <span class="lv">A1→有人 / 05・PAD03</span></div><div class="bd">
+<dl>
+<dt>現状(想定)</dt><dd>月次のリース料口座振替。基幹や Excel から依頼データを作り、変換ツールで固定長にしてポータルへアップロード。</dd>
+<dt>構成</dt><dd><div class="flow"><span class="step">スケジュール(引落日の 5 営業日前)</span><span class="arr">→</span><span class="step os">05 固定長生成(text を返す)</span><span class="arr">→</span><span class="step">「ファイルの作成」(UTF-8)</span><span class="arr">→</span><span class="step pad">PAD03 桁検査・ANSI 変換・ポータル起動・案内</span><span class="arr">→</span><span class="step">人がログイン・アップロード・承認</span></div></dd>
+<dt>Office Scripts</dt><dd>ヘッダー/データ/トレーラー/エンドの4レコードを 120 バイトで生成。全角カナ→半角カナ(濁点分離)、使用不可文字はスペース置換して warnings に記録。税込額は円未満切捨て。総合振込(21)にも切替可。</dd>
+<dt>PAD</dt><dd>UTF-8 で受けた行を ANSI(CP932)で書き出し、120 桁でない行があれば中止。銀行の認証情報は一切持たない。</dd>
+<dt>制限・注意</dt><dd>レイアウトは全銀協の標準と銀行公開マニュアルに基づくが、<b>銀行ごとの追加ルール(改行の有無・EBCDIC・顧客番号の使い方)は契約銀行の仕様書で確認する</b>。ZEDI(XML)を使う場合は別実装。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>稼働 32 件→全 35 レコードが 120 バイト、トレーラー件数・金額がデータ行と一致、半角カナ変換を確認。21 形式も 120 バイトを確認。PAD03: パーサ合格・12 アクション突合。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例5 口座振替結果の消込・未収一覧 <span class="lv">B1 / 有人→自動 / 06・PAD04</span></div><div class="bd">
+<dl>
+<dt>構成</dt><dd><div class="flow"><span class="step pad">PAD04 監視フォルダーの結果ファイル(先頭 191)を UTF-8 化して同期フォルダーへ</span><span class="arr">→</span><span class="step">「ファイルが作成されたとき」</span><span class="arr">→</span><span class="step">ファイル コンテンツの取得</span><span class="arr">→</span><span class="step os">06 パース・突合・消込結果</span><span class="arr">→</span><span class="step">未収一覧を経理へ通知</span></div></dd>
+<dt>Office Scripts</dt><dd>データレコードの 顧客番号(91〜110 桁)・引落金額(80〜89 桁)・振替結果コード(111 桁目)を読み、契約台帳と突合。トレーラー件数との不一致も検出。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>同梱の結果ファイル(Shift_JIS・32 件)で 32 件突合、未収 2 件(資金不足/預金者都合)、消込結果シート 33 行を確認。PAD04: パーサ合格・11 アクション突合。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例6 適格請求書登録番号の一括確認 <span class="lv">A1 / 無人可 / 07・PAD02</span></div><div class="bd">
+<dl>
+<dt>構成</dt><dd><div class="flow"><span class="step os">07 mode=list(10 件ずつ)</span><span class="arr">→</span><span class="step pad">PAD02 Web-API 呼び出し(1 秒間隔)</span><span class="arr">→</span><span class="step os">07 mode=apply(登録あり/未登録/取消・失効)</span><span class="arr">→</span><span class="step">未登録一覧を通知</span></div></dd>
+<dt>制限・注意</dt><dd>アプリケーション ID の発行に約 1〜1.5 か月。利用規約で短時間の大量アクセス禁止(数値上限は非公開)。PAD の代わりにクラウドフローの HTTP アクション(Premium)でも可。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>32 番号→4 バッチ、応答反映で登録あり/未登録/失効(process=04)の判定を確認。PAD02: パーサ合格・7 アクション突合(実 API 呼び出しは ID 未取得のため未実施)。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例7 新リース会計基準(借手側)リース負債・使用権資産の試算 <span class="lv">単独 / 08</span></div><div class="bd">
+<dl>
+<dt>構成</dt><dd>「借手リース」シート(契約名・開始日・期間・月額・前払/後払・割引率)から、負債の現在価値と月次スケジュール(期首残高・支払・利息・元本・期末残高・償却・簿価)を生成。</dd>
+<dt>制限・注意</dt><dd>簡便法(短期・少額)の適用判断、割引率(貸手の計算利子率/追加借入利子率)、初期直接費用・原状回復費用は本試算に含めない。貸手側(貴社本業)の変更点(独立販売価格配分・売上計上方法・注記)は別テーマ。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>後払 36 回・年2%・12万円の負債が年金現価係数と一致、前払 60 回・年1.5%も一致、最終残高 0。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例8 電子取引データの索引簿検証とファイル整備 <span class="lv">A1 / 無人可 / 09・PAD05</span></div><div class="bd">
+<dl>
+<dt>構成</dt><dd><div class="flow"><span class="step os">09 3要素検証・命名(YYYYMMDD_金額_取引先_種別.pdf)</span><span class="arr">→</span><span class="step pad">PAD05 改名・年\月 フォルダーへ移動(1件ごとに例外捕捉)</span><span class="arr">→</span><span class="step os">02 で結果を索引簿に書き戻し(keyColumn=ファイル名(現))</span></div></dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>7 件→OK5/NG2(日付欠落・金額 0)、禁則文字の全角置換、同名の連番付与を確認。PAD05: パーサ合格・12 アクション突合。</dd>
+</dl></div></div>
+
+<div class="excard"><div class="hd">例9 月次ポートフォリオ・サマリ <span class="lv">単独 / 10</span></div><div class="bd">
+<dl><dt>構成</dt><dd>物件区分別(稼働)・契約区分別(稼働)・状態別(全件)の件数/取得価額/月額料を配列で集計し、縦棒グラフを追加。ピボットは使わない(refresh が無効なため)。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>稼働件数が台帳と一致、グラフ 1 件生成。</dd></dl></div></div>
+
+<div class="excard"><div class="hd">例10 基幹エクスポートと台帳の突合 <span class="lv">B1 / 無人可 / 11・PAD07</span></div><div class="bd">
+<dl><dt>構成</dt><dd><div class="flow"><span class="step pad">PAD07 基幹の帳票出力(検証用は PowerShell でダミー CSV)→同期フォルダー</span><span class="arr">→</span><span class="step">「ファイルが作成されたとき」→ ファイル コンテンツの取得</span><span class="arr">→</span><span class="step os">13 CSV をシートへ取込</span><span class="arr">→</span><span class="step os">11 差異一覧</span></div></dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>48 件比較で 月額相違・満了日相違・台帳のみ・基幹のみ の 4 種を検出。PAD07: パーサ合格・10 アクション突合。</dd></dl></div></div>
+
+<div class="excard"><div class="hd">例11 残高確認書(顧客あて) <span class="lv">A1 / 有人 / 12</span></div><div class="bd">
+<dl><dt>構成</dt><dd>顧客コードを指定(省略時は全顧客)して「残高確認書_&lt;顧客コード&gt;」シートを作成。基準日翌月から満了月までの未経過リース料(税抜)を契約ごとに集計。PDF 化は OneDrive「ファイルの変換」。</dd>
+<dt>注意</dt><dd>会計上の残高(リース投資資産等)は基幹を正とし、本書は契約上の未経過リース料の確認用と明記する。</dd>
+<dt>検証</dt><dd><span class="badge b-verified">検証済</span>2 顧客で各 3 契約、合計行が戻り値と一致。</dd></dl></div></div>
+
+<div class="excard"><div class="hd">例12 端末エミュレーター/Windows 基幹への置換 <span class="lv">A1 / PAD01 の派生</span></div><div class="bd">
+<dl><dt>内容</dt><dd>PAD01 の ExecuteJavascript 部分を、レコーダーで取得した UI 要素(Windows アプリ)またはターミナル エミュレーション アクション(ホスト)に置き換える。実機 PAD には UIAutomation 36 アクション・TerminalEmulation モジュールが存在することを確認。<span class="badge b-local">実機</span></dd>
+<dt>注意</dt><dd>セレクターは自動生成のまま使わず、動的 ID・位置番号を削って安定属性だけ残す。無人実行時の解像度・DPI をフローのプロパティで固定。</dd></dl></div></div>
+</section>
+
+<section class="ch" id="c7">
+<h2><span class="num">第7章</span>できないこと・条件付きのこと</h2>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th><th>代替・扱い</th><th>根拠</th></tr>
+<tr><td>Office Scripts から外部 API</td><td>Power Automate 実行時は fetch 不可。SharePoint 保存スクリプトは Excel 内でも不可</td><td>PAD の Web サービス呼び出し、またはクラウドフロー HTTP(Premium)</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>Office Scripts の時刻</td><td>フロー実行時は UTC 固定</td><td>基準日は文字列パラメータで渡す</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>ピボット更新</td><td>refresh は何もしない</td><td>配列集計または毎回作り直し</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>xlsm マクロのクラウド実行</td><td>Power Automate から VBA は実行できない。Run script は .xlsm を対象にできる(マクロは動かない)</td><td>Office Scripts へ責務分割で移植、当面は PAD「Excel マクロの実行」</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>Office Scripts のスケジュール</td><td>一時的に無効</td><td>クラウドフローのスケジュールトリガー</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>Power Automate for Excel アドイン</td><td>AppSource のアドインは非推奨(代替は「自動化」タブ)。Mac デスクトップは対象外(ブラウザーで)</td><td>手順書は「自動化」タブで統一</td><td><a href="https://learn.microsoft.com/en-us/power-platform/important-changes-coming" target="_blank" rel="noopener">Important changes(2026-09-04)</a> <span class="badge b-official">公式</span>。廃止日 2026-05-18 は<span class="badge b-comm">コミュニティ</span>由来</td></tr>
+<tr><td>Office Scripts の管理設定</td><td>2025-10-27 以降は M365 管理センターでなく Cloud Policy サービス。未移行なら 3 設定とも既定=有効に戻る</td><td>情報システム部門が Cloud Policy で「利用/共有/Power Automate 実行」を確認</td><td><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-office-scripts-settings" target="_blank" rel="noopener">Manage Office Scripts settings</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>E1/F3 の非対称</td><td>Power Automate 経由の実行は可、Excel 内の Power Automate 統合は不可</td><td>作成者は E3/E5、実行対象ファイルの所有は E1/F3 でも可</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>PAD の有人実行条件</td><td>接続に指定したアカウントがロック解除状態でサインイン中でないと失敗</td><td>夜間・離席は無人(Process)へ</td><td>姉妹編第4章 <span class="badge b-official">公式</span></td></tr>
+<tr><td>PAD 無人のセッション</td><td>Win10/11 はアクティブセッションがあると(ロック中でも)実行不可。解像度・DPI 差で要素検出失敗</td><td>専用マシン/VM、フローのプロパティで解像度固定、ビデオログ</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>PAD と同期フォルダー</td><td>OneDrive/SharePoint 同期上のファイルで「見つからない」になり得る</td><td>ローカル一時フォルダー→最後にコピー。「常にこのデバイス上に保持」</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>Copilot Studio → PAD</td><td>非サポート(2026 wave 1 で計画)</td><td>エージェント連携を語る場合は「計画中」と明記</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>PAD の Copilot によるフロー生成</td><td>米国リージョン・英語のみ。日本語での自然言語フロー生成は未提供</td><td>本資料は貼り付け用テキストで配布</td><td>姉妹編第3章 <span class="badge b-official">公式</span></td></tr>
+<tr><td>調査会社サイトの自動操作</td><td>TDB/TSR とも API サービスを提供。サイトの利用条件は無断複製・転用を禁止(スクレイピングの明示規定は未確認)</td><td>API 契約を前提にする</td><td><a href="https://www.tdb.co.jp/services/lineup/api/" target="_blank" rel="noopener">TDB</a> / <a href="https://www.tsr-net.co.jp/service/detail/api.html" target="_blank" rel="noopener">TSR</a> <span class="badge b-vendor">ベンダー</span></td></tr>
+<tr><td>銀行ポータル・eLTAX の認証</td><td>ID/パスワード/ワンタイム/電子署名</td><td>人が行う。PAD は前後処理と案内まで</td><td>本資料の設計方針</td></tr>
+<tr><td>実機実行</td><td>本資料の作成環境ではテナントにサインインできず、Excel/Power Automate/PAD 上の実行は未実施</td><td>手順書 第8章の受入テストで貴社環境の確認に回す</td><td><span class="badge b-unv">未確認</span></td></tr>
+</table></div>
+</section>
+
+<section class="ch" id="c8">
+<h2><span class="num">第8章</span>ライセンスと費用の境界</h2>
+<div class="tblwrap"><table>
+<tr><th>構成要素</th><th>費用</th><th>備考</th><th>根拠</th></tr>
+<tr><td>Office Scripts</td><td>追加費用なし(Office 365 E1/E3/E5/F3/A3/A5/Business/ProPlus)</td><td>前提: OneDrive for Business・組織内共有リンク・WebView2(Windows)</td><td><a href="https://learn.microsoft.com/en-us/office/dev/scripts/testing/platform-limits" target="_blank" rel="noopener">Platform limits</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>Excel Online (Business)「スクリプトの実行」「SharePoint ライブラリからスクリプトを実行」</td><td>Standard(標準)コネクタ</td><td>ファイルは OneDrive for Business/SharePoint/M365 グループ上</td><td><a href="https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/" target="_blank" rel="noopener">コネクタ参照</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>SharePoint/OneDrive トリガー・ファイル操作・Teams 通知</td><td>Standard</td><td>系統 B は全て標準で成立</td><td><span class="badge b-official">公式</span></td></tr>
+<tr><td>PAD のローカル有人実行(フロー作成・手動実行)</td><td>無償(Windows 10/11 付属)</td><td>クラウドフローからの起動・共有は不可</td><td><a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/getting-started-windows-11" target="_blank" rel="noopener">Windows 11</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>クラウドフローから PAD を有人実行</td><td>Power Automate Premium ¥2,248/ユーザー/月</td><td>接続作成者がライセンス保持。年払い参考価格・税抜</td><td><a href="https://www.microsoft.com/ja-jp/power-platform/products/power-automate/pricing" target="_blank" rel="noopener">価格(日本)</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/premium-features" target="_blank" rel="noopener">Premium features</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>無人実行(夜間・専用マシン)</td><td>Power Automate Process ¥22,488/ボット/月(+人側の Premium)</td><td>Microsoft 管理 VM 込みは Hosted Process ¥32,233/ボット/月</td><td>同上 <span class="badge b-official">公式</span></td></tr>
+<tr><td>Power Automate Trial(自己プロビジョン)</td><td>90 日・Premium 相当+無人ボット 1</td><td>購入前に無人動作の PoC が可能。価格頁の「30日」表記は別のトライアル</td><td><a href="https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types" target="_blank" rel="noopener">License types(2026-07-20)</a> <span class="badge b-official">公式</span></td></tr>
+<tr><td>HTTP 要求の受信時トリガー / HTTP アクション</td><td>Premium 扱いとされる</td><td>一次資料で今回未確認。本資料は使わない設計(B1・PAD02 で代替)</td><td><span class="badge b-unv">未確認</span></td></tr>
+<tr><td>Word Online (Business)「Word テンプレートの事前設定」</td><td>Premium コネクタとされる</td><td>今回未確認。例12 は PAD の Word アクションで代替する設計</td><td><span class="badge b-unv">未確認</span></td></tr>
+<tr><td>国税庁 Web-API / eLTAX PCdesk</td><td>無料(ID 届出・利用者登録)</td><td>調査会社 API・反社チェック API は個別契約</td><td><span class="badge b-official">公式</span>/<span class="badge b-vendor">ベンダー</span></td></tr>
+</table></div>
+<div class="note blue">最小構成の目安: 系統 B と単独スクリプト(例5・7・8・9・10・11)は<b>追加費用ゼロ</b>で始められる。系統 A で PAD をクラウドから起動する時点で担当者分の Premium、夜間無人化で Process 1 本が加わる。ここは費用対効果を貴社の件数で判断する事項であり、本資料は事実の提示にとどめる。</div>
+</section>
+
+<section class="ch" id="c9">
+<h2><span class="num">第9章</span>検証の方法と結果(訂正履歴つき)</h2>
+<h3>9-1. 何をどう検証したか</h3>
+<div class="tblwrap"><table>
+<tr><th>対象</th><th>方法</th><th>結果</th><th>証跡</th></tr>
+<tr><td>Office Scripts 13 本の API 適合</td><td>Microsoft 公式リポジトリ OfficeDev/office-scripts-docs-reference の ExcelScript 型定義(excelscript.d.ts 482,887 バイト、2026-09-09 取得)に対し TypeScript 5.9.3 で <code>--strict</code> 型検査</td><td>13/13 合格</td><td><code>verification/tsc_results.txt</code></td></tr>
+<tr><td>Office Scripts 13 本のロジック</td><td>ExcelScript の Workbook/Worksheet/Range を 2 次元配列で模倣した Node.js ランナーで、サンプル台帳(契約 48 件・申込 8 件・借手 3 件・索引 7 件・基幹 30 件)を読み込み、期待値を検証(件数・金額整合・桁数・判定理由・数式一致)</td><td>13/13 合格</td><td><code>verification/mock_results.json</code>、<code>tools/mock_runner.js</code></td></tr>
+<tr><td>PAD フロー 7 本の構文</td><td>この PC の PAD(Microsoft Store 版 11.2608.115、2026-08 更新)に含まれる文法パーサ <code>Microsoft.Flow.RPA.Desktop.Robin.Language.dll</code> の LangParser を .NET から呼び出して解析</td><td>7/7 合格(全 171 ステートメント)</td><td><code>verification/robin_validation.json</code>、<code>tools/RobinCheck.cs</code></td></tr>
+<tr><td>PAD フロー 7 本のアクション定義</td><td>PAD 実機の 25 モジュール DLL からアクション ID・選択肢(セレクター)・引数名・出力名・列挙値を抽出(833 定義)し、フロー内の 73 アクション使用箇所を突合</td><td>73/73 一致(1 件は .NET 標準列挙のため実機 DLL 外=未検証扱い)</td><td><code>verification/robin_catalog.txt</code> 等</td></tr>
+<tr><td>模擬基幹画面の入力スクリプト</td><td>PAD01 が ExecuteJavascript で流す関数をブラウザーで実行</td><td>正常「OK|K2026-000001|時刻」、必須欠落「NG||」</td><td>本文第6章 例1</td></tr>
+<tr><td>サンプル台帳</td><td>Excel 実機(16.0 build 20326)で COM 経由で開き、5 シートの行列数を確認</td><td>正常</td><td>—</td></tr>
+<tr><td>全銀 結果ファイル</td><td>生成時に全レコード 120 バイト(CP932)を assert</td><td>正常</td><td><code>samples/口座振替結果_sample_91.txt</code></td></tr>
+</table></div>
+<h3>9-2. 検証で見つかり訂正した誤り(貼り付け用テキストの落とし穴)</h3>
+<div class="tblwrap"><table>
+<tr><th>#</th><th>誤り</th><th>正</th><th>見つけ方</th></tr>
+<tr><td>1</td><td><code>Clipboard.SetClipboardText</code></td><td><code>Clipboard.SetText</code>(クラス名でなく Name 属性が Robin の ID)</td><td>実機定義突合</td></tr>
+<tr><td>2</td><td><code>File.IfFileExists.AddSequentialSuffix</code>(コピー/移動/改名)</td><td><code>File.IfExists.Overwrite</code>/<code>DoNothing</code>(WriteText 用の IfFileExists と別の列挙)</td><td>実機定義突合</td></tr>
+<tr><td>3</td><td><code>Text.ToNumber … TextAsNumber=&gt;</code></td><td><code>Number=&gt;</code></td><td>実機定義突合</td></tr>
+<tr><td>4</td><td><code>BLOCK 1件登録</code></td><td>ブロック名は数字で始められない → <code>BLOCK RegisterOne</code>(日本語名は可)</td><td>PAD パーサ</td></tr>
+<tr><td>5</td><td><code>$'''…'''</code> 内の単引用符</td><td><code>\'</code> と書く必要がある(JavaScript は二重引用符で記述)</td><td>PAD パーサ</td></tr>
+<tr><td>6</td><td>改行区切りを <code>$'''\r\n'''</code> で指定</td><td>エスケープ解釈が保証されないため <code>Text.StandardDelimiter.NewLine</code> を使用</td><td>設計見直し</td></tr>
+</table></div>
+<h3>9-3. 検証していないこと</h3>
+<ul>
+<li>貴社/個人テナント上での Excel「自動化」タブからの実行、Power Automate の「スクリプトの実行」、PAD デザイナーでの貼り付けと実行。<b>構文と定義は一致しているが、実行時エラー(UI 要素・権限・ファイルパス)は残り得る</b>。</li>
+<li>国税庁 Web-API・銀行ポータル・eLTAX PCdesk への実接続。</li>
+<li>ロジック検証はモックであり、Excel 実機の getValues() が返す型(日付シリアル・空セル "")に合わせて実装したが、実機での再確認は手順書の受入テストで行う。</li>
+</ul>
+</section>
+
+<section class="ch" id="c10">
+<h2><span class="num">第10章</span>未確認事項・出典</h2>
+<h3>10-1. 未確認事項(一次情報で確認できていない)</h3>
+<ul>
+<li>PAD から Excel デスクトップの「自動化」タブ/スクリプトボタンを操作する公式手順(該当文書なし)。</li>
+<li>「HTTP 要求の受信時」トリガーの Premium 区分、Word Online (Business) コネクタの区分(今回の調査で一次資料未確認)。</li>
+<li>Run script from SharePoint library の GA 告知記事、Power Automate for Excel アドインの廃止日(Learn 本文に日付なし)。</li>
+<li>Office Scripts のキーボードショートカット(support 記事に記載なし)。</li>
+<li>eLTAX PCdesk の提出先件数上限、国税庁 Web-API の数値的レート制限、リース会社が申告する市町村数の統計。</li>
+<li>東京センチュリー/リコーリース/JA三井リース/NTTファイナンスの RPA 事例、Microsoft 公式のリース会社 Power Automate 事例(いずれも未発見)。</li>
+<li>残高確認書業務の公開記述、全銀固定長ファイルの廃止予定(未発見)。</li>
+</ul>
+<h3>10-2. 主な出典</h3>
+<div class="tblwrap"><table>
+<tr><th>区分</th><th>出典</th></tr>
+<tr><td>Office Scripts</td><td><a href="https://learn.microsoft.com/en-us/office/dev/scripts/testing/platform-limits" target="_blank" rel="noopener">Platform limits and requirements</a> / <a href="https://learn.microsoft.com/en-us/office/dev/scripts/testing/power-automate-troubleshooting" target="_blank" rel="noopener">Troubleshoot Office Scripts running in Power Automate</a> / <a href="https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration" target="_blank" rel="noopener">Run Office Scripts with Power Automate</a> / <a href="https://learn.microsoft.com/en-us/office/dev/scripts/overview/script-storage" target="_blank" rel="noopener">Script storage</a> / <a href="https://learn.microsoft.com/en-us/office/dev/scripts/develop/script-buttons" target="_blank" rel="noopener">Script buttons</a> / <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-office-scripts-settings" target="_blank" rel="noopener">Manage Office Scripts settings</a> / <a href="https://github.com/OfficeDev/office-scripts-docs-reference" target="_blank" rel="noopener">office-scripts-docs-reference(型定義)</a></td></tr>
+<tr><td>Power Automate / PAD</td><td><a href="https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/" target="_blank" rel="noopener">Excel Online (Business) connector</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/actions-reference/excel" target="_blank" rel="noopener">PAD Excel actions</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/trigger-desktop-flows" target="_blank" rel="noopener">Trigger desktop flows from cloud flows</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/manage-variables" target="_blank" rel="noopener">Manage variables</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/desktop-flow-connections" target="_blank" rel="noopener">Desktop flow connections</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/designer-workspace" target="_blank" rel="noopener">Designer workspace(テキスト貼り付け)</a> / <a href="https://learn.microsoft.com/en-us/power-platform/released-versions/power-automate-desktop" target="_blank" rel="noopener">Released versions</a> / <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/actions-reference/scripting" target="_blank" rel="noopener">Scripting actions</a> / <a href="https://www.microsoft.com/ja-jp/power-platform/products/power-automate/pricing" target="_blank" rel="noopener">価格(日本)</a> / <a href="https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types" target="_blank" rel="noopener">License types</a></td></tr>
+<tr><td>リース業務・制度</td><td><a href="https://www.leasing.or.jp/information/joukou.html" target="_blank" rel="noopener">リース事業協会 標準契約書の条項</a> / <a href="https://www.leasing.or.jp/studies/shinkaikei.html" target="_blank" rel="noopener">新リース会計基準 関連資料</a> / <a href="https://www.asb-j.jp/jp/accounting_standards_system/details.html?topics_id=157" target="_blank" rel="noopener">ASBJ 基準第34号</a> / <a href="https://www.eltax.lta.go.jp/news/02617" target="_blank" rel="noopener">eLTAX 償却資産</a> / <a href="https://www.invoice-kohyo.nta.go.jp/files/k-web-api-kinou.pdf" target="_blank" rel="noopener">公表システム Web-API 機能仕様</a> / <a href="https://www.tr.mufg.jp/houjin/mbd/manual/pdf/manual07.pdf" target="_blank" rel="noopener">預金口座振替 フォーマット(銀行公開)</a> / <a href="https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/tokusetsu/01.htm" target="_blank" rel="noopener">国税庁 電子取引関係</a> / <a href="https://www.riskmonster.co.jp/pressrelease/post-21137/" target="_blank" rel="noopener">リスクモンスター 反社個人API</a></td></tr>
+<tr><td>姉妹編(既存資料)</td><td><a href="../azure-openai-leasing-guide/sp-pad-officescripts.html" target="_blank" rel="noopener">確認依頼4項目 技術調査(SPリスト・PAD・クラウド連携・Office Scripts)</a> / <a href="../azure-openai-leasing-guide/index.html" target="_blank" rel="noopener">AOAI×Copilot×PP 調査報告書</a></td></tr>
+</table></div>
+</section>
+
+</div>
+<footer>作成: 2026-09-09 / 想定読者: リース会社 管理部門・情報システム部門の実施対応者 / 本資料の推奨は「〇〇が良いと想定する」であり、実施は実施対応者が確認と指示の上で行う。価格は年払い参考価格(税抜)で、変更され得る。</footer>
+</body>
+</html>

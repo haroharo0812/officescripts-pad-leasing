@@ -1,0 +1,52 @@
+/# PAD01 基幹システムへの契約登録(デスクトップフロー)
+   役割: クラウドフローから受け取った申込行(JSON)を1件ずつ基幹画面へ入力し、採番された基幹登録番号を返す。
+   入力変数(デザイナーで作成): InputRowsJson (テキスト) … Office Script 01 の okRows をそのまま JSON 文字列化したもの
+   出力変数(デザイナーで作成): ResultJson (テキスト) … [{"key":"A-0001","registeredNo":"K2026-000001","result":"OK","at":"2026/09/09 10:15"}, ...]
+   検証用: samples/dummy-kikan.html(ローカルの模擬基幹画面)を Edge で開いて ExecuteJavascript で入力する。
+          実基幹(Windowsアプリ)では、ExecuteJavascript の代わりにレコーダーで取得した UI 要素へ
+          「ウィンドウ内のテキストフィールドに入力する」「ウィンドウのUI要素をクリック」を使う(手順書 第6章)。
+   貼り付け方: PAD デザイナーの空フローを開き、本文をそのまま Ctrl+V。UI要素・入出力変数は別途作成する。
+   文字列の約束: $'''…''' 内の単引用符は \' と書く(ここでは JavaScript を二重引用符で書いて回避)。 #/
+SET DummyPageUrl TO $'''file:///C:/Users/HideoA/Desktop/Calude/officescripts-pad-leasing/samples/dummy-kikan.html'''
+Variables.CreateNewList List=> ResultList
+Variables.ConvertJsonToCustomObject Json: InputRowsJson CustomObject=> Rows
+WebAutomation.LaunchEdge.LaunchEdge Url: DummyPageUrl WindowState: WebAutomation.BrowserWindowState.Normal ClearCache: False ClearCookies: False WaitForPageToLoadTimeout: 60 Timeout: 60 BrowserInstance=> Browser
+LOOP FOREACH CurrentRow IN Rows
+    SET Status TO $'''NG'''
+    SET RegNo TO $''''''
+    SET RegAt TO $''''''
+    BLOCK RegisterOne
+    ON BLOCK ERROR
+        SET Status TO $'''NG'''
+        SET RegNo TO $'''(例外)'''
+    END
+        SET FillScript TO $'''function ExecuteScript() {
+  var set = function(id, v) { document.getElementById(id).value = v; };
+  set("appNo", "%CurrentRow['applicationNo']%");
+  set("custName", "%CurrentRow['customerName']%");
+  set("custKana", "%CurrentRow['customerKana']%");
+  set("price", "%CurrentRow['price']%");
+  set("months", "%CurrentRow['months']%");
+  set("fee", "%CurrentRow['monthlyFee']%");
+  set("bank", "%CurrentRow['bankCode']%-%CurrentRow['branchCode']%-%CurrentRow['accountType']%-%CurrentRow['accountNo']%");
+  set("tnum", "%CurrentRow['invoiceNo']%");
+  document.getElementById("register").click();
+  var r = document.getElementById("result");
+  return (r.dataset.status || "NG") + "|" + (r.dataset.regno || "") + "|" + (r.dataset.at || "");
+}'''
+        WebAutomation.ExecuteJavascript BrowserInstance: Browser Javascript: FillScript Result=> JsResult
+        Text.SplitText.SplitWithDelimiter Text: JsResult CustomDelimiter: $'''|''' IsRegEx: False Result=> Parts
+        SET Status TO Parts[0]
+        SET RegNo TO Parts[1]
+        SET RegAt TO Parts[2]
+    END
+    IF Status = $'''OK''' THEN
+        Logging.LogMessage Message: $'''登録OK %CurrentRow['applicationNo']% → %RegNo%''' LogLevel: Logging.LogLevel.InfoLevel
+    ELSE
+        Logging.LogMessage Message: $'''登録NG %CurrentRow['applicationNo']%''' LogLevel: Logging.LogLevel.WarningLevel
+    END
+    SET Item TO { 'key': CurrentRow['applicationNo'], 'registeredNo': RegNo, 'result': Status, 'at': RegAt }
+    Variables.AddItemToList Item: Item List: ResultList
+END
+WebAutomation.CloseWebBrowser BrowserInstance: Browser
+Variables.ConvertCustomObjectToJson CustomObject: ResultList Json=> ResultJson

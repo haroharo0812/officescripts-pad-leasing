@@ -1,0 +1,47 @@
+/# PAD03 全銀ファイルの文字コード変換と、インターネットバンキングへのアップロード支援(有人)
+   役割: Office Script 05 が生成しクラウドフローが SharePoint に保存した UTF-8 のテキストを、銀行が受け付ける
+        Shift_JIS(Windows の ANSI=CP932) へ変換して所定フォルダに置き、120バイト固定長を再確認してから
+        銀行ポータルを開き、担当者に「ログイン→アップロード→承認」を依頼する。
+   設計方針: ログイン情報(ID/パスワード/ワンタイム)は PAD に持たせない。アップロードと承認は人が行う(有人実行)。
+   入力変数: SourceFile (テキスト) … OneDrive/SharePoint 同期フォルダー上の UTF-8 ファイルのフルパス
+             OutputFolder (テキスト) … 変換後ファイルの配置先(例: C:\Bank\Upload)
+             PortalUrl (テキスト) … 銀行ポータルのURL
+   出力変数: ConvertedFile (テキスト) / RecordCount (数値) / Status (テキスト)
+   注意: OneDrive 同期フォルダー上のファイルは「常にこのデバイス上に保持する」を設定しておく(PAD既知の制限の回避) #/
+SET Status TO $'''NG'''
+File.ReadTextFromFile.ReadTextAsList File: SourceFile Encoding: File.TextFileEncoding.UTF8 Contents=> Lines
+SET RecordCount TO 0
+SET BadLines TO 0
+LOOP FOREACH Line IN Lines
+    IF Line <> $'''''' THEN
+        SET RecordCount TO RecordCount + 1
+        IF Length(Line) <> 120 THEN
+            SET BadLines TO BadLines + 1
+        END
+    END
+END
+IF BadLines > 0 THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''全銀ファイル検査''' Message: $'''120桁でない行が %BadLines% 行あります。処理を中止します。''' Icon: Display.Icon.ErrorIcon Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> ButtonPressed
+    EXIT Code: 1 ErrorMessage: $'''レコード長エラー'''
+END
+File.GetPathPart File: SourceFile RootPath=> RootPath Directory=> Directory FileName=> FileName FileNameWithoutExtension=> FileNameNoExtension Extension=> FileExtension
+DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> Now
+Text.ConvertDateTimeToText.FromCustomDateTime DateTime: Now CustomFormat: $'''yyyyMMdd_HHmm''' Result=> Stamp
+SET ConvertedFile TO $'''%OutputFolder%\\%FileNameNoExtension%_%Stamp%_SJIS.txt'''
+Folder.Create FolderPath: OutputFolder FolderName: $'''.''' Folder=> CreatedFolder
+Text.JoinText.JoinWithDelimiter List: Lines StandardDelimiter: Text.StandardDelimiter.NewLine DelimiterTimes: 1 Result=> Joined
+File.WriteText File: ConvertedFile TextToWrite: Joined AppendNewLine: True IfFileExists: File.IfFileExists.Overwrite Encoding: File.FileEncoding.ANSI
+Logging.LogMessage Message: $'''変換完了 %ConvertedFile% (%RecordCount% 行)''' LogLevel: Logging.LogLevel.InfoLevel
+WebAutomation.LaunchEdge.LaunchEdge Url: PortalUrl WindowState: WebAutomation.BrowserWindowState.Maximized ClearCache: False ClearCookies: False WaitForPageToLoadTimeout: 60 Timeout: 60 BrowserInstance=> Browser
+Clipboard.SetText Text: ConvertedFile
+Display.ShowMessageDialog.ShowMessage Title: $'''銀行ポータル アップロード''' Message: $'''変換済みファイルのパスをクリップボードにコピーしました。
+%ConvertedFile%
+
+1. ポータルにご自身でログインしてください(ID/パスワード/ワンタイムはPADは扱いません)
+2. 総合振込/口座振替のファイルアップロード画面で、上記ファイルを選択してください
+3. 内容確認・承認までを終えてから [OK] を押してください''' Icon: Display.Icon.Information Buttons: Display.Buttons.OKCancel DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> ButtonPressed
+IF ButtonPressed = $'''OK''' THEN
+    SET Status TO $'''OK'''
+ELSE
+    SET Status TO $'''CANCELLED'''
+END

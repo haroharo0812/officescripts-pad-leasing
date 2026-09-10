@@ -1,0 +1,106 @@
+### Excel.Common
+### Image.Common
+ENUM ImageFinderAlgorithm : Legacy,Template
+ENUM SearchTarget : EntireScreen,ForegroundWindow
+ENUM SourceScanMode : Whole,SpecificSubregion,RegionRelativeToImage
+### MouseAndKeyboard.Common
+ENUM OcrEngineError : NotAlive,DataPathFolderNotFound,Generic
+ENUM ClickType : LeftClick,RightClick,DoubleClick,LeftButtonDown,LeftButtonUp,RightButtonDown,RightButtonUp,MiddleClick
+ENUM MouseMovementStyleFromPreviousPositionToNew : Instant,AnimateFast,AnimateNormal,AnimateSlow
+ENUM MousePointerState : Arrow,AppStarting,Cross,Hand,Help,IBeam,WaitCursor
+ENUM MovementStyle : Instant,AnimateSlow,AnimateNormal,AnimateFast
+ENUM MultiStateKey : CapsLock,NumLock,ScrollLock
+ENUM PositionOnImage : TopLeft,TopCenter,TopRight,MiddleLeft,MiddleCenter,MiddleRight,BottomLeft,BottomCenter,BottomRight
+ENUM PositionRelativeTo : Screen,ActiveWindow,CurrentMousePosition
+ENUM WaitForMouseEventMode : Change,Become,BecomeNot
+### OfficeAutomation.Common
+### TerminalEmulation.Common
+ENUM TerminalEmulationProviderEnum : Reflection,HLLAPI
+ENUM TerminalEmulationConfigurationEnum : ExistingProfile,SpecifyConnectionInfo
+ENUM TerminalEmulationHostTypeEnum : IBM3270,IBM5250
+ENUM TerminalEmulationSetTextSourceEnum : CursorPosition,Field
+ENUM TerminalEmulationGetTextSourceEnum : Field,EntireScreen,CursorPosition,SpecificPosition
+ENUM TerminalEmulationWaitForTextSourceEnum : Screen,Field
+ENUM TerminalEmulationGetFieldByEnum : Label,Index,Position
+ENUM TerminalEmulationControlKeyEnum : Transmit,AltCursor,Attention,BackSpace,BackTab,BlockToggle,Break,Cancel,Center,Clear,ClearComm,ClearDisplay,ClearLine,ClearPage,ClearPartition,Comma,CommandLine,CommandWindow,Compose,CtrlF1,CtrlF2,CtrlF3,CtrlF4,CtrlF5,CtrlF6,CtrlF7,CtrlF8,CtrlF9,CtrlF10,CtrlF11,CtrlF12,CtrlShiftF1,CtrlShiftF2,CtrlShiftF3,CtrlShiftF4,CtrlShiftF5,CtrlShiftF6,CtrlShiftF7,CtrlShiftF8,CtrlShiftF9,CtrlShiftF10,CtrlShiftF11,CtrlShiftF12,CursorBlink,CursorSelect,Decimal,Delete,DeleteChar,DeleteLine,DeleteWord,DestructiveBackSpace,Disconnect,Do,Down,DownDouble,Dup,Duplicate,EditScript,End,EndOfField,Erase_Eof,EraseEOL,EraseEOP,EraseInput,Escape,ExtGr,F1,F2,F3,F4,F5,F6,F7,F8,F9,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,F25,F26,F27,F28,F29,F30,F31,F32,F33,F34,F35,F36,F37,F38,F39,F40,F41,F42,F43,F44,F45,F46,F47,F48,FieldDelimiter,FieldExit,FieldMark,FieldMinus,FieldPlus,Find,HardReset,Help,Hex,Hex00,Hex01,Hex02,Hex03,Hex04,Hex05,Hex06,Hex07,Hex08,Hex09,Hex0A,Hex0B,Hex0C,Hex0D,Hex0E,Hex0F,Hex10,Hex11,Hex12,Hex13,Hex14,Hex15,Hex16,Hex17,Hex18,Hex19,Hex1A,Hex1B,Hex1C,Hex1D,Hex1E,Hex1F,Hex7F,Hold,HoldClear,HoldSet,Home,HomeDown,HomeUp,Insert,InsertChar,InsertHere,InsertLine,InsertMode,InvalidKey,KeyPad0,KeyPad1,KeyPad2,KeyPad3,KeyPad4,KeyPad5,KeyPad6,KeyPad7,KeyPad8,KeyPad9,Left,LeftDouble,LineFeed,Minus,MonitorToggle,NewLine,NextPage,NextScreen,NextWord,Nul,NumLock,PA1,PA2,PA3,Page,PageDown,PageUp,PanLeft,PanRight,PartitionJump,PF1,PF2,PF3,PF4,PlusCr,PreviousWord,PrevPage,PrevScreen,Print,PrintLine,PrintMsg,PrintScreen,Remove,Replace,Reset,Return,ReverseField,Right,RightDouble,RollDown,RollUp,RuleLine,RunScript,ScrollDown,ScrollLeft,ScrollRight,ScrollUp,Select,Send,SendAnswerBack,SendDelete,SendLine,SendMsg,ShiftBackspace,ShiftDelete,ShiftDown,ShiftF1,ShiftF2,ShiftF3,ShiftF4,ShiftF5,ShiftF6,ShiftF7,ShiftF8,ShiftF9,ShiftF10,ShiftF11,ShiftF12,ShiftF13,ShiftF14,ShiftF15,ShiftF16,ShiftF17,ShiftF18,ShiftF19,ShiftF20,ShiftHome,ShiftInsert,ShiftLeft,ShiftPrintScreen,ShiftRight,ShiftUp,SoftReset,SystemRequest,Tab,TekZoom,TermNextPage,TermPrevPage,Test,TextAssistBeginBold,TextAssistBeginOfLine,TextAssistBeginUnderline,TextAssistBottomOfPage,TextAssistCarrierReturn,TextAssistCenter,TextAssistEndBold,TextAssistEndOfLine,TextAssistHalfIndexDown,TextAssistHalfIndexUp,TextAssistInsertSymbols,TextAssistNextStop,TextAssistNextTextColumn,TextAssistPageEnd,TextAssistRequiredSpace,TextAssistRequiredTab,TextAssistStop,TextAssistTextTabAdvance,TextAssistTopOfPage,TextAssistWordUnderline,TraceToggle,Udk10,Udk6,Udk7,Udk8,Udk9,Udk11,Udk12,Udk13,Udk14,Udk15,Udk16,Udk17,Udk18,Udk19,Udk20,Up,UpDouble
+ENUM ReasonTypeEnum : Other,LabelNotFound,IndexOutOfBounds,PositionOutOfBounds,NoFieldExistsOnPosition,KeyNotSupported,UnformattedScreen,InputRejected,PositionNotSupported,OperationUnavailable,TextNotFound,InvalidRegex
+### Triggers.Common
+ENUM KeyModifiers : None,Ctrl,Alt,Shift,Win
+ENUM RuntimeElementType : UIElement,WebElement
+ENUM TriggerKey : A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,D0,D1,D2,D3,D4,D5,D6,D7,D8,D9,NumPad0,NumPad1,NumPad2,NumPad3,NumPad4,NumPad5,NumPad6,NumPad7,NumPad8,NumPad9,F1,F2,F3,F4,F5,F6,F7,F8,F9,F10,F11,F12,Space,Enter,Back,Home,Delete,PageUp,PageDown,Tab,CapsLock,NumLock,Left,Right,Up,Down,Escape,Insert
+ENUM TriggerMode : Release,Press
+ENUM TriggerMouseButton : None,Left,Middle,Right
+ENUM TriggerPolicy : OneTime,Sequential
+ENUM TriggerType : MouseClick,Keyboard
+### UIAutomation.Common
+ENUM SendKeysError : InvalidKeyStrokes,InvalidApp
+ENUM CheckboxesScanMode : GetSelectedCheckboxesInGroup,GetStateOfCheckbox
+ENUM FindWindowBy : Control,InstanceOrHandle,TitleAndClass
+ENUM GetWindowModeEnum : SpecificWindow,GetForegroundWindow
+ENUM RadiobuttonScanMode : GetSelectedRadiobuttonInGroup,GetRadiobuttonState
+ENUM SendKeysTo : Foreground,Control,InstanceOrHandle,TitleAndClass
+ENUM UIWindowRetractionModeEnum : ByWindowControl,ByWindowInstanceVariantOrHandle,ByTitleAndClass
+ENUM WaitForWindowEventEnum : Open,Close,GetFocus,LoseFocus
+### Web.Common
+### WebAutomation.Common
+ENUM ErrorType : NotFound,AccessDenied,UnableToRun,NoWindowHandle
+ENUM State : Uninitialized,NoHtmlDocument
+ENUM BrowserLaunchOperation : LaunchNew,AttachToRunning,ClearCache,ClearCookies,ClearCacheOrCookies
+ENUM SaveMode : File,Clipboard
+ENUM AttachMode : ByTitle,ByUrl,ForegroundWindow
+ENUM BrowserCommunicationMethod : Extension,WebDriver
+ENUM BrowserWindowState : Normal,Maximized,Minimized
+ENUM CheckboxState : Checked,Unchecked
+ENUM ClickType : LeftClick,RightClick,DoubleClick,LeftButtonDown,LeftButtonUp,RightButtonDown,RightButtonUp,MiddleClick
+ENUM ContainsMode : Element,Text
+ENUM DetailsType : Description,MetaKeywords,Title,Text,Source,URLAddress
+ENUM ElementState : Enabled,Disabled
+ENUM ExtractionMode : Undefined,SingleValue,HandpickedValues,List,Table,EntireHtmlTable
+ENUM FileFormat : Bmp,Gif,Jpg,Png,Tiff
+ENUM HandleDialogAction : CloseIt,PressButton,DoNothing
+ENUM IfWebPage : ContainsElement,DoesNotContainElement,ContainsText,DoesNotContainText
+ENUM InternetExplorerLaunchMode : LaunchNewInternetExplorer,AttachToRunningInternetExplorer,LaunchNewAutomationBrowser
+ENUM LaunchNewChromeMode : LaunchNewChrome,AttachToRunningChrome
+ENUM LaunchMode : LaunchNew,Attach
+ENUM LaunchNewEdgeMode : LaunchNewEdge,AttachToRunningEdge
+ENUM LaunchNewFirefoxMode : LaunchNewFirefox,AttachToRunningFirefox
+ENUM LaunchWindowState : Normal,Maximized,Minimized
+ENUM MatchMode : Mixed,Exact,Partial,Regex
+ENUM NavigationType : NavigateToUrl,NavigateBack,NavigateForward,ReloadWebPage
+ENUM PiPUserDataFolderModeEnum : AutomaticProfile,DefaultProfile,CustomProfile
+ENUM PopulateTextMode : Replace,Append
+ENUM RectangleEdgePoint : TopLeft,TopCenter,TopRight,MiddleLeft,MiddleCenter,MiddleRight,BottomLeft,BottomCenter,BottomRight
+ENUM StoreDataMode : Variable,ExcelSpreadsheet
+ENUM WaitForWebPage : ToContainElement,ToNotContainElement,ToContainText,ToNotContainText
+ENUM WebPageDropDownListOperation : ClearAllOptions,SelectOptionsByName,SelectOptionsByIndex
+ENUM WebPageImageCapturingOperation : CaptureEntireWebPage,CaptureSpecificWebPageElement
+ENUM WebPagePropertiesExtractionOperation : ExtractDescription,ExtractMetaKeywords,ExtractTitle,ExtractWebPageText,ExtractWebPageSource,GetWebBrowsersCurrentURLAddress
+ENUM WebPageScreenshotOperation : WebPage,Element
+ENUM WebPageScreenshotSaveMode : Clipboard,File
+### Image.Utilities
+### OCR.Utilities
+ENUM MODILanguage : ChineseSimplified,ChineseTraditional,Czech,Danish,Dutch,English,Finnish,French,German,Greek,Hungarian,Italian,Japanese,Korean,Norwegian,Polish,Portuguese,Russian,Spanish,Swedish,Turkish
+ENUM OCREngineSetUp : WindowsOCR,Tesseract,Predefined,TesseractCustom,MODI
+ENUM OCREngineType : WindowsOcr,Tesseract,Predefined
+ENUM OCRSource : Screen,ForegroundWindow,File
+ENUM OCRTesseractLanguage : English,German,Spanish,French,Italian,Other
+ENUM TesseractLanguage : English,German,Spanish,French,Italian
+ENUM WindowsOcrLanguage : ChineseSimplified,ChineseTraditional,Czech,Danish,Dutch,English,Finnish,French,German,Greek,Hungarian,Italian,Japanese,Korean,Norwegian,Polish,Portuguese,Romanian,Russian,SerbianCyrillic,SerbianLatin,Slovak,Spanish,Swedish,Turkish
+### Text.Utilities
+ENUM CSVColumnsSeparator : SystemDefault,Comma,Semicolon,Tab
+ENUM CSVColumnsSeparatorType : Predefined,Custom,FixedColumnWidths
+### Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK
+ENUM Visibility : Visible,Hidden
+ENUM ConstraintType : Invalid,Boolean,Enum
+### SDK.Extended
+ENUM ActionExecutionStatus : Success,Error,Cancelled,Terminate
+ENUM TerminationOperation : ExitFlow,Shutdown,Restart,Sleep,Hibernate,LogOff
+ENUM ActionErrorType : Invalid,User,Platform,Unknown
+ENUM ArgumentSyntaxFormat : Text,Xml,Json,Python,JavaScript,VBScript,PowerShell,SQL,CSharp
+ENUM DeprecationStatus : Obsolete,Hidden
+ENUM ExceptionHandlingMode : ThrowError,GoToNextAction
+ENUM ExecutionScope : CloudConnectors,WorkQueuesUpdate,WorkQueuesEnqueue,WorkQueuesRead,GPT,PPApiCloudConnectors,SelfHeal,EnvironmentVariables,Credentials,Governance,SelfHealControlImageLocal,RepairWithCua
+ENUM ExecutionTrigger : PadDesigner,PadConsole,Cloud
+ENUM FontFamily : PADMDL2
+ENUM RepositoryType : Image,Control
+ENUM Operator : EqualTo,NotEqualTo,Contains,StartsWith,EndsWith,RegexMatch,None

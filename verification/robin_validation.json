@@ -1,0 +1,60 @@
+[
+ {
+  "file": "PAD01_基幹登録_契約入力.robin.txt",
+  "syntax": "FILE=PAD01_基幹登録_契約入力.robin.txt statements=27 errors=0",
+  "actions_checked": 10,
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "file": "PAD02_適格請求書番号照会.robin.txt",
+  "syntax": "FILE=PAD02_適格請求書番号照会.robin.txt statements=16 errors=0",
+  "actions_checked": 7,
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "file": "PAD03_全銀ファイル変換と銀行ポータル起動.robin.txt",
+  "syntax": "FILE=PAD03_全銀ファイル変換と銀行ポータル起動.robin.txt statements=33 errors=0",
+  "actions_checked": 12,
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "file": "PAD04_口座振替結果ファイル取込.robin.txt",
+  "syntax": "FILE=PAD04_口座振替結果ファイル取込.robin.txt statements=28 errors=0",
+  "actions_checked": 11,
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "file": "PAD05_電帳法_ファイル改名と年月フォルダ移動.robin.txt",
+  "syntax": "FILE=PAD05_電帳法_ファイル改名と年月フォルダ移動.robin.txt statements=25 errors=0",
+  "actions_checked": 12,
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ },
+ {
+  "file": "PAD06_償却資産税_PCdesk取込支援.robin.txt",
+  "syntax": "FILE=PAD06_償却資産税_PCdesk取込支援.robin.txt statements=21 errors=0",
+  "actions_checked": 11,
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "BCL列挙(実機DLL外・未検証): System.ProcessWindowStyle.Normal"
+  ]
+ },
+ {
+  "file": "PAD07_基幹日次エクスポートと配置.robin.txt",
+  "syntax": "FILE=PAD07_基幹日次エクスポートと配置.robin.txt statements=21 errors=0",
+  "actions_checked": 10,
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ }
+]

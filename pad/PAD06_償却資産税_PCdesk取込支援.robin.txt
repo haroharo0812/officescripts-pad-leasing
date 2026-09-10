@@ -1,0 +1,34 @@
+/# PAD06 償却資産税 申告: eLTAX PCdesk(DL版)への CSV 取込を支援する(半自動・有人)
+   役割: Office Script 03 が作った「申告_明細」を、クラウドフローが CSV として SharePoint に保存 → 同期フォルダーから
+        取り出し、PCdesk が要求する CSV レイアウト(公開仕様書「固定資産税(償却資産)申告書 種類別明細書 CSVレイアウト仕様書」)
+        に合わせた列順・文字コードで配置し、PCdesk を起動して担当者に取込手順を案内する。
+        PCdesk 画面そのものの操作(取込ボタン等)はレコーダーで UI 要素を取得してから追加する(バージョン更新で変わり得る)。
+        電子署名(マイナンバーカード/商業登記電子証明書)は人が行う。
+   入力変数: CsvSource (テキスト) … 同期フォルダー上の CSV(UTF-8) / PcdeskExe (テキスト) 例 C:\Program Files (x86)\PCdesk\PCdesk.exe
+             DropFolder (テキスト) 例 C:\eLTAX\import
+   出力変数: PreparedCsv (テキスト) / Status (テキスト)
+   出典: eLTAX 特設ページ(複数申告書一括作成手続きガイド 1.2版 2024-12 / CSV作成支援ツール) #/
+SET Status TO $'''NG'''
+File.ReadTextFromFile.ReadText File: CsvSource Encoding: File.TextFileEncoding.UTF8 Content=> CsvText
+DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> Now
+Text.ConvertDateTimeToText.FromCustomDateTime DateTime: Now CustomFormat: $'''yyyyMMdd''' Result=> Stamp
+SET PreparedCsv TO $'''%DropFolder%\\shokyaku_%Stamp%.csv'''
+Folder.Create FolderPath: DropFolder FolderName: $'''.''' Folder=> DropFolderObj
+File.WriteText File: PreparedCsv TextToWrite: CsvText AppendNewLine: False IfFileExists: File.IfFileExists.Overwrite Encoding: File.FileEncoding.ANSI
+Logging.LogMessage Message: $'''PCdesk 取込用 CSV を配置: %PreparedCsv%''' LogLevel: Logging.LogLevel.InfoLevel
+IF (File.IfFile.Exists File: PcdeskExe) THEN
+    System.RunApplication.RunApplicationAndWaitToLoad ApplicationPath: PcdeskExe WindowStyle: System.ProcessWindowStyle.Normal Timeout: 60 ProcessId=> ProcessId WindowHandle=> WindowHandle
+ELSE
+    Display.ShowMessageDialog.ShowMessage Title: $'''PCdesk''' Message: $'''PCdesk(DL版)が見つかりません: %PcdeskExe%''' Icon: Display.Icon.Warning Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> ButtonPressed
+END
+Clipboard.SetText Text: PreparedCsv
+Display.ShowMessageDialog.ShowMessage Title: $'''償却資産 申告データ取込''' Message: $'''取込用 CSV のパスをクリップボードにコピーしました。
+%PreparedCsv%
+
+PCdesk(DL版)で [申告データ作成] → [固定資産税(償却資産)] → [CSV取込] を選び、上記ファイルを指定してください。
+提出先(市区町村)ごとの分割・電子署名・送信は PCdesk 上で行います。完了したら [OK] を押してください。''' Icon: Display.Icon.Information Buttons: Display.Buttons.OKCancel DefaultButton: Display.DefaultButton.Button1 IsTopMost: True ButtonPressed=> ButtonPressed
+IF ButtonPressed = $'''OK''' THEN
+    SET Status TO $'''OK'''
+ELSE
+    SET Status TO $'''CANCELLED'''
+END

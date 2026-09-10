@@ -1,0 +1,833 @@
+Excel.ActivateCellInExcel.ActivateCell | args: Column Instance Row | fixed: SpecifyCellsMode=0
+Excel.ActivateCellInExcel.ActivateCellRelativeTo | args: Direction Instance OffsetFromActiveCell | fixed: SpecifyCellsMode=1
+Excel.ActivateCellInExcel.ActivateNamedCell | args: Instance CellName | fixed: SpecifyCellsMode=2
+Excel.AppendCells.AppendCellsActiveSheetHeader | args: HeaderName Instance | fixed: Mode=0 HasHeaders=True
+Excel.AppendCells.AppendCellsActiveSheetColumn | args: ColumnName Instance | fixed: Mode=0 HasHeaders=False
+Excel.AppendCells.AppendCellsNamedCellHeader | args: CellName HeaderName Instance | fixed: Mode=1 HasHeaders=True
+Excel.AppendCells.AppendCellsNamedCellColumn | args: CellName ColumnName Instance | fixed: Mode=1 HasHeaders=False
+Excel.AutoFillCells.AutoFillNamedCells | args: Instance SourceCellName DestinationCellName | fixed: Mode=0
+Excel.AutoFillCells.AutoFillCellsFromCoordinates | args: DestinationColumn DestinationRow EndColumn EndRow Instance StartColumn StartRow | fixed: Mode=1
+Excel.ClearCellsFromExcel.ClearCells | args: Instance StartColumn StartRow EndColumn EndRow | fixed: SpecifyCellsMode=0
+Excel.ClearCellsFromExcel.ClearCellsRelativeTo | args: Instance HorizontalDirection OffsetX VerticalDirection OffsetY | fixed: SpecifyCellsMode=1
+Excel.ClearCellsFromExcel.ClearNamedCell | args: Instance CellName | fixed: SpecifyCellsMode=2
+Excel.ClearCellsFromExcel.ClearSingleCell | args: Instance SingleCellColumn SingleCellRow | fixed: SpecifyCellsMode=3
+Excel.ClearFilterFromExcel.ClearFilterWorksheet | args: Instance | fixed: ClearFilterMode=0 ClearFiltersSpecificColumn=False
+Excel.ClearFilterFromExcel.ClearFilterSpecificColumnWorksheet | args: Instance Column | fixed: ClearFilterMode=0 ClearFiltersSpecificColumn=True
+Excel.ClearFilterFromExcel.ClearFilterTable | args: Instance TableName | fixed: ClearFilterMode=1 ClearFiltersSpecificColumn=False
+Excel.ClearFilterFromExcel.ClearFilterTableSpecificColumn | args: Instance TableName Column | fixed: ClearFilterMode=1 ClearFiltersSpecificColumn=True
+Excel.CloseExcel.Close | args: Instance | fixed: CloseMode=0
+Excel.CloseExcel.CloseAndSave | args: Instance | fixed: CloseMode=1
+Excel.CloseExcel.CloseAndSaveAs | args: DocumentFormat DocumentPath Instance XmlMapName | fixed: CloseMode=2
+Excel.CopyCellsFromExcel.Copy | args: Instance | fixed: CopyMode=2
+Excel.CopyCellsFromExcel.CopyCell | args: Instance StartColumn StartRow | fixed: CopyMode=0
+Excel.CopyCellsFromExcel.CopyCells | args: EndColumn EndRow Instance StartColumn StartRow | fixed: CopyMode=1
+Excel.CopyCellsFromExcel.CopyAllCells | args: Instance | fixed: CopyMode=3
+Excel.CopyCellsFromExcel.CopyNamedCell | args: Instance CellName | fixed: CopyMode=4
+Excel.CopyExcelWorksheet.CopyWorksheetWithIndex | args: SourceInstance SourceWorksheetIndex TargetInstance TargetWorksheetName PasteWorksheetPosition | fixed: FindWorksheetMode=0
+Excel.CopyExcelWorksheet.CopyWorksheetWithName | args: SourceInstance SourceWorksheetName TargetInstance TargetWorksheetName PasteWorksheetPosition | fixed: FindWorksheetMode=1
+Excel.DeleteCellsAction.DeleteCell | args: Instance StartColumn StartRow ShiftCellsDirection | fixed: DeleteCellsMode=0
+Excel.DeleteCellsAction.DeleteCells | args: Instance StartColumn StartRow EndColumn EndRow ShiftCellsDirection | fixed: DeleteCellsMode=1
+Excel.DeleteWorksheet.DeleteWorksheetByIndex | args: Index Instance | fixed: FindWorksheetBy=0
+Excel.DeleteWorksheet.DeleteWorksheetByName | args: Instance Name | fixed: FindWorksheetBy=1
+Excel.FilterCellsFromExcel.FilterSimpleWorksheet | args: Instance Column SimpleFilterValues | fixed: FilterMode=0 IsAdvancedFilter=False
+Excel.FilterCellsFromExcel.FilterAdvancedWorksheet | args: Instance Column AdvancedFilterLogicalOperator AdvancedFilterFirstConditionOperator AdvancedFilterFirstConditionValue AdvancedFilterSecondConditionOperator AdvancedFilterSecondConditionValue | fixed: FilterMode=0 IsAdvancedFilter=True
+Excel.FilterCellsFromExcel.FilterSimpleTable | args: Instance Column TableName SimpleFilterValues | fixed: FilterMode=1 IsAdvancedFilter=False
+Excel.FilterCellsFromExcel.FilterAdvancedTable | args: Instance Column TableName AdvancedFilterLogicalOperator AdvancedFilterFirstConditionOperator AdvancedFilterFirstConditionValue AdvancedFilterSecondConditionOperator AdvancedFilterSecondConditionValue | fixed: FilterMode=1 IsAdvancedFilter=True
+Excel.FilterCellsFromExcel.FilterSimpleRangeNamedCell | args: Instance Column NamedCell SimpleFilterValues | fixed: FilterMode=2 FilterRangeMode=0 IsAdvancedFilter=False
+Excel.FilterCellsFromExcel.FilterAdvancedRangeNamedCell | args: Instance Column NamedCell AdvancedFilterLogicalOperator AdvancedFilterFirstConditionOperator AdvancedFilterFirstConditionValue AdvancedFilterSecondConditionOperator AdvancedFilterSecondConditionValue | fixed: FilterMode=2 FilterRangeMode=0 IsAdvancedFilter=True
+Excel.FilterCellsFromExcel.FilterSimpleRangeCoordinates | args: Instance Column StartColumn StartRow EndColumn EndRow SimpleFilterValues | fixed: FilterMode=2 FilterRangeMode=1 IsAdvancedFilter=False
+Excel.FilterCellsFromExcel.FilterAdvancedRangeCoordinates | args: Instance Column StartColumn StartRow EndColumn EndRow AdvancedFilterFirstConditionOperator AdvancedFilterFirstConditionValue AdvancedFilterSecondConditionOperator AdvancedFilterSecondConditionValue AdvancedFilterLogicalOperator | fixed: FilterMode=2 FilterRangeMode=1 IsAdvancedFilter=True
+Excel.FindAndReplaceAction.FindSingle | args: Instance MatchCase MatchEntireCellContents SearchBy TextToFind FoundColumnIndex FoundRowIndex | fixed: Mode=1 AllMatches=False
+Excel.FindAndReplaceAction.FindAndReplaceSingle | args: Instance MatchCase MatchEntireCellContents SearchBy TextToFind TextToReplaceWith FoundColumnIndex FoundRowIndex | fixed: Mode=2 AllMatches=False
+Excel.FindAndReplaceAction.FindAll | args: Instance MatchCase MatchEntireCellContents SearchBy TextToFind Cells | fixed: Mode=1 AllMatches=True
+Excel.FindAndReplaceAction.FindAndReplaceAll | args: Instance MatchCase MatchEntireCellContents SearchBy TextToFind TextToReplaceWith Cells | fixed: Mode=2 AllMatches=True
+Excel.LaunchExcel.Launch | args: Visible LoadAddInsAndMacros Instance UseMachineLocale | fixed: LaunchExcelMode=0 LaunchInNewInstance=True
+Excel.LaunchExcel.LaunchAndOpen | args: Instance LoadAddInsAndMacros ReadProtectionPassword WriteProtectionPassword UseMachineLocale Path ReadOnly Visible | fixed: LaunchExcelMode=1 LaunchInNewInstance=True
+Excel.LaunchExcel.LaunchUnderExistingProcess | args: Visible Instance UseMachineLocale | fixed: LaunchExcelMode=0 LaunchInNewInstance=False
+Excel.LaunchExcel.LaunchAndOpenUnderExistingProcess | args: Instance ReadProtectionPassword WriteProtectionPassword UseMachineLocale Path ReadOnly Visible | fixed: LaunchExcelMode=1 LaunchInNewInstance=False
+Excel.LookupRange.LookupRangeNamedCellNonArray | args: Instance LookupValue CellName ValuesCellName Result | fixed: Mode=0 IsArrayForm=False
+Excel.LookupRange.LookupRangeNamedCellArray | args: Instance LookupValue CellName Result | fixed: Mode=0 IsArrayForm=True
+Excel.LookupRange.LookupRangeCoordinatesNonArray | args: Instance LookupValue StartColumn StartRow EndColumn EndRow ValuesStartColumn ValuesStartRow ValuesEndColumn ValuesEndRow Result | fixed: Mode=1 IsArrayForm=False
+Excel.LookupRange.LookupRangeCoordinatesArray | args: Instance LookupValue StartColumn StartRow EndColumn EndRow Result | fixed: Mode=1 IsArrayForm=True
+Excel.PasteCellsToExcel.Paste | args: Instance | fixed: PasteMode=1
+Excel.PasteCellsToExcel.PasteAt | args: Column Instance Row | fixed: PasteMode=0
+Excel.PasteCellsToExcel.PasteAtNamedCell | args: Instance CellName | fixed: PasteMode=2
+Excel.ReadCellFormula.ReadFormulaFromCellCoordinates | args: Instance Column Row CellFormula | fixed: Mode=0
+Excel.ReadCellFormula.ReadFormulaFromNamedCell | args: Instance CellName CellFormula | fixed: Mode=1
+Excel.ReadFromExcel.Read | args: FirstLineIsHeader Instance RangeValue GetCellContentsMode | fixed: ReadMode=2
+Excel.ReadFromExcel.ReadCell | args: CellValue Instance GetCellContentsMode StartColumn StartRow | fixed: ReadMode=0
+Excel.ReadFromExcel.ReadCells | args: EndColumn EndRow FirstLineIsHeader Instance RangeValue GetCellContentsMode StartColumn StartRow | fixed: ReadMode=1
+Excel.ReadFromExcel.ReadAllCells | args: FirstLineIsHeader Instance RangeValue GetCellContentsMode | fixed: ReadMode=3
+Excel.ReadFromExcel.ReadNamedCell | args: Instance RangeValue GetCellContentsMode CellName TrimEmptyCells | fixed: ReadMode=4
+Excel.RenameWorksheet.RenameWorksheetWithIndex | args: Index Instance NewName | fixed: FindWorksheetBy=0
+Excel.RenameWorksheet.RenameWorksheetWithName | args: Instance Name NewName | fixed: FindWorksheetBy=1
+Excel.ResizeColumnsOrRowsAction.AutofitAllColumns | args: Instance | fixed: ResizeTarget=0 SelectionRange=2 ResizeType=0
+Excel.ResizeColumnsOrRowsAction.AutofitRangeOfColumns | args: Instance StartColumn EndColumn | fixed: ResizeTarget=0 SelectionRange=1 ResizeType=0
+Excel.ResizeColumnsOrRowsAction.AutofitSingleColumn | args: Instance Column | fixed: ResizeTarget=0 SelectionRange=0 ResizeType=0
+Excel.ResizeColumnsOrRowsAction.ResizeAllColumns | args: Instance Width | fixed: ResizeTarget=0 SelectionRange=2 ResizeType=1
+Excel.ResizeColumnsOrRowsAction.ResizeRangeOfColumns | args: Instance StartColumn EndColumn Width | fixed: ResizeTarget=0 SelectionRange=1 ResizeType=1
+Excel.ResizeColumnsOrRowsAction.ResizeSingleColumn | args: Instance Column Width | fixed: ResizeTarget=0 SelectionRange=0 ResizeType=1
+Excel.ResizeColumnsOrRowsAction.AutofitAllRows | args: Instance | fixed: ResizeTarget=1 SelectionRange=2 ResizeType=0
+Excel.ResizeColumnsOrRowsAction.AutofitRangeOfRows | args: Instance StartRow EndRow | fixed: ResizeTarget=1 SelectionRange=1 ResizeType=0
+Excel.ResizeColumnsOrRowsAction.AutofitSingleRow | args: Instance Row | fixed: ResizeTarget=1 SelectionRange=0 ResizeType=0
+Excel.ResizeColumnsOrRowsAction.ResizeAllRows | args: Instance Height | fixed: ResizeTarget=1 SelectionRange=2 ResizeType=1
+Excel.ResizeColumnsOrRowsAction.ResizeRangeOfRows | args: Instance StartRow EndRow Height | fixed: ResizeTarget=1 SelectionRange=1 ResizeType=1
+Excel.ResizeColumnsOrRowsAction.ResizeSingleRow | args: Instance Row Height | fixed: ResizeTarget=1 SelectionRange=0 ResizeType=1
+Excel.SaveExcel.Save | args: Instance | fixed: SaveMode=0
+Excel.SaveExcel.SaveAs | args: DocumentFormat DocumentPath Instance XmlMapName | fixed: SaveMode=1
+Excel.SelectCellsFromExcel.SelectCells | args: EndColumn EndRow Instance StartColumn StartRow | fixed: SpecifyCellsMode=0
+Excel.SelectCellsFromExcel.SelectCellsRelativeTo | args: HorizontalDirection Instance OffsetX OffsetY VerticalDirection | fixed: SpecifyCellsMode=1
+Excel.SelectCellsFromExcel.SelectNamedCell | args: Instance CellName | fixed: SpecifyCellsMode=2
+Excel.SetActiveWorksheet.ActivateWorksheetByIndex | args: Index Instance | fixed: FindWorksheetBy=0
+Excel.SetActiveWorksheet.ActivateWorksheetByName | args: Instance Name | fixed: FindWorksheetBy=1
+Excel.SetColor.SetColorSingleCellPredefined | args: Instance StartColumn StartRow ColorName | fixed: Mode=0 ColorMode=0
+Excel.SetColor.SetColorSingleCellHex | args: Instance StartColumn StartRow ColorHexValue | fixed: Mode=0 ColorMode=1
+Excel.SetColor.SetColorRangePredefined | args: Instance StartColumn StartRow EndColumn EndRow ColorName | fixed: Mode=1 ColorMode=0
+Excel.SetColor.SetColorRangeHex | args: Instance StartColumn StartRow EndColumn EndRow ColorHexValue | fixed: Mode=1 ColorMode=1
+Excel.SetColor.SetColorNamedCellPredefined | args: Instance CellName ColorName | fixed: Mode=2 ColorMode=0
+Excel.SetColor.SetColorNamedCellHex | args: Instance CellName ColorHexValue | fixed: Mode=2 ColorMode=1
+Excel.SortCellsFromExcel.SortWorksheet | args: Instance SortParameters FirstRowIsHeader | fixed: SortMode=0
+Excel.SortCellsFromExcel.SortTable | args: Instance TableName SortParameters | fixed: SortMode=1
+Excel.SortCellsFromExcel.SortRangeNamedCell | args: Instance NamedCell SortParameters FirstRowIsHeader | fixed: SortMode=2 SortRangeMode=0
+Excel.SortCellsFromExcel.SortRangeCoordinates | args: Instance StartColumn StartRow EndColumn EndRow SortParameters FirstRowIsHeader | fixed: SortMode=2 SortRangeMode=1
+Excel.WriteToExcel.Write | args: Instance Value | fixed: WriteMode=1
+Excel.WriteToExcel.WriteCell | args: Column Instance Row Value | fixed: WriteMode=0
+Excel.WriteToExcel.WriteNamedCell | args: Instance Value CellName WriteToAllCells | fixed: WriteMode=2
+Excel.GetEmptyCellFromExcel.GetEmptyCellsNamedCellFirstEmptyCell | args: Instance NamedCell EmptyCellsSearchDirection EmptyCellColumnIndex EmptyCellRowIndex | fixed: GetEmptyCellsRangeMode=0 EmptyCellsOperation=0
+Excel.GetEmptyCellFromExcel.GetEmptyCellsNamedCellFirstEmptyCellInRow | args: Instance NamedCell SearchRow EmptyCellColumnIndex EmptyCellRowIndex | fixed: GetEmptyCellsRangeMode=0 EmptyCellsOperation=2
+Excel.GetEmptyCellFromExcel.GetEmptyCellsNamedCellFirstEmptyCellInColumn | args: Instance NamedCell SearchColumn EmptyCellColumnIndex EmptyCellRowIndex | fixed: GetEmptyCellsRangeMode=0 EmptyCellsOperation=1
+Excel.GetEmptyCellFromExcel.GetEmptyCellsNamedCellAllEmptyCells | args: Instance NamedCell EmptyCells | fixed: GetEmptyCellsRangeMode=0 EmptyCellsOperation=3
+Excel.GetEmptyCellFromExcel.GetEmptyCellsAbsoluteRangeFirstEmptyCell | args: Instance StartRow StartColumn EndRow EndColumn EmptyCellsSearchDirection EmptyCellColumnIndex EmptyCellRowIndex | fixed: GetEmptyCellsRangeMode=1 EmptyCellsOperation=0
+Excel.GetEmptyCellFromExcel.GetEmptyCellsAbsoluteRangeFirstEmptyCellInRow | args: Instance StartRow StartColumn EndRow EndColumn SearchRow EmptyCellColumnIndex EmptyCellRowIndex | fixed: GetEmptyCellsRangeMode=1 EmptyCellsOperation=2
+Excel.GetEmptyCellFromExcel.GetEmptyCellsAbsoluteRangeFirstEmptyCellInColumn | args: Instance StartRow StartColumn EndRow EndColumn SearchColumn EmptyCellColumnIndex EmptyCellRowIndex | fixed: GetEmptyCellsRangeMode=1 EmptyCellsOperation=1
+Excel.GetEmptyCellFromExcel.GetEmptyCellsAbsoluteRangeAllEmptyCells | args: Instance StartRow StartColumn EndRow EndColumn EmptyCells | fixed: GetEmptyCellsRangeMode=1 EmptyCellsOperation=3
+Excel.AddWorksheet | args: Instance Name WorksheetPosition | out:  | (no selector)
+Excel.AttachToRunningExcel | args: DocumentName | out: Instance | (no selector)
+Excel.DeleteColumn | args: Column Instance | out:  | (no selector)
+Excel.DeleteRow | args: Index Instance | out:  | (no selector)
+Excel.GetActiveCellAction | args: Instance | out: ActiveCellColumnIndex ActiveCellRowIndex | (no selector)
+Excel.GetActiveWorksheet | args: Instance | out: Index Name | (no selector)
+Excel.GetAllWorksheets | args: Instance | out: Worksheets | (no selector)
+Excel.GetColumnNameAction | args: CellColumnIndex | out: ColumnName | (no selector)
+Excel.GetFirstFreeColumnRow | args: Instance | out: FirstFreeColumn FirstFreeRow | (no selector)
+Excel.GetFirstFreeRowOnColumn | args: Column Instance | out: FirstFreeRowOnColumn | (no selector)
+Excel.GetSelectedCellRange | args: Instance | out: FirstColumnIndex FirstRowIndex LastColumnIndex LastRowIndex | (no selector)
+Excel.GetTableRange | args: Instance IsPivot TableName | out: FirstColumnIndex FirstRowIndex LastColumnIndex LastRowIndex | (no selector)
+Excel.InsertColumn | args: Column Instance | out:  | (no selector)
+Excel.InsertRow | args: Index Instance | out:  | (no selector)
+Excel.RunExcelMacro | args: Instance Macro | out:  | (no selector)
+File.IfFileAction.Exists | args: File | fixed: CheckMode=0
+File.IfFileAction.DoesNotExist | args: File | fixed: CheckMode=1
+File.ReadFromCSVFileAction.ReadCSV | args: ColumnsSeparator CSVFile CSVTable Encoding FirstLineContainsColumnNames TrimFields | fixed: ColumnsSeparatorType=0
+File.ReadFromCSVFileAction.ReadCSVWithCustomSeparator | args: CSVFile CSVTable CustomColumnsSeparator Encoding FirstLineContainsColumnNames TrimFields | fixed: ColumnsSeparatorType=1
+File.ReadFromCSVFileAction.ReadCSVWithFixedColumnWidths | args: CSVFile CSVTable Encoding FirstLineContainsColumnNames FixedColumnWidths TrimFields | fixed: ColumnsSeparatorType=2
+File.ReadTextFromFileAction.ReadText | args: Content Encoding File | fixed: StoreContentAs=0
+File.ReadTextFromFileAction.ReadTextAsList | args: Contents Encoding File | fixed: StoreContentAs=1
+File.RenameFilesAction.Rename | args: Files NewName KeepExtension IfFileExists RenamedFiles | fixed: RenameScheme=0
+File.RenameFilesAction.RenameAddText | args: Files TextToAdd TextPosition IfFileExists RenamedFiles | fixed: RenameScheme=1
+File.RenameFilesAction.RenameRemoveText | args: Files TextToRemove IfFileExists RenamedFiles | fixed: RenameScheme=2
+File.RenameFilesAction.RenameReplaceText | args: Files TextToReplace ReplaceWith IfFileExists RenamedFiles | fixed: RenameScheme=3
+File.RenameFilesAction.RenameChangeExtension | args: Files NewExtension IfFileExists RenamedFiles | fixed: RenameScheme=4
+File.RenameFilesAction.RenameAddDateOrTime | args: Files DateTimeToAdd DateTimePosition DateTimeSeparator DateTimeFormat IfFileExists RenamedFiles | fixed: RenameScheme=5 UseCustomDateTime=False
+File.RenameFilesAction.RenameAddCustomDateTime | args: Files CustomDateTime DateTimePosition DateTimeSeparator DateTimeFormat IfFileExists RenamedFiles | fixed: RenameScheme=5 UseCustomDateTime=True
+File.RenameFilesAction.RenameAddSequentialSuffix | args: Files SequencePosition StartNumberingAt IncrementBy SequenceSeparator UsePadding Padding IfFileExists RenamedFiles | fixed: RenameScheme=6 SequenceUseExistingName=True
+File.RenameFilesAction.OverwriteWithSequentialSuffix | args: Files SequenceNewName SequencePosition StartNumberingAt IncrementBy SequenceSeparator UsePadding Padding IfFileExists RenamedFiles | fixed: RenameScheme=6 SequenceUseExistingName=False
+File.WaitForFileAction.Created | args: File | fixed: WaitFor=0
+File.WaitForFileAction.Deleted | args: File | fixed: WaitFor=1
+File.WriteToCSVFileAction.WriteCSV | args: ColumnsSeparator CSVFile CsvFileEncoding IfFileExists IncludeColumnNames VariableToWrite | fixed: UseCustomSeparator=False
+File.WriteToCSVFileAction.WriteCSVWithCustomSeparator | args: CSVFile CsvFileEncoding CustomColumnsSeparator IfFileExists IncludeColumnNames VariableToWrite | fixed: UseCustomSeparator=True
+File.ConvertBase64ToFileAction | args: Base64Text File IfFileExists | out:  | (no selector)
+File.ConvertBinaryToFileAction | args: BinaryData File IfFileExists | out:  | (no selector)
+File.ConvertFileToBase64Action | args: File | out: Base64Text | (no selector)
+File.ConvertFileToBinaryAction | args: File | out: BinaryData | (no selector)
+File.CopyFileAction | args: Destination Files IfFileExists | out: CopiedFiles | (no selector)
+File.DeleteFileAction | args: Files | out:  | (no selector)
+File.GetFilePathPartAction | args: File | out: Directory Extension FileName FileNameWithoutExtension RootPath | (no selector)
+File.GetTempFilePathAction | args:  | out: TempFile | (no selector)
+File.MoveFileAction | args: Destination Files IfFileExists | out: MovedFiles | (no selector)
+File.WriteTextToFileAction | args: AppendNewLine Encoding File IfFileExists TextToWrite | out:  | (no selector)
+Folder.IfFolderExistsAction.Exists | args: Path | fixed: CheckMode=0
+Folder.IfFolderExistsAction.DoesNotExist | args: Path | fixed: CheckMode=1
+Folder.CopyFolder | args: Destination Folder IfFolderExists | out: CopiedFolder | (no selector)
+Folder.CreateFolder | args: FolderName FolderPath | out: Folder | (no selector)
+Folder.DeleteFolder | args: Folder | out:  | (no selector)
+Folder.EmptyFolder | args: Folder | out:  | (no selector)
+Folder.GetFilesInFolder | args: FailOnAccessDenied FileFilter Folder IncludeSubfolders SortBy1 SortBy2 SortBy3 SortDescending1 SortDescending2 SortDescending3 | out: Files | (no selector)
+Folder.GetSpecialFolder | args: SpecialFolder | out: SpecialFolderPath | (no selector)
+Folder.GetSubfoldersInFolder | args: FailOnAccessDenied Folder FolderFilter IncludeSubfolders SortBy1 SortBy2 SortBy3 SortDescending1 SortDescending2 SortDescending3 | out: Subfolders | (no selector)
+Folder.MoveFolder | args: Destination Folder | out: MovedFolder | (no selector)
+Folder.RenameFolder | args: Folder NewName | out: RenamedFolder | (no selector)
+Web.DownloadFromWeb.Download | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout Encoding FollowRedirection Url UserAgent WebPageText | fixed: Method=0 SaveResponse=0 UseCredentials=False
+Web.DownloadFromWeb.DownloadToFile | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DownloadedFile Encoding FilePath FollowRedirection Url UserAgent | fixed: Method=0 SaveResponse=1 FileName=1 UseCredentials=False
+Web.DownloadFromWeb.DownloadToFolder | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DestinationFolder DownloadedFile Encoding FollowRedirection Url UserAgent | fixed: Method=0 SaveResponse=1 FileName=0 UseCredentials=False
+Web.DownloadFromWeb.DownloadUseAuth | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout Encoding FollowRedirection Password Url UserAgent UserName WebPageText | fixed: Method=0 SaveResponse=0 UseCredentials=True
+Web.DownloadFromWeb.DownloadToFileUseAuth | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DownloadedFile Encoding FilePath FollowRedirection Password Url UserAgent UserName | fixed: Method=0 SaveResponse=1 FileName=1 UseCredentials=True
+Web.DownloadFromWeb.DownloadToFolderUseAuth | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DestinationFolder DownloadedFile Encoding FollowRedirection Password Url UserAgent UserName | fixed: Method=0 SaveResponse=1 FileName=0 UseCredentials=True
+Web.DownloadFromWeb.DownloadUsePost | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout Encoding FollowRedirection Parameters Url UserAgent WebPageText | fixed: Method=1 SaveResponse=0 UseCredentials=False
+Web.DownloadFromWeb.DownloadToFileUsePost | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DownloadedFile Encoding FilePath FollowRedirection Parameters Url UserAgent | fixed: Method=1 SaveResponse=1 FileName=1 UseCredentials=False
+Web.DownloadFromWeb.DownloadToFolderUsePost | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DestinationFolder DownloadedFile Encoding FollowRedirection Parameters Url UserAgent | fixed: Method=1 SaveResponse=1 FileName=0 UseCredentials=False
+Web.DownloadFromWeb.DownloadUsePostAndAuth | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout Encoding FollowRedirection Parameters Password Url UserAgent UserName WebPageText | fixed: Method=1 SaveResponse=0 UseCredentials=True
+Web.DownloadFromWeb.DownloadToFileUsePostAndAuth | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DownloadedFile Encoding FilePath FollowRedirection Parameters Password Url UserAgent UserName | fixed: Method=1 SaveResponse=1 FileName=1 UseCredentials=True
+Web.DownloadFromWeb.DownloadToFolderUsePostAndAuth | args: AcceptUntrustedCertificates ClearCookies ConnectionTimeout DestinationFolder DownloadedFile Encoding FollowRedirection Parameters Password Url UserAgent UserName | fixed: Method=1 SaveResponse=1 FileName=0 UseCredentials=True
+Web.InvokeSoapServiceAction.InvokeSoapService | args: Response ResponseHeaders Endpoint CustomHeaders RequestBody ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: UseAuthentication=False
+Web.InvokeSoapServiceAction.InvokeSoapServiceUseAuth | args: Response ResponseHeaders Endpoint CustomHeaders RequestBody ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: UseAuthentication=True
+Web.InvokeWebServiceBase.InvokeWebService | args: RequestBody Response ResponseHeaders Accept ContentType EncodeRequestBody Method Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=False
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFile | args: RequestBody ResponseHeaders Accept ContentType DownloadedFile EncodeRequestBody FilePath Method Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=False
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFolder | args: RequestBody ResponseHeaders Accept ContentType DestinationFolder DownloadedFile EncodeRequestBody Method Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=False
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuth | args: RequestBody Response ResponseHeaders Accept ContentType EncodeRequestBody Method Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFile | args: RequestBody ResponseHeaders Accept ContentType DownloadedFile EncodeRequestBody FilePath Method Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFolder | args: RequestBody ResponseHeaders Accept ContentType DestinationFolder DownloadedFile EncodeRequestBody Method Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=True
+Web.InvokeWebServiceBase.InvokeWebServicePost | args: RequestBody Response ResponseHeaders Accept ContentType EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=False Method=1 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFilePost | args: RequestBody ResponseHeaders Accept ContentType DownloadedFile EncodeRequestBody FilePath Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=False Method=1 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFolderPost | args: RequestBody ResponseHeaders Accept ContentType DestinationFolder DownloadedFile EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=False Method=1 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthPost | args: RequestBody Response ResponseHeaders Accept ContentType EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=True Method=1 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFilePost | args: RequestBody ResponseHeaders Accept ContentType DownloadedFile EncodeRequestBody FilePath Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=True Method=1 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFolderPost | args: RequestBody ResponseHeaders Accept ContentType DestinationFolder DownloadedFile EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=True Method=1 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServicePostUpload | args: Response ResponseHeaders Accept EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=False Method=1 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFilePostUpload | args: ResponseHeaders Accept DownloadedFile EncodeRequestBody FilePath Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=False Method=1 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFolderPostUpload | args: ResponseHeaders Accept DestinationFolder DownloadedFile EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=False Method=1 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthPostUpload | args: Response ResponseHeaders Accept EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=True Method=1 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFilePostUpload | args: ResponseHeaders Accept DownloadedFile EncodeRequestBody FilePath Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=True Method=1 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFolderPostUpload | args: ResponseHeaders Accept DestinationFolder DownloadedFile EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=True Method=1 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServicePut | args: RequestBody Response ResponseHeaders Accept ContentType EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=False Method=4 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFilePut | args: RequestBody ResponseHeaders Accept ContentType DownloadedFile EncodeRequestBody FilePath Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=False Method=4 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFolderPut | args: RequestBody ResponseHeaders Accept ContentType DestinationFolder DownloadedFile EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=False Method=4 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthPut | args: RequestBody Response ResponseHeaders Accept ContentType EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=True Method=4 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFilePut | args: RequestBody ResponseHeaders Accept ContentType DownloadedFile EncodeRequestBody FilePath Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=True Method=4 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFolderPut | args: RequestBody ResponseHeaders Accept ContentType DestinationFolder DownloadedFile EncodeRequestBody Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=True Method=4 UploadAttachments=False
+Web.InvokeWebServiceBase.InvokeWebServicePutUpload | args: Response ResponseHeaders Accept EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=False Method=4 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFilePutUpload | args: ResponseHeaders Accept DownloadedFile EncodeRequestBody FilePath Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=False Method=4 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceSaveToFolderPutUpload | args: ResponseHeaders Accept DestinationFolder DownloadedFile EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=False Method=4 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthPutUpload | args: Response ResponseHeaders Accept EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=0 UseAuthentication=True Method=4 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFilePutUpload | args: ResponseHeaders Accept DownloadedFile EncodeRequestBody FilePath Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=1 UseAuthentication=True Method=4 UploadAttachments=True
+Web.InvokeWebServiceBase.InvokeWebServiceUseAuthSaveToFolderPutUpload | args: ResponseHeaders Accept DestinationFolder DownloadedFile EncodeRequestBody Attachments UploadType Url CustomHeaders ConnectionTimeout FollowRedirection ClearCookies FailOnErrorStatus UserAgent Encoding AcceptUntrustedCertificates Username Password TrimRequestBody StatusCode | fixed: SaveResponse=1 FileName=0 UseAuthentication=True Method=4 UploadAttachments=True
+System.GetEnvironmentVariable.GetEnvironmentVariable | args: Name Value | fixed: SearchOnlyInScope=False
+System.GetEnvironmentVariable.GetEnvironmentVariableFromScope | args: Name Scope Value | fixed: SearchOnlyInScope=True
+System.IfProcessAction.ProcessIsRunning | args: ProcessName | fixed: CheckMode=0 UseProcessUser=False
+System.IfProcessAction.ProcessIsNotRunning | args: ProcessName | fixed: CheckMode=1 UseProcessUser=False
+System.IfProcessAction.ProcessWithNameIsRunning | args: ProcessName ProcessUser | fixed: CheckMode=0 UseProcessUser=True
+System.IfProcessAction.ProcessWithNameIsNotRunning | args: ProcessName ProcessUser | fixed: CheckMode=1 UseProcessUser=True
+System.PlaySoundBase.PlaySound | args: WavFile | fixed: PlaySoundFrom=1
+System.PlaySoundBase.PlaySystemSound | args: SystemSound | fixed: PlaySoundFrom=0
+System.RunApplicationBase.RunApplication | args: ApplicationPath CommandLineArguments ProcessId WindowStyle WorkingDirectory | fixed: WaitApplication=0
+System.RunApplicationBase.RunApplicationAndWaitToLoad | args: ApplicationPath CommandLineArguments ProcessId Timeout WindowHandle WindowStyle WorkingDirectory | fixed: WaitApplication=1
+System.RunApplicationBase.RunApplicationAndWaitToComplete | args: ApplicationPath CommandLineArguments ExitCode ProcessId Timeout WindowStyle WorkingDirectory | fixed: WaitApplication=2
+System.RunDosCommandAction.RunDOSCommandWithCodePage | args: DOSCommandOrApplication Encoding ExitCode StandardError StandardOutput WorkingDirectory | fixed: ChangeCodePage=True FailOnTimeout=False
+System.RunDosCommandAction.RunDOSCommandWithCodePageAndFailOnTimeout | args: DOSCommandOrApplication Encoding ExitCode StandardError StandardOutput WorkingDirectory Timeout | fixed: ChangeCodePage=True FailOnTimeout=True
+System.RunDosCommandAction.RunDOSCommand | args: DOSCommandOrApplication ExitCode StandardError StandardOutput WorkingDirectory | fixed: ChangeCodePage=False FailOnTimeout=False
+System.RunDosCommandAction.RunDOSCommandAndFailOnTimeout | args: DOSCommandOrApplication ExitCode StandardError StandardOutput WorkingDirectory Timeout | fixed: ChangeCodePage=False FailOnTimeout=True
+System.RunJavascript.RunJavascriptAndFailOnTimeout | args: JavascriptCode Timeout ScriptError ScriptOutput | fixed: FailOnTimeout=True
+System.RunJavascript.RunJavascript | args: JavascriptCode ScriptError ScriptOutput | fixed: FailOnTimeout=False
+System.RunPowershellScript.RunScriptAndFailOnTimeout | args: Script Timeout ScriptError ScriptOutput | fixed: FailOnTimeout=True
+System.RunPowershellScript.RunScript | args: Script ScriptError ScriptOutput | fixed: FailOnTimeout=False
+System.RunPythonScript.RunPythonScript | args: PythonCode ModuleFolderPaths ScriptError ScriptOutput | fixed: PythonEngine=0
+System.RunPythonScript.RunPythonScript34 | args: PythonCode ModuleFolderPaths ScriptError ScriptOutput | fixed: PythonEngine=1
+System.RunPythonScript.RunPythonScriptCPython | args: PythonCode ModuleFolderPaths PythonPath ScriptError ScriptOutput | fixed: PythonEngine=2
+System.RunVBScript.RunVBScriptAndFailOnTimeout | args: ScriptError ScriptOutput VBScriptCode Timeout | fixed: FailOnTimeout=True
+System.RunVBScript.RunVBScript | args: ScriptError ScriptOutput VBScriptCode | fixed: FailOnTimeout=False
+System.TakeScreenshotBase.TakeScreenshot | args:  | fixed: StoreScreenshotInto=0 CaptureOption=0
+System.TakeScreenshotBase.TakeScreenshotAndSaveToFile | args: File ImageFormat | fixed: StoreScreenshotInto=1 CaptureOption=0
+System.TakeScreenshotBase.TakeScreenshotOfPrimaryScreen | args:  | fixed: StoreScreenshotInto=0 CaptureOption=1
+System.TakeScreenshotBase.TakeScreenshotOfPrimaryScreenAndSaveToFile | args: File ImageFormat | fixed: StoreScreenshotInto=1 CaptureOption=1
+System.TakeScreenshotBase.TakeScreenshotOfScreen | args: ScreenToCapture | fixed: StoreScreenshotInto=0 CaptureOption=2
+System.TakeScreenshotBase.TakeScreenshotOfScreenAndSaveToFile | args: File ImageFormat ScreenToCapture | fixed: StoreScreenshotInto=1 CaptureOption=2
+System.TakeScreenshotBase.TakeScreenshotOfForegroundWindow | args:  | fixed: StoreScreenshotInto=0 CaptureOption=3
+System.TakeScreenshotBase.TakeScreenshotOfForegroundWindowAndSaveToFile | args: File ImageFormat | fixed: StoreScreenshotInto=1 CaptureOption=3
+System.TerminateProcess.TerminateProcessByName | args: ProcessName | fixed: SpecifyProcessBy=1 UseProcessUser=False
+System.TerminateProcess.TerminateProcessById | args: ProcessId | fixed: SpecifyProcessBy=0 UseProcessUser=False
+System.TerminateProcess.TerminateProcessByNameWithUserName | args: ProcessName ProcessUser | fixed: SpecifyProcessBy=1 UseProcessUser=True
+System.TerminateProcess.TerminateProcessByIdWithUserName | args: ProcessId ProcessUser | fixed: SpecifyProcessBy=0 UseProcessUser=True
+System.WaitProcessAction.ProcessToStart | args: ProcessName | fixed: WaitFor=0 UseProcessUser=False
+System.WaitProcessAction.ProcessToStop | args: ProcessName | fixed: WaitFor=1 UseProcessUser=False
+System.WaitProcessAction.ProcessWithNameToStart | args: ProcessName ProcessUser | fixed: WaitFor=0 UseProcessUser=True
+System.WaitProcessAction.ProcessWithNameToStop | args: ProcessName ProcessUser | fixed: WaitFor=1 UseProcessUser=True
+System.ControlScreenSaver | args: ScreenSaverAction | out:  | (no selector)
+System.DeleteEnvironmentVariable | args: Name Type | out:  | (no selector)
+System.EmptyRecycleBin | args:  | out:  | (no selector)
+System.GetDefaultPrinter | args:  | out: DefaultPrinterName | (no selector)
+System.GetScreenResolution | args: MonitorNumber | out: MonitorBitCount MonitorFrequency MonitorHeight MonitorWidth | (no selector)
+System.LockWorkstation | args:  | out:  | (no selector)
+System.PingAction | args: HostName Timeout | out: PingResult RoundTripTime | (no selector)
+System.PrintDocument | args: DocumentPath | out:  | (no selector)
+System.RunDotNetScript | args: Imports ReferenceRootPath Script Language | out:  | (no selector)
+System.SetDefaultPrinter | args: PrinterName | out:  | (no selector)
+System.SetEnvironmentVariable | args: Name Type Value | out:  | (no selector)
+System.SetScreenResolution | args: MonitorBitCount MonitorFrequency MonitorHeight MonitorNumber MonitorWidth | out:  | (no selector)
+System.ShowDesktop | args: DesktopOperation | out:  | (no selector)
+Cmd.OpenCmdSession.OpenWithCodePage | args: Directory Encoding Session | fixed: ChangeCodePage=True
+Cmd.OpenCmdSession.Open | args: Directory Session | fixed: ChangeCodePage=False
+Cmd.ReadFromCmdSession.Read | args: CmdOutput Session | fixed: SplitOutputAndError=False
+Cmd.ReadFromCmdSession.ReadAndSplit | args: CmdError CmdOutput Session | fixed: SplitOutputAndError=True
+Cmd.CloseCmdSession | args: Session | out:  | (no selector)
+Cmd.WaitForTextOnCmdSession | args: IgnoreCase IsRegEx Session Text Timeout | out:  | (no selector)
+Cmd.WriteToCmdSession | args: Command SendEnter Session | out:  | (no selector)
+Email.ProcessEmails.Delete | args: IMAPServer EmailsToProcess AcceptUntrustedCertificates EnableSSL Password Port Username | fixed: Operation=0
+Email.ProcessEmails.MarkAsUnread | args: IMAPServer EmailsToProcess AcceptUntrustedCertificates EnableSSL Password Port Username | fixed: Operation=1
+Email.ProcessEmails.Move | args: IMAPServer EmailsToProcess MailFolder AcceptUntrustedCertificates EnableSSL Password Port Username | fixed: Operation=2
+Email.ProcessEmails.MarkAsUnreadAndMove | args: IMAPServer EmailsToProcess MailFolder AcceptUntrustedCertificates EnableSSL Password Port Username | fixed: Operation=3
+Email.RetrieveEmails.Retrieve | args: IMAPServer BodyContains FromContains MailFolder MailsToRetrieve MarkAsRead RetrievedEmails SubjectContains ToContains AcceptUntrustedCertificates EnableSSL Password Port Username | fixed: SaveAttachments=1
+Email.RetrieveEmails.RetrieveAndSaveAttachments | args: IMAPServer BodyContains FromContains MailFolder MailsToRetrieve MarkAsRead RetrievedEmails SaveAttachmentsInto SubjectContains ToContains AcceptUntrustedCertificates EnableSSL Password Port Username | fixed: SaveAttachments=0
+Email.SendEmail.Send | args: EnableSSL Port SMTPServer Attachments BCC Body CC IsBodyHtml SenderDisplayName SendFrom SendTo Subject AcceptUntrustedCertificates | fixed: NeedsAuthentication=False
+Email.SendEmail.AuthenticateAndSend | args: EnableSSL Port SMTPServer Attachments BCC Body CC IsBodyHtml SenderDisplayName SendFrom SendTo Subject AcceptUntrustedCertificates Password Username | fixed: NeedsAuthentication=True
+Outlook.ProcessEmailMessages.DeleteEmails | args: Account EmailsToProcess Instance | fixed: Operation=0
+Outlook.ProcessEmailMessages.MarkEmailsAsUnread | args: Account EmailsToProcess Instance | fixed: Operation=2
+Outlook.ProcessEmailMessages.MoveEmails | args: Account EmailsToProcess Instance MailFolder | fixed: Operation=1
+Outlook.RespondToMailMessage.ReplyToEmail | args: Account Attachments Body Instance MailMessage | fixed: ResponseAction=0
+Outlook.RespondToMailMessage.ReplyAllToEmail | args: Account Attachments Body Instance MailMessage | fixed: ResponseAction=1
+Outlook.RespondToMailMessage.ForwardEmail | args: Account Attachments BCC Body CC Instance MailMessage SendTo | fixed: ResponseAction=2
+Outlook.RetrieveEmailMessages.RetrieveEmails | args: Account BodyContains EmailsToRetrieve FromContains Instance MailFolder MarkAsRead ReadBodyAsHtml Messages SubjectContains ToContains | fixed: AttachmentsOptions=1
+Outlook.RetrieveEmailMessages.RetrieveEmailsAndSaveAttachments | args: Account BodyContains EmailsToRetrieve FromContains Instance MailFolder MarkAsRead ReadBodyAsHtml Messages SaveAttachmentsInto SubjectContains ToContains | fixed: AttachmentsOptions=0
+Outlook.SaveOutlookEmailMessages.SaveEmails | args: Account EmailsToSave Instance MessagesFiles SaveEmailsTo SaveFormat | fixed: SaveAsMode=0
+Outlook.SaveOutlookEmailMessages.SaveEmailsAs | args: Account EmailsToSave Instance MessagesFiles SaveEmailsAs SaveEmailsTo SaveFormat | fixed: SaveAsMode=1
+Outlook.SendEmailThroughOutlook.SendEmail | args: Account Attachments BCC Body CC Instance IsBodyHtml IsDraft SendTo Subject | fixed: SendEmailFrom=0
+Outlook.SendEmailThroughOutlook.SendEmailFromMailbox | args: Account Attachments BCC Body CC Instance IsBodyHtml IsDraft SendFrom SendTo Subject | fixed: SendEmailFrom=1
+Outlook.CloseOutlook | args: Instance | out:  | (no selector)
+Outlook.LaunchOutlook | args:  | out: Instance | (no selector)
+PowerPlatform.RunPowerAppAction | args: App | out:  | (no selector)
+UIAutomation.ClickElementInWindow.Click | args: Element ClickType MousePositionRelativeToElement OffsetX OffsetY | fixed: Simulate=False
+UIAutomation.ClickElementInWindow.SimulateClick | args: Element | fixed: Simulate=True
+UIAutomation.ExtractDataFromWindow.ExtractData | args: ExtractedData BringToFront Control | fixed: StoreExtractedDataIn=1
+UIAutomation.ExtractDataFromWindow.ExtractDataInExcelSpreadsheet | args: ExcelInstance BringToFront Control | fixed: StoreExtractedDataIn=0
+UIAutomation.GetSelectedCheckboxesInWindow.GetSelectedCheckboxes | args: BringToFront SelectedCheckboxes Control | fixed: Operation=0
+UIAutomation.GetSelectedCheckboxesInWindow.GetCheckboxState | args: CheckboxState BringToFront Control | fixed: Operation=1
+UIAutomation.GetSelectedRadiobuttonInWindow.GetSelectedRadiobutton | args: BringToFront SelectedRadiobutton Control | fixed: Operation=0
+UIAutomation.GetSelectedRadiobuttonInWindow.GetRadioButtonState | args: BringToFront RadiobuttonState Control | fixed: Operation=1
+UIAutomation.TakeScreenshotOfUIElement.TakeScreenshotOfUIElement | args: Control | fixed: SaveMode=0
+UIAutomation.TakeScreenshotOfUIElement.TakeScreenshotOfUIElementAndSaveToFile | args: Control ImageFile ImageFilePath ImageFormat | fixed: SaveMode=1
+UIAutomation.PopulateTextFieldInWindow.PopulateTextField | args: TextField ClickType Mode Text | fixed: Simulate=False
+UIAutomation.PopulateTextFieldInWindow.SimulatePopulateTextField | args: TextField Mode Text | fixed: Simulate=True
+UIAutomation.SetDropDownListValueInWindow.ClearDropDownListValue | args: DropDownList | fixed: Operation=0
+UIAutomation.SetDropDownListValueInWindow.SetDropDownListValueByName | args: DropDownList OptionsNames UseRegularExpressions | fixed: Operation=1
+UIAutomation.SetDropDownListValueInWindow.SetDropDownListValueByIndex | args: DropDownList OptionsIndeces | fixed: Operation=2
+UIAutomation.IfWindowContainsAction.WindowContainsElement | args: Element InstantCheck | fixed: CheckElementState=False ContainsMode=0
+UIAutomation.IfWindowContainsAction.WindowDoesNotContainElement | args: Element InstantCheck | fixed: ContainsMode=1
+UIAutomation.IfWindowContainsAction.WindowContainsElementInState | args: Element State InstantCheck | fixed: CheckElementState=True ContainsMode=0
+UIAutomation.IfWindowContainsAction.WindowContainsText | args: Window Text InstantCheck | fixed: ContainsMode=2
+UIAutomation.IfWindowContainsAction.WindowDoesNotContainText | args: Window Text InstantCheck | fixed: ContainsMode=3
+UIAutomation.IfImageAction.ExistsOnScreen | args: Images Tolerance FindAllImages SearchAlgorithm | fixed: CheckMode=0 SearchForImageOn=0 SearchMode=0
+UIAutomation.IfImageAction.ExistsOnSubregionOfScreen | args: FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=0 SearchForImageOn=0 SearchMode=1
+UIAutomation.IfImageAction.ExistsOnForeground | args: Images Tolerance FindAllImages SearchAlgorithm | fixed: CheckMode=0 SearchForImageOn=1 SearchMode=0
+UIAutomation.IfImageAction.ExistsOnSubregionOfForeground | args: FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=0 SearchForImageOn=1 SearchMode=1
+UIAutomation.IfImageAction.DoesNotExistOnScreen | args: Images Tolerance FindAllImages SearchAlgorithm | fixed: CheckMode=1 SearchForImageOn=0 SearchMode=0
+UIAutomation.IfImageAction.DoesNotExistOnSubregionOfScreen | args: FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=1 SearchForImageOn=0 SearchMode=1
+UIAutomation.IfImageAction.DoesNotExistOnForeground | args: Images Tolerance FindAllImages SearchAlgorithm | fixed: CheckMode=1 SearchForImageOn=1 SearchMode=0
+UIAutomation.IfImageAction.DoesNotExistOnSubregionOfForeground | args: FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=1 SearchForImageOn=1 SearchMode=1
+UIAutomation.WaitForImageAction.ToAppearOnScreen | args: Images Tolerance FindAllImages X Y SearchAlgorithm | fixed: CheckMode=0 SearchForImageOn=0 SearchMode=0
+UIAutomation.WaitForImageAction.ToAppearOnSubregionOfScreen | args: X Y FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=0 SearchForImageOn=0 SearchMode=1
+UIAutomation.WaitForImageAction.ToAppearOnForegroundWindow | args: Images Tolerance FindAllImages X Y SearchAlgorithm | fixed: CheckMode=0 SearchForImageOn=1 SearchMode=0
+UIAutomation.WaitForImageAction.ToAppearOnSubregionOfForegroundWindow | args: X Y FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=0 SearchForImageOn=1 SearchMode=1
+UIAutomation.WaitForImageAction.ToDisappearFromScreen | args: Images Tolerance FindAllImages X Y SearchAlgorithm | fixed: CheckMode=1 SearchForImageOn=0 SearchMode=0
+UIAutomation.WaitForImageAction.ToDisappearFromSubregionOfScreen | args: X Y FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=1 SearchForImageOn=0 SearchMode=1
+UIAutomation.WaitForImageAction.ToDisappearFromForegroundWindow | args: Images Tolerance FindAllImages X Y SearchAlgorithm | fixed: CheckMode=1 SearchForImageOn=1 SearchMode=0
+UIAutomation.WaitForImageAction.ToDisappearFromSubregionOfForegroundWindow | args: X Y FindAllImages Images SearchAlgorithm Tolerance X1 X2 Y1 Y2 | fixed: CheckMode=1 SearchForImageOn=1 SearchMode=1
+UIAutomation.WaitForWindowContentAction.WindowToContainElement | args: Element | fixed: CheckElementState=False ContainsMode=0
+UIAutomation.WaitForWindowContentAction.WindowToNotContainElement | args: Element | fixed: ContainsMode=1
+UIAutomation.WaitForWindowContentAction.WindowToContainElementInState | args: Element State | fixed: CheckElementState=True ContainsMode=0
+UIAutomation.WaitForWindowContentAction.WindowToContainText | args: Window Text | fixed: ContainsMode=2
+UIAutomation.WaitForWindowContentAction.WindowToNotContainText | args: Window Text | fixed: ContainsMode=3
+UIAutomation.CloseWindowBase.Close | args: Window | fixed: FindWindowMode=0
+UIAutomation.CloseWindowBase.CloseByTitleClass | args: Title Class | fixed: FindWindowMode=2
+UIAutomation.CloseWindowBase.CloseByInstanceOrHandle | args: WindowInstance | fixed: FindWindowMode=1
+UIAutomation.FocusWindowBase.Focus | args: Window | fixed: FindWindowMode=0
+UIAutomation.FocusWindowBase.FocusByInstanceOrHandle | args: WindowInstance | fixed: FindWindowMode=1
+UIAutomation.FocusWindowBase.FocusByTitleClass | args: Title Class | fixed: FindWindowMode=2
+UIAutomation.GetWindowBase.Get | args: Control BringWindowToFront WindowInstance | fixed: GetWindowMode=0 UseTimeout=False
+UIAutomation.GetWindowBase.GetUseTimeout | args: Control BringWindowToFront Timeout WindowInstance | fixed: GetWindowMode=0 UseTimeout=True
+UIAutomation.GetWindowBase.GetForegroundWindow | args: WindowTitle WindowInstance | fixed: GetWindowMode=1
+UIAutomation.IfWindowAction.IsOpen | args: Window InstantCheck | fixed: FindWindowMode=0 WindowMode=0
+UIAutomation.IfWindowAction.IsOpenByInstanceOrHandle | args: WindowInstance InstantCheck | fixed: FindWindowMode=1 WindowMode=0
+UIAutomation.IfWindowAction.IsOpenByTitleClass | args: Title Class InstantCheck | fixed: FindWindowMode=2 WindowMode=0
+UIAutomation.IfWindowAction.IsNotOpen | args: Window InstantCheck | fixed: FindWindowMode=0 WindowMode=1
+UIAutomation.IfWindowAction.IsNotOpenByInstanceOrHandle | args: WindowInstance InstantCheck | fixed: FindWindowMode=1 WindowMode=1
+UIAutomation.IfWindowAction.IsNotOpenByTitleClass | args: Title Class InstantCheck | fixed: FindWindowMode=2 WindowMode=1
+UIAutomation.IfWindowAction.IsFocused | args: Window InstantCheck | fixed: FindWindowMode=0 WindowMode=2
+UIAutomation.IfWindowAction.IsFocusedByInstanceOrHandle | args: WindowInstance InstantCheck | fixed: FindWindowMode=1 WindowMode=2
+UIAutomation.IfWindowAction.IsFocusedByTitleClass | args: Title Class InstantCheck | fixed: FindWindowMode=2 WindowMode=2
+UIAutomation.IfWindowAction.IsNotFocused | args: Window InstantCheck | fixed: FindWindowMode=0 WindowMode=3
+UIAutomation.IfWindowAction.IsNotFocusedByInstanceOrHandle | args: WindowInstance InstantCheck | fixed: FindWindowMode=1 WindowMode=3
+UIAutomation.IfWindowAction.IsNotFocusedByTitleClass | args: Title Class InstantCheck | fixed: FindWindowMode=2 WindowMode=3
+UIAutomation.MoveWindowBase.Move | args: Window X Y | fixed: FindWindowMode=0
+UIAutomation.MoveWindowBase.MoveByInstanceOrHandle | args: WindowInstance X Y | fixed: FindWindowMode=1
+UIAutomation.MoveWindowBase.MoveByTitleClass | args: Title Class X Y | fixed: FindWindowMode=2
+UIAutomation.ResizeWindowBase.Resize | args: Window Width Height | fixed: FindWindowMode=0
+UIAutomation.ResizeWindowBase.ResizeByInstanceOrHandle | args: WindowInstance Width Height | fixed: FindWindowMode=1
+UIAutomation.ResizeWindowBase.ResizeByTitleClass | args: Title Class Width Height | fixed: FindWindowMode=2
+UIAutomation.SetWindowStateBase.SetState | args: Window State | fixed: FindWindowMode=0
+UIAutomation.SetWindowStateBase.SetStateByInstanceOrHandle | args: WindowInstance State | fixed: FindWindowMode=1
+UIAutomation.SetWindowStateBase.SetStateByTitleClass | args: Title Class State | fixed: FindWindowMode=2
+UIAutomation.SetWindowVisibilityBase.SetVisibility | args: Window Visibility | fixed: FindWindowMode=0
+UIAutomation.SetWindowVisibilityBase.SetVisibilityByInstanceOrHandle | args: WindowInstance Visibility | fixed: FindWindowMode=1
+UIAutomation.SetWindowVisibilityBase.SetVisibilityByTitleClass | args: Title Class Visibility | fixed: FindWindowMode=2
+UIAutomation.WaitForWindowAction.ToOpen | args: Window FocusWindow | fixed: FindWindowMode=0 WindowMode=0
+UIAutomation.WaitForWindowAction.ToOpenByInstanceOrHandle | args: WindowInstance FocusWindow | fixed: FindWindowMode=1 WindowMode=0
+UIAutomation.WaitForWindowAction.ToOpenByTitleClass | args: Title Class FocusWindow | fixed: FindWindowMode=2 WindowMode=0
+UIAutomation.WaitForWindowAction.ToClose | args: Window | fixed: FindWindowMode=0 WindowMode=1
+UIAutomation.WaitForWindowAction.ToCloseByInstanceOrHandle | args: WindowInstance | fixed: FindWindowMode=1 WindowMode=1
+UIAutomation.WaitForWindowAction.ToCloseByTitleClass | args: Title Class | fixed: FindWindowMode=2 WindowMode=1
+UIAutomation.WaitForWindowAction.ToBecomeFocused | args: Window | fixed: FindWindowMode=0 WindowMode=2
+UIAutomation.WaitForWindowAction.ToBecomeFocusedByInstanceOrHandle | args: WindowInstance | fixed: FindWindowMode=1 WindowMode=2
+UIAutomation.WaitForWindowAction.ToBecomeFocusedByTitleClass | args: Title Class | fixed: FindWindowMode=2 WindowMode=2
+UIAutomation.WaitForWindowAction.ToLoseFocus | args: Window | fixed: FindWindowMode=0 WindowMode=3
+UIAutomation.WaitForWindowAction.ToLoseFocusByInstanceOrHandle | args: WindowInstance | fixed: FindWindowMode=1 WindowMode=3
+UIAutomation.WaitForWindowAction.ToLoseFocusByTitleClass | args: Title Class | fixed: FindWindowMode=2 WindowMode=3
+UIAutomation.ExtractDataFromTable.ExtractDataFromTable | args: ExtractedData BringToFront Control | fixed: StoreExtractedDataIn=1
+UIAutomation.ExtractDataFromTable.ExtractDataFromTableInExcelSpreadsheet | args: ExcelInstance BringToFront Control | fixed: StoreExtractedDataIn=0
+UIAutomation.GetDetailsOfElementInWindow | args: Control AttributeName BringToFront | out: AttributeValue | (no selector)
+UIAutomation.GetUIControl | args: Control | out: UIControl | (no selector)
+UIAutomation.GetWindowDetails | args: Control ExtractionOperation BringToFront | out: Property | (no selector)
+UIAutomation.DragAndDropElementInWindow | args: Control ClickType ControlToDropOver MouseDownOffsetX MouseDownOffsetY MouseUpOffsetX MouseUpOffsetY RectangleEdgePointForMouseDown RectangleEdgePointForMouseUp | out:  | (no selector)
+UIAutomation.ExpandCollapseTreeNodeInWindow | args: FoldersPath Operation UseRegex Control | out:  | (no selector)
+UIAutomation.FocusTextFieldInWindow | args: Control | out:  | (no selector)
+UIAutomation.PressWindowButton | args: Control Simulate | out:  | (no selector)
+UIAutomation.SelectRadioButtonInWindow | args: Control | out:  | (no selector)
+UIAutomation.SetCheckboxStateInWindow | args: Control CheckboxState | out:  | (no selector)
+UIAutomation.SelectMenuOptionInWindow | args: Control | out:  | (no selector)
+UIAutomation.SelectTabInWindow | args: Control | out:  | (no selector)
+UIAutomation.UseDesktop | args: ClickType LaunchNewApplication Control | out:  | (no selector)
+UIAutomation.HoverOnElementInWindow | args: Control | out:  | (no selector)
+WebAutomation.ClickBase.Click | args: ClickType MouseClick MousePositionRelativeToElement OffsetX OffsetY WaitForPageToLoadTimeout BrowserInstance Control | fixed: WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.ClickBase.ClickCloseDialog | args: ClickType MouseClick MousePositionRelativeToElement OffsetX OffsetY WaitForPageToLoadTimeout BrowserInstance Control | fixed: WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.ClickBase.ClickPressDialogButton | args: ClickType DialogButton MouseClick MousePositionRelativeToElement OffsetX OffsetY WaitForPageToLoadTimeout BrowserInstance Control | fixed: WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.ClickBase.ClickNoWait | args: ClickType MouseClick MousePositionRelativeToElement OffsetX OffsetY BrowserInstance Control | fixed: WaitForPageToLoad=False
+WebAutomation.CreateNewTabBase.CreateNewTab | args: BrowserInstance Url NewBrowserInstance WaitForPageToLoadTimeout | fixed: WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.CreateNewTabBase.CreateNewTabCloseDialog | args: BrowserInstance Url NewBrowserInstance WaitForPageToLoadTimeout | fixed: WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.CreateNewTabBase.CreateNewTabPressDialogButton | args: BrowserInstance Url NewBrowserInstance DialogButton WaitForPageToLoadTimeout | fixed: WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.CreateNewTabBase.CreateNewTabNoWait | args: BrowserInstance Url NewBrowserInstance | fixed: WaitForPageToLoad=False
+WebAutomation.ExtractData.ExtractData | args: BrowserInstance Control ExtractionParameters ExtractedData TimeoutInSeconds | fixed: ExtractionMode=0 StoreDataMode=0 UsePaging=False PostProcessData=False
+WebAutomation.ExtractData.ExtractDataUsingPagingFromNumberOfPages | args: BrowserInstance ExtractionParameters Control ExtractedData PagerCssSelector MaxWebPagesToProcess UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=0 StoreDataMode=0 UsePaging=True GetAllWebPages=False PostProcessData=False
+WebAutomation.ExtractData.ExtractDataUsingPagingFromAllPages | args: BrowserInstance ExtractionParameters Control ExtractedData PagerCssSelector UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=0 StoreDataMode=0 UsePaging=True GetAllWebPages=True PostProcessData=False
+WebAutomation.ExtractData.ExtractDataInExcel | args: BrowserInstance Control ExtractionParameters ExcelInstance TimeoutInSeconds | fixed: ExtractionMode=0 StoreDataMode=1 UsePaging=False
+WebAutomation.ExtractData.ExtractDataUsingPagingFromNumberOfPagesInExcel | args: BrowserInstance ExtractionParameters Control ExcelInstance PagerCssSelector MaxWebPagesToProcess UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=0 StoreDataMode=1 UsePaging=True GetAllWebPages=False PostProcessData=False
+WebAutomation.ExtractData.ExtractDataUsingPagingFromAllPagesInExcel | args: BrowserInstance ExtractionParameters Control ExcelInstance PagerCssSelector UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=0 StoreDataMode=1 UsePaging=True GetAllWebPages=True PostProcessData=False
+WebAutomation.ExtractData.ExtractHtmlTable | args: BrowserInstance Control ExtractionParameters ExtractedData PostProcessData TimeoutInSeconds | fixed: ExtractionMode=5 StoreDataMode=0 UsePaging=False
+WebAutomation.ExtractData.ExtractHtmlTableUsingPagingFromNumberOfPages | args: BrowserInstance ExtractionParameters Control ExtractedData PagerCssSelector MaxWebPagesToProcess UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=5 StoreDataMode=0 UsePaging=True GetAllWebPages=False
+WebAutomation.ExtractData.ExtractHtmlTableUsingPagingFromAllPages | args: BrowserInstance ExtractionParameters Control ExtractedData PagerCssSelector UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=5 StoreDataMode=0 UsePaging=True GetAllWebPages=True
+WebAutomation.ExtractData.ExtractHtmlTableInExcel | args: BrowserInstance Control ExtractionParameters ExcelInstance PostProcessData TimeoutInSeconds | fixed: ExtractionMode=5 StoreDataMode=1 UsePaging=False
+WebAutomation.ExtractData.ExtractHtmlTableUsingPagingFromNumberOfPagesInExcel | args: BrowserInstance ExtractionParameters Control ExcelInstance PagerCssSelector MaxWebPagesToProcess UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=5 StoreDataMode=1 UsePaging=True GetAllWebPages=False
+WebAutomation.ExtractData.ExtractHtmlTableUsingPagingFromAllPagesInExcel | args: BrowserInstance ExtractionParameters Control ExcelInstance PagerCssSelector UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=5 StoreDataMode=1 UsePaging=True GetAllWebPages=True
+WebAutomation.ExtractData.ExtractTable | args: BrowserInstance ExtractionParameters Control ExtractedData PostProcessData TimeoutInSeconds | fixed: ExtractionMode=4 StoreDataMode=0 UsePaging=False
+WebAutomation.ExtractData.ExtractTableUsingPagingFromNumberOfPages | args: BrowserInstance ExtractionParameters Control ExtractedData PagerCssSelector MaxWebPagesToProcess UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=4 StoreDataMode=0 UsePaging=True GetAllWebPages=False
+WebAutomation.ExtractData.ExtractTableUsingPagingFromAllPages | args: BrowserInstance ExtractionParameters Control ExtractedData PagerCssSelector UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=4 StoreDataMode=0 UsePaging=True GetAllWebPages=True
+WebAutomation.ExtractData.ExtractTableInExcel | args: BrowserInstance ExtractionParameters Control ExcelInstance PostProcessData TimeoutInSeconds | fixed: ExtractionMode=4 StoreDataMode=1 UsePaging=False
+WebAutomation.ExtractData.ExtractTableUsingPagingFromNumberOfPagesInExcel | args: BrowserInstance ExtractionParameters Control ExcelInstance PagerCssSelector MaxWebPagesToProcess UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=4 StoreDataMode=1 UsePaging=True GetAllWebPages=False
+WebAutomation.ExtractData.ExtractTableUsingPagingFromAllPagesInExcel | args: BrowserInstance ExtractionParameters Control ExcelInstance PagerCssSelector UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=4 StoreDataMode=1 UsePaging=True GetAllWebPages=True
+WebAutomation.ExtractData.ExtractHandPickedValues | args: BrowserInstance ExtractionParameters ExtractedData TimeoutInSeconds | fixed: ExtractionMode=2 StoreDataMode=0 UsePaging=False PostProcessData=False
+WebAutomation.ExtractData.ExtractHandPickedValuesUsingPagingFromNumberOfPages | args: BrowserInstance ExtractionParameters ExtractedData PagerCssSelector MaxWebPagesToProcess UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=2 StoreDataMode=0 UsePaging=True GetAllWebPages=False PostProcessData=False
+WebAutomation.ExtractData.ExtractHandPickedValuesUsingPagingFromAllPages | args: BrowserInstance ExtractionParameters ExtractedData PagerCssSelector UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=2 StoreDataMode=0 UsePaging=True GetAllWebPages=True PostProcessData=False
+WebAutomation.ExtractData.ExtractHandPickedValuesInExcel | args: BrowserInstance ExtractionParameters ExcelInstance TimeoutInSeconds | fixed: ExtractionMode=2 StoreDataMode=1 UsePaging=False PostProcessData=False
+WebAutomation.ExtractData.ExtractHandPickedValuesUsingPagingFromNumberOfPagesInExcel | args: BrowserInstance ExtractionParameters ExcelInstance PagerCssSelector MaxWebPagesToProcess UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=2 StoreDataMode=1 UsePaging=True GetAllWebPages=False PostProcessData=False
+WebAutomation.ExtractData.ExtractHandPickedValuesUsingPagingFromAllPagesInExcel | args: BrowserInstance ExtractionParameters ExcelInstance PagerCssSelector UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=2 StoreDataMode=1 UsePaging=True GetAllWebPages=True PostProcessData=False
+WebAutomation.ExtractData.ExtractList | args: BrowserInstance Control ExtractionParameters ExtractedData PostProcessData TimeoutInSeconds | fixed: ExtractionMode=3 StoreDataMode=0 UsePaging=False
+WebAutomation.ExtractData.ExtractListUsingPagingFromNumberOfPages | args: BrowserInstance Control ExtractionParameters ExtractedData PagerCssSelector MaxWebPagesToProcess UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=3 StoreDataMode=0 UsePaging=True GetAllWebPages=False
+WebAutomation.ExtractData.ExtractListUsingPagingFromAllPages | args: BrowserInstance Control ExtractionParameters ExtractedData PagerCssSelector UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=3 StoreDataMode=0 UsePaging=True GetAllWebPages=True
+WebAutomation.ExtractData.ExtractListInExcel | args: BrowserInstance Control ExtractionParameters ExcelInstance PostProcessData TimeoutInSeconds | fixed: ExtractionMode=3 StoreDataMode=1 UsePaging=False
+WebAutomation.ExtractData.ExtractListUsingPagingFromNumberOfPagesInExcel | args: BrowserInstance Control ExtractionParameters ExcelInstance PagerCssSelector MaxWebPagesToProcess UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=3 StoreDataMode=1 UsePaging=True GetAllWebPages=False
+WebAutomation.ExtractData.ExtractListUsingPagingFromAllPagesInExcel | args: BrowserInstance Control ExtractionParameters ExcelInstance PagerCssSelector UsePhysicalClick PostProcessData TimeoutInSeconds | fixed: ExtractionMode=3 StoreDataMode=1 UsePaging=True GetAllWebPages=True
+WebAutomation.ExtractData.ExtractSingleValue | args: BrowserInstance ExtractionParameters ExtractedData TimeoutInSeconds | fixed: ExtractionMode=1 StoreDataMode=0 UsePaging=False PostProcessData=False
+WebAutomation.ExtractData.ExtractSingleValueUsingPagingFromNumberOfPages | args: BrowserInstance ExtractionParameters ExtractedData PagerCssSelector MaxWebPagesToProcess UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=1 StoreDataMode=0 UsePaging=True GetAllWebPages=False PostProcessData=False
+WebAutomation.ExtractData.ExtractSingleValueUsingPagingFromAllPages | args: BrowserInstance ExtractionParameters ExtractedData PagerCssSelector UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=1 StoreDataMode=0 UsePaging=True GetAllWebPages=True PostProcessData=False
+WebAutomation.ExtractData.ExtractSingleValueInExcel | args: BrowserInstance ExtractionParameters ExcelInstance TimeoutInSeconds | fixed: ExtractionMode=1 StoreDataMode=1 UsePaging=False PostProcessData=False
+WebAutomation.ExtractData.ExtractSingleValueUsingPagingFromNumberOfPagesInExcel | args: BrowserInstance ExtractionParameters ExcelInstance PagerCssSelector MaxWebPagesToProcess UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=1 StoreDataMode=1 UsePaging=True GetAllWebPages=False PostProcessData=False
+WebAutomation.ExtractData.ExtractSingleValueUsingPagingFromAllPagesInExcel | args: BrowserInstance ExtractionParameters ExcelInstance PagerCssSelector UsePhysicalClick TimeoutInSeconds | fixed: ExtractionMode=1 StoreDataMode=1 UsePaging=True GetAllWebPages=True PostProcessData=False
+WebAutomation.TakeScreenshotBase.TakeScreenshot | args: BrowserInstance | fixed: Operation=0 SaveMode=0
+WebAutomation.TakeScreenshotBase.TakeScreenshotOfElement | args: BrowserInstance Control | fixed: Operation=1 SaveMode=0
+WebAutomation.TakeScreenshotBase.TakeScreenshotSaveToFile | args: BrowserInstance File FileFormat | fixed: Operation=0 SaveMode=1
+WebAutomation.TakeScreenshotBase.TakeScreenshotOfElementSaveToFile | args: BrowserInstance Control File FileFormat | fixed: Operation=1 SaveMode=1
+WebAutomation.FocusBase.Focus | args: WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=2 WaitForPageToLoad=True
+WebAutomation.FocusBase.FocusCloseDialog | args: WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=0 WaitForPageToLoad=True
+WebAutomation.FocusBase.FocusPressDialogButton | args: DialogButton WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=1 WaitForPageToLoad=True
+WebAutomation.FocusBase.FocusNoWait | args: BrowserInstance Control | fixed: WaitForPageToLoad=False
+WebAutomation.PopulateTextFieldBase.PopulateTextField | args: EmulateTyping Mode Text UnfocusAfterPopulate WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=2 WaitForPageToLoad=True UsePhysicalKeyboard=False
+WebAutomation.PopulateTextFieldBase.PopulateTextFieldCloseDialog | args: EmulateTyping Mode Text UnfocusAfterPopulate WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=0 WaitForPageToLoad=True UsePhysicalKeyboard=False
+WebAutomation.PopulateTextFieldBase.PopulateTextFieldPressDialogButton | args: DialogButton EmulateTyping Mode Text UnfocusAfterPopulate WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=1 WaitForPageToLoad=True UsePhysicalKeyboard=False
+WebAutomation.PopulateTextFieldBase.PopulateTextFieldNoWait | args: EmulateTyping Mode Text UnfocusAfterPopulate BrowserInstance Control | fixed: WaitForPageToLoad=False UsePhysicalKeyboard=False
+WebAutomation.PopulateTextFieldBase.PopulateTextFieldUsePhysicalKeyboard | args: Mode Text UnfocusAfterPopulate WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=2 WaitForPageToLoad=True UsePhysicalKeyboard=True
+WebAutomation.PopulateTextFieldBase.PopulateTextFieldCloseDialogUsePhysicalKeyboard | args: Mode Text UnfocusAfterPopulate WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=0 WaitForPageToLoad=True UsePhysicalKeyboard=True
+WebAutomation.PopulateTextFieldBase.PopulateTextFieldPressDialogButtonUsePhysicalKeyboard | args: DialogButton Mode Text UnfocusAfterPopulate WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=1 WaitForPageToLoad=True UsePhysicalKeyboard=True
+WebAutomation.PopulateTextFieldBase.PopulateTextFieldNoWaitUsePhysicalKeyboard | args: Mode Text UnfocusAfterPopulate BrowserInstance Control | fixed: WaitForPageToLoad=False UsePhysicalKeyboard=True
+WebAutomation.PressButtonBase.PressButton | args: WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=2 WaitForPageToLoad=True
+WebAutomation.PressButtonBase.PressButtonCloseDialog | args: WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=0 WaitForPageToLoad=True
+WebAutomation.PressButtonBase.PressButtonPressDialogButton | args: DialogButton WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=1 WaitForPageToLoad=True
+WebAutomation.PressButtonBase.PressButtonNoWait | args: BrowserInstance Control | fixed: WaitForPageToLoad=False
+WebAutomation.SelectRadioButtonBase.SelectRadioButton | args: WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=2 WaitForPageToLoad=True
+WebAutomation.SelectRadioButtonBase.SelectRadioButtonCloseDialog | args: WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=0 WaitForPageToLoad=True
+WebAutomation.SelectRadioButtonBase.SelectRadioButtonPressDialogButton | args: DialogButton WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=1 WaitForPageToLoad=True
+WebAutomation.SelectRadioButtonBase.SelectRadioButtonNoWait | args: BrowserInstance Control | fixed: WaitForPageToLoad=False
+WebAutomation.SetCheckboxStateBase.SetCheckboxState | args: State WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=2 WaitForPageToLoad=True
+WebAutomation.SetCheckboxStateBase.SetCheckboxStateCloseDialog | args: State WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=0 WaitForPageToLoad=True
+WebAutomation.SetCheckboxStateBase.SetCheckboxStatePressDialogButton | args: DialogButton State WaitForPageToLoadTimeout BrowserInstance Control | fixed: HandleDialogAction=1 WaitForPageToLoad=True
+WebAutomation.SetCheckboxStateBase.SetCheckboxStateNoWait | args: State BrowserInstance Control | fixed: WaitForPageToLoad=False
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByName | args: BrowserInstance Control OptionNames WaitForPageToLoadTimeout UseRegularExpression | fixed: Operation=1 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByIndex | args: BrowserInstance Control OptionsIndeces WaitForPageToLoadTimeout | fixed: Operation=2 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.SetDropDownListValueBase.ClearDropDownListValue | args: BrowserInstance Control WaitForPageToLoadTimeout | fixed: Operation=0 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByNameCloseDialog | args: BrowserInstance Control OptionNames WaitForPageToLoadTimeout UseRegularExpression | fixed: Operation=1 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByIndexCloseDialog | args: BrowserInstance Control OptionsIndeces WaitForPageToLoadTimeout | fixed: Operation=2 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.SetDropDownListValueBase.ClearDropDownListValueCloseDialog | args: BrowserInstance Control WaitForPageToLoadTimeout | fixed: Operation=0 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByNamePressDialogButton | args: BrowserInstance Control OptionNames UseRegularExpression DialogButton WaitForPageToLoadTimeout | fixed: Operation=1 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByIndexPressDialogButton | args: BrowserInstance Control OptionsIndeces DialogButton WaitForPageToLoadTimeout | fixed: Operation=2 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.SetDropDownListValueBase.ClearDropDownListValuePressDialogButton | args: BrowserInstance Control DialogButton WaitForPageToLoadTimeout | fixed: Operation=0 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByNameNoWait | args: BrowserInstance Control OptionNames UseRegularExpression | fixed: Operation=1 WaitForPageToLoad=False
+WebAutomation.SetDropDownListValueBase.SetDropDownListValueByIndexNoWait | args: BrowserInstance Control OptionsIndeces | fixed: Operation=2 WaitForPageToLoad=False
+WebAutomation.SetDropDownListValueBase.ClearDropDownListValueNoWait | args: BrowserInstance Control | fixed: Operation=0 WaitForPageToLoad=False
+WebAutomation.GoToWebPageBase.GoToWebPage | args: BrowserInstance Url WaitForPageToLoadTimeout | fixed: NavigationType=0 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.GoToWebPageBase.GoToWebPageCloseDialog | args: BrowserInstance Url WaitForPageToLoadTimeout | fixed: NavigationType=0 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.GoToWebPageBase.GoToWebPagePressDialogButton | args: BrowserInstance Url DialogButton WaitForPageToLoadTimeout | fixed: NavigationType=0 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.GoToWebPageBase.GoToWebPageNoWait | args: BrowserInstance Url | fixed: NavigationType=0 WaitForPageToLoad=False
+WebAutomation.GoToWebPageBase.NavigateBack | args: BrowserInstance WaitForPageToLoadTimeout | fixed: NavigationType=1 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.GoToWebPageBase.NavigateBackCloseDialog | args: BrowserInstance WaitForPageToLoadTimeout | fixed: NavigationType=1 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.GoToWebPageBase.NavigateBackPressDialogButton | args: BrowserInstance DialogButton WaitForPageToLoadTimeout | fixed: NavigationType=1 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.GoToWebPageBase.NavigateBackNoWait | args: BrowserInstance | fixed: NavigationType=1 WaitForPageToLoad=False
+WebAutomation.GoToWebPageBase.NavigateForward | args: BrowserInstance WaitForPageToLoadTimeout | fixed: NavigationType=2 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.GoToWebPageBase.NavigateForwardCloseDialog | args: BrowserInstance WaitForPageToLoadTimeout | fixed: NavigationType=2 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.GoToWebPageBase.NavigateForwardPressDialogButton | args: BrowserInstance DialogButton WaitForPageToLoadTimeout | fixed: NavigationType=2 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.GoToWebPageBase.NavigateForwardNoWait | args: BrowserInstance | fixed: NavigationType=2 WaitForPageToLoad=False
+WebAutomation.GoToWebPageBase.ReloadWebPage | args: BrowserInstance WaitForPageToLoadTimeout | fixed: NavigationType=3 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.GoToWebPageBase.ReloadWebPageCloseDialog | args: BrowserInstance WaitForPageToLoadTimeout | fixed: NavigationType=3 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.GoToWebPageBase.ReloadWebPagePressDialogButton | args: BrowserInstance DialogButton WaitForPageToLoadTimeout | fixed: NavigationType=3 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.GoToWebPageBase.ReloadWebPageNoWait | args: BrowserInstance | fixed: NavigationType=3 WaitForPageToLoad=False
+WebAutomation.IfWebPageContainsAction.WebPageContainsElement | args: BrowserInstance Control | fixed: CheckElementState=False ContainsMode=0
+WebAutomation.IfWebPageContainsAction.WebPageDoesNotContainElement | args: BrowserInstance Control | fixed: ContainsMode=1
+WebAutomation.IfWebPageContainsAction.WebPageContainsText | args: BrowserInstance Text | fixed: ContainsMode=2
+WebAutomation.IfWebPageContainsAction.WebPageDoesNotContainText | args: BrowserInstance Text | fixed: ContainsMode=3
+WebAutomation.IfWebPageContainsAction.WebPageContainsElementInState | args: BrowserInstance Control State | fixed: CheckElementState=True ContainsMode=0
+WebAutomation.LaunchChromeBase.LaunchChrome | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromeCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromeCloseDialog | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromeCloseDialogCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromePressDialogButton | args: Url WindowState ClearCache ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromePressDialogButtonCustomProfile | args: Url WindowState ClearCache ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromeNoWait | args: Url WindowState ClearCache ClearCookies Timeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromeNoWaitCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriver | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 CommunicationMode=1
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriverCustomProfile | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriverCloseDialog | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 CommunicationMode=1
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriverCloseDialogCustomProfile | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriverPressDialogButton | args: Url WindowState ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 CommunicationMode=1
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriverPressDialogButtonCustomProfile | args: Url WindowState ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriverNoWait | args: Url WindowState ClearCookies Timeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False CommunicationMode=1
+WebAutomation.LaunchChromeBase.LaunchChromeWithDriverNoWaitCustomProfile | args: Url WindowState ClearCookies Timeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchChromeBase.AttachToChromeByTitle | args: MatchMode TabTitle BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=0
+WebAutomation.LaunchChromeBase.AttachToChromeByUrl | args: MatchMode TabUrl BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=1
+WebAutomation.LaunchChromeBase.AttachToForegroundChrome | args: BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=2
+WebAutomation.LaunchEdgeBase.LaunchEdge | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgeCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgeCloseDialog | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgeCloseDialogCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgePressDialogButton | args: Url WindowState ClearCache ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgePressDialogButtonCustomProfile | args: Url WindowState ClearCache ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgeNoWait | args: Url WindowState ClearCache ClearCookies Timeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgeNoWaitCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriver | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 CommunicationMode=1
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriverCustomProfile | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriverCloseDialog | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 CommunicationMode=1
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriverCloseDialogCustomProfile | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriverPressDialogButton | args: Url WindowState ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 CommunicationMode=1
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriverPressDialogButtonCustomProfile | args: Url WindowState ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriverNoWait | args: Url WindowState ClearCookies Timeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False CommunicationMode=1
+WebAutomation.LaunchEdgeBase.LaunchEdgeWithDriverNoWaitCustomProfile | args: Url WindowState ClearCookies Timeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchEdgeBase.AttachToEdgeByTitle | args: MatchMode TabTitle BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=0
+WebAutomation.LaunchEdgeBase.AttachToEdgeByUrl | args: MatchMode TabUrl BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=1
+WebAutomation.LaunchEdgeBase.AttachToTheForegroundEdge | args: BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=2
+WebAutomation.LaunchFirefoxBase.LaunchFirefox | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxCloseDialog | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxCloseDialogCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxPressDialogButton | args: Url WindowState ClearCache ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxPressDialogButtonCustomProfile | args: Url WindowState ClearCache ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxNoWait | args: Url WindowState ClearCache ClearCookies Timeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxNoWaitCustomProfile | args: Url WindowState ClearCache ClearCookies Timeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False PiPUserDataFolderMode=2 CommunicationMode=0
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriver | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriverCustomProfile | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriverCloseDialog | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriverCloseDialogCustomProfile | args: Url WindowState ClearCookies Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriverPressDialogButton | args: Url WindowState ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriverPressDialogButtonCustomProfile | args: Url WindowState ClearCookies DialogButton Timeout WaitForPageToLoadTimeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1 PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriverNoWait | args: Url WindowState ClearCookies Timeout PiPUserDataFolderMode TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.LaunchFirefoxWithDriverNoWaitCustomProfile | args: Url WindowState ClearCookies Timeout PiPUserDataFolderPath TargetDesktop BrowserInstance | fixed: LaunchMode=0 WaitForPageToLoad=False PiPUserDataFolderMode=2 CommunicationMode=1
+WebAutomation.LaunchFirefoxBase.AttachToFirefoxByTitle | args: MatchMode TabTitle BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=0
+WebAutomation.LaunchFirefoxBase.AttachToFirefoxByUrl | args: MatchMode TabUrl BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=1
+WebAutomation.LaunchFirefoxBase.AttachToForegroundFirefox | args: BrowserInstance AttachTimeout TargetDesktop CommunicationMode | fixed: LaunchMode=1 AttachMode=2
+WebAutomation.LaunchInternetExplorerBase.LaunchInternetExplorer | args: Url WindowState ClearCache ClearCookies BrowserInstance WaitForPageToLoadTimeout TargetDesktop | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.LaunchInternetExplorerBase.LaunchInternetExplorerCloseDialog | args: Url WindowState ClearCache ClearCookies BrowserInstance WaitForPageToLoadTimeout TargetDesktop | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.LaunchInternetExplorerBase.LaunchInternetExplorerPressDialogButton | args: Url WindowState ClearCache ClearCookies DialogButton BrowserInstance WaitForPageToLoadTimeout TargetDesktop | fixed: LaunchMode=0 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.LaunchInternetExplorerBase.LaunchInternetExplorerNoWait | args: Url WindowState ClearCache ClearCookies BrowserInstance TargetDesktop | fixed: LaunchMode=0 WaitForPageToLoad=False
+WebAutomation.LaunchInternetExplorerBase.LaunchAutomationBrowser | args: Url WindowState ClearCache ClearCookies CustomUserAgentString BrowserInstance WaitForPageToLoadTimeout TargetDesktop | fixed: LaunchMode=2 WaitForPageToLoad=True HandleDialogAction=2
+WebAutomation.LaunchInternetExplorerBase.LaunchAutomationBrowserCloseDialog | args: Url WindowState ClearCache ClearCookies CustomUserAgentString WaitForPageToLoadTimeout TargetDesktop BrowserInstance | fixed: LaunchMode=2 WaitForPageToLoad=True HandleDialogAction=0
+WebAutomation.LaunchInternetExplorerBase.LaunchAutomationBrowserPressDialogButton | args: Url WindowState ClearCache ClearCookies CustomUserAgentString DialogButton BrowserInstance WaitForPageToLoadTimeout TargetDesktop | fixed: LaunchMode=2 WaitForPageToLoad=True HandleDialogAction=1
+WebAutomation.LaunchInternetExplorerBase.LaunchAutomationBrowserNoWait | args: Url WindowState ClearCache ClearCookies CustomUserAgentString BrowserInstance TargetDesktop | fixed: LaunchMode=2 WaitForPageToLoad=False
+WebAutomation.LaunchInternetExplorerBase.AttachToInternetExplorerByTitle | args: TabTitle BrowserInstance AttachTimeout TargetDesktop | fixed: LaunchMode=1 AttachMode=0
+WebAutomation.LaunchInternetExplorerBase.AttachToInternetExplorerByUrl | args: TabUrl BrowserInstance AttachTimeout TargetDesktop | fixed: LaunchMode=1 AttachMode=1
+WebAutomation.LaunchInternetExplorerBase.AttachToForegroundInternetExplorer | args: BrowserInstance AttachTimeout TargetDesktop | fixed: LaunchMode=1 AttachMode=2
+WebAutomation.WaitForWebPageContentAction.WebPageToContainElement | args: BrowserInstance Control | fixed: CheckElementState=False ContainsMode=0
+WebAutomation.WaitForWebPageContentAction.WebPageToNotContainElement | args: BrowserInstance Control | fixed: ContainsMode=1
+WebAutomation.WaitForWebPageContentAction.WebPageToContainText | args: BrowserInstance Text | fixed: ContainsMode=2
+WebAutomation.WaitForWebPageContentAction.WebPageToNotContainText | args: BrowserInstance Text | fixed: ContainsMode=3
+WebAutomation.WaitForWebPageContentAction.WebPageToContainElementInState | args: BrowserInstance Control State | fixed: CheckElementState=True ContainsMode=0
+WebAutomation.ClickDownloadLink | args: DestinationFolder BrowserInstance Control | out: DownloadedFile | (no selector)
+WebAutomation.CloseWebBrowser | args: BrowserInstance | out:  | (no selector)
+WebAutomation.GetDetailsOfElement | args: AttributeName BrowserInstance Control | out: AttributeValue | (no selector)
+WebAutomation.GetDetailsOfWebPage | args: BrowserInstance DetailsType | out: Details | (no selector)
+WebAutomation.GetWebControl | args: Control | out: WebControl | (no selector)
+WebAutomation.ExecuteJavascript | args: BrowserInstance Javascript | out: Result | (no selector)
+WebAutomation.HoverOverElement | args: UseActualMouse BrowserInstance Control | out:  | (no selector)
+Variables.AddColumnToDataTableAction.AppendColumnToDataTable | args: DataTable ColumnName | fixed: PositionToAddColumn=0
+Variables.AddColumnToDataTableAction.InsertColumnToDataTable | args: DataTable ColumnName ColumnIndex | fixed: PositionToAddColumn=1
+Variables.AddRowToDataTable.AppendRowToDataTable | args: DataTable RowToAdd | fixed: PositionToAddRow=1
+Variables.AddRowToDataTable.InsertItemToDataTable | args: DataTable RowIndex RowToAdd | fixed: PositionToAddRow=0
+Variables.ConvertDataTableToCSVAction.DataTableToCSVCommonSeparator | args: DataTable IncludeColumnNames ColumnsSeparator CSVText | fixed: UseCustomSeparator=False
+Variables.ConvertDataTableToCSVAction.DataTableToCSVCustomSeparator | args: DataTable IncludeColumnNames CustomColumnsSeparator CSVText | fixed: UseCustomSeparator=True
+Variables.DeleteColumnFromDataTableAction.DeleteColumnWithName | args: DataTable ColumnName | fixed: ColumnSpecifier=0
+Variables.DeleteColumnFromDataTableAction.DeleteColumnWithIndex | args: DataTable ColumnIndex | fixed: ColumnSpecifier=1
+Variables.FindOrReplaceInDataTable.FindItemInDataTableEverywhere | args: DataTable AllMatches ValueToFind MatchCase MatchEntireCellContents DataTableMatches | fixed: SearchBy=0 SearchMode=0 UseRegex=False
+Variables.FindOrReplaceInDataTable.FindItemInDataTableByColumnIndex | args: DataTable AllMatches ValueToFind MatchCase MatchEntireCellContents ColumnNameOrIndex DataTableMatches | fixed: SearchBy=1 SearchMode=0 UseRegex=False
+Variables.FindOrReplaceInDataTable.FindItemInDataTableWithRegexEverywhere | args: DataTable AllMatches ValueToFind DataTableMatches | fixed: SearchBy=0 SearchMode=0 UseRegex=True
+Variables.FindOrReplaceInDataTable.FindItemInDataTableWithRegexByColumnIndex | args: DataTable AllMatches ValueToFind ColumnNameOrIndex DataTableMatches | fixed: SearchBy=1 SearchMode=0 UseRegex=True
+Variables.FindOrReplaceInDataTable.ReplaceItemInDataTableEverywhere | args: DataTable AllMatches ValueToFind MatchCase MatchEntireCellContents TextToReplaceWith DataTableMatches | fixed: SearchBy=0 SearchMode=1 UseRegex=False
+Variables.FindOrReplaceInDataTable.ReplaceItemInDataTableByColumnIndex | args: DataTable AllMatches ValueToFind MatchCase MatchEntireCellContents TextToReplaceWith ColumnNameOrIndex DataTableMatches | fixed: SearchBy=1 SearchMode=1 UseRegex=False
+Variables.FindOrReplaceInDataTable.ReplaceItemInDataTableWithRegexEverywhere | args: DataTable AllMatches ValueToFind TextToReplaceWith DataTableMatches | fixed: SearchBy=0 SearchMode=1 UseRegex=True
+Variables.FindOrReplaceInDataTable.ReplaceItemInDataTableWithRegexByColumnIndex | args: DataTable AllMatches ValueToFind TextToReplaceWith ColumnNameOrIndex DataTableMatches | fixed: SearchBy=1 SearchMode=1 UseRegex=True
+Variables.GenerateDataTableFromCSVAction.ReadPredefinedSeparator | args: CSVText TrimFields FirstLineContainsColumnNames ReadFieldsAsText ColumnsSeparator CSVTable | fixed: ColumnsSeparatorType=0
+Variables.GenerateDataTableFromCSVAction.ReadCustomSeparator | args: CSVText TrimFields FirstLineContainsColumnNames ReadFieldsAsText CustomColumnsSeparator CSVTable | fixed: ColumnsSeparatorType=1
+Variables.GenerateDataTableFromCSVAction.ReadFixedColumnWidths | args: CSVText TrimFields FirstLineContainsColumnNames ReadFieldsAsText FixedColumnWidths CSVTable | fixed: ColumnsSeparatorType=2
+Variables.GenerateRandomNumber.RandomNumber | args: MaximumValue MinimumValue RandomNumber | fixed: GenerateMultipleNumbers=False
+Variables.GenerateRandomNumber.ListOfRandomNumbers | args: AllowDuplicates MaximumValue MinimumValue NumbersCount RandomNumbers | fixed: GenerateMultipleNumbers=True
+Variables.RemoveItemFromList.RemoveItemFromListByIndex | args: List ItemIndex | fixed: Mode=0
+Variables.RemoveItemFromList.RemoveItemFromListByValue | args: List Item ItemMatchAllOccurrences | fixed: Mode=1
+Variables.SortDataTableAction.SortWithColumnName | args: DataTable ColumnName Order | fixed: ColumnSpecifier=0
+Variables.SortDataTableAction.SortWithColumnIndex | args: DataTable ColumnIndex Order | fixed: ColumnSpecifier=1
+Variables.SortListBase.SortList | args: List | fixed: SortByProperty=False
+Variables.SortListBase.SortListByProperty | args: List Property1 Property2 Property3 SortDirection1 SortDirection2 SortDirection3 | fixed: SortByProperty=True
+Variables.TruncateNumber.GetIntegerPart | args: Number Result | fixed: Operation=0
+Variables.TruncateNumber.GetDecimalPart | args: Number Result | fixed: Operation=1
+Variables.TruncateNumber.RoundNumber | args: DecimalPlaces Number Result | fixed: Operation=2
+Variables.AddItemToList | args: Item List | out:  | (no selector)
+Variables.ClearDataTableAction | args: DataTable | out:  | (no selector)
+Variables.ClearList | args: List | out:  | (no selector)
+Variables.ConvertCustomObjectToJson | args: CustomObject | out: Json | (no selector)
+Variables.ConvertJsonToCustomObject | args: Json | out: CustomObject | (no selector)
+Variables.CreateNewDatatable | args: InputTable | out: DataTable | (no selector)
+Variables.CreateNewList | args:  | out: List | (no selector)
+Variables.DecreaseVariable | args: DecrementValue Value | out:  | (no selector)
+Variables.DeleteDuplicateRowsFromDataTableAction | args: DataTable | out:  | (no selector)
+Variables.DeleteEmptyRowsFromDataTableAction | args: DataTable | out:  | (no selector)
+Variables.DeleteRowFromDataTable | args: DataTable RowIndex | out:  | (no selector)
+Variables.FilterDataTableAction | args: DataTable FilterParameters MatchCase | out: FilteredDataTable | (no selector)
+Variables.FilterList | args: ListToFilter FilterParameters IgnoreCase | out: FilteredList | (no selector)
+Variables.FindCommonListItems | args: FirstList SecondList | out: OutputList | (no selector)
+Variables.IncreaseVariable | args: IncrementValue Value | out:  | (no selector)
+Variables.JoinDataTableAction | args: FirstDataTable SecondDataTable JoinOperation JoinParameters | out: JoinedDataTable | (no selector)
+Variables.MergeDataTablesAction | args: FirstDataTable SecondDataTable MergeMode | out:  | (no selector)
+Variables.MergeLists | args: FirstList SecondList | out: OutputList | (no selector)
+Variables.ModifyDataTableItem | args: DataTable ColumnNameOrIndex RowIndex Value | out:  | (no selector)
+Variables.RemoveDuplicateItemsFromList | args: IgnoreCase List | out:  | (no selector)
+Variables.RetrieveDataTableColumnIntoList | args: ColumnNameOrIndex DataTable | out: ColumnAsList | (no selector)
+Variables.ReverseList | args: List | out:  | (no selector)
+Variables.ShuffleList | args: List | out:  | (no selector)
+Variables.SubtractLists | args: FirstList SecondList | out: OutputList | (no selector)
+Text.ConvertDateTimeToTextAction.FromDateTime | args: DateTime Result StandardFormat | fixed: Format=0
+Text.ConvertDateTimeToTextAction.FromCustomDateTime | args: CustomFormat DateTime Result | fixed: Format=1
+Text.ConvertTextToDateTimeAction.ToDateTime | args: DateTime Text | fixed: DateIsInCustomFormat=False
+Text.ConvertTextToDateTimeAction.ToDateTimeCustomFormat | args: CustomFormat DateTime Text | fixed: DateIsInCustomFormat=True
+Text.CropTextAction.CropTextBeforeFlag | args: Text ToFlag IgnoreCase CroppedText IsFlagFound | fixed: Mode=0
+Text.CropTextAction.CropTextAfterFlag | args: Text FromFlag IgnoreCase CroppedText IsFlagFound | fixed: Mode=1
+Text.CropTextAction.CropTextBetweenFlags | args: Text FromFlag ToFlag IgnoreCase CroppedText IsFlagFound | fixed: Mode=2
+Text.GetSubtextAction.GetText | args: Subtext Text | fixed: StartIndex=0 Length=0
+Text.GetSubtextAction.GetSubtextFrom | args: CharacterPosition Subtext Text | fixed: StartIndex=1 Length=0
+Text.GetSubtextAction.GetSubtextFromStartTo | args: NumberOfChars Subtext Text | fixed: StartIndex=0 Length=1
+Text.GetSubtextAction.GetSubtext | args: CharacterPosition NumberOfChars Subtext Text | fixed: StartIndex=1 Length=1
+Text.JoinTextAction.Join | args: List Result | fixed: DelimiterType=0
+Text.JoinTextAction.JoinWithDelimiter | args: DelimiterTimes List Result StandardDelimiter | fixed: DelimiterType=1
+Text.JoinTextAction.JoinWithCustomDelimiter | args: CustomDelimiter List Result | fixed: DelimiterType=2
+Text.ParseTextAction.Parse | args: IgnoreCase OccurrencePositions StartingPosition Text TextToFind | fixed: IsRegEx=False FirstOccurrenceOnly=False
+Text.ParseTextAction.ParseForFirstOccurrence | args: IgnoreCase OccurrencePosition StartingPosition Text TextToFind | fixed: IsRegEx=False FirstOccurrenceOnly=True
+Text.ParseTextAction.RegexParse | args: IgnoreCase Matches OccurrencePositions StartingPosition Text TextToFind | fixed: IsRegEx=True FirstOccurrenceOnly=False
+Text.ParseTextAction.RegexParseForFirstOccurrence | args: IgnoreCase Match OccurrencePosition StartingPosition Text TextToFind | fixed: IsRegEx=True FirstOccurrenceOnly=True
+Text.ReplaceTextAction.ReplaceText | args: ActivateEscapeSequences IgnoreCase ReplaceWith Result Text TextToFind ComparisonType | fixed: IsRegEx=False
+Text.ReplaceTextAction.ReplaceTextWithRegex | args: ActivateEscapeSequences IgnoreCase ReplaceWith Result Text TextToFind | fixed: IsRegEx=True
+Text.SplitTextAction.Split | args: DelimiterTimes Result StandardDelimiter Text | fixed: DelimiterType=0
+Text.SplitTextAction.SplitWithDelimiter | args: CustomDelimiter IsRegEx Result Text | fixed: DelimiterType=1
+Text.SplitTextAction.SplitAtNumberOfCharacters | args: Text SplitInterval Result | fixed: DelimiterType=2
+Text.AppendLineAction | args: LineToAppend Text | out: Result | (no selector)
+Text.ChangeCaseAction | args: NewCase Text | out: Result | (no selector)
+Text.ConvertNumberToTextAction | args: DecimalPlaces Number UseThousandsSeparator | out: FormattedNumber | (no selector)
+Text.ConvertTextToNumberAction | args: Text | out: Number | (no selector)
+Text.CreateHTMLContentAction | args: HtmlEditor | out: HtmlContent | (no selector)
+Text.CreateRandomTextAction | args: MaximumLength MinimumLength UseDigits UseLowerCaseLetters UseSymbols UseUpperCaseLetters | out: RandomText | (no selector)
+Text.EscapeForRegularExpressionAction | args: Text | out: EscapedText | (no selector)
+Text.PadTextAction | args: PaddingText PadPosition Text TotalLength | out: PaddedText | (no selector)
+Text.RecognizeEntitiesInTextAction | args: Language Mode Text | out: RecognizedEntities | (no selector)
+Text.ReverseTextAction | args: Text | out: ReversedText | (no selector)
+Text.TrimTextAction | args: Text TrimOption | out: TrimmedText | (no selector)
+DateTime.GetCurrentDateTime.Local | args: CurrentDateTime DateTimeFormat | fixed: TimeZoneMode=0
+DateTime.GetCurrentDateTime.Current | args: CurrentDateTime DateTimeFormat Offset | fixed: TimeZoneMode=1
+DateTime.GetCurrentDateTime.Windows | args: CurrentDateTime DateTimeFormat TimeZoneLocation | fixed: TimeZoneMode=2
+DateTime.GetCurrentDateTime.CustomOffset | args: CurrentDateTime DateTimeFormat CustomOffset | fixed: TimeZoneMode=3 InputType=0
+DateTime.GetCurrentDateTime.CustomTimeZone | args: CurrentDateTime DateTimeFormat CustomTimeZone | fixed: TimeZoneMode=3 InputType=1
+DateTime.AddToDateTime | args: DateTime TimeToAdd TimeUnit | out: ResultedDate | (no selector)
+DateTime.SubtractDates | args: FromDate SubstractDate TimeUnit | out: TimeDifference | (no selector)
+Display.SelectDateDialog.SelectDateRange | args: ButtonPressed DateDialogFormat DefaultValue DefaultValueForSecondDate IsTopMost Message SecondSelectedDate SelectedDate Title | fixed: DateDialogType=1
+Display.SelectDateDialog.SelectDate | args: ButtonPressed DateDialogFormat DefaultValue IsTopMost Message SelectedDate Title | fixed: DateDialogType=0
+Display.SelectFileDialog.SelectFile | args: ButtonPressed CheckIfFileExists FileFilter InitialDirectory IsTopMost SelectedFile Title | fixed: AllowMultiple=False
+Display.SelectFileDialog.SelectFiles | args: ButtonPressed CheckIfFileExists FileFilter InitialDirectory IsTopMost SelectedFiles Title | fixed: AllowMultiple=True
+Display.SelectFromListDialog.SelectFromListOrInsertValue | args: ButtonPressed IsTopMost List Message SelectedIndex SelectedItem Title | fixed: LimitToList=False
+Display.SelectFromListDialog.SelectFromList | args: AllowEmpty ButtonPressed IsTopMost List Message SelectedIndex SelectedItem Title | fixed: LimitToList=True AllowMultiple=False
+Display.SelectFromListDialog.SelectItemsFromList | args: AllowEmpty ButtonPressed IsTopMost List Message PreSelectItemsWithPlus SelectedIndexes SelectedItems Title | fixed: LimitToList=True AllowMultiple=True
+Display.ShowMessageDialog.ShowMessage | args: ButtonPressed Buttons DefaultButton Icon IsTopMost Message Title | fixed: CloseAutomatically=False
+Display.ShowMessageDialog.ShowMessageWithTimeout | args: ButtonPressed Buttons DefaultButton Icon IsTopMost Message Timeout Title | fixed: CloseAutomatically=True
+Display.InputDialog | args: DefaultValue InputType IsTopMost Message Title | out: ButtonPressed UserInput | (no selector)
+Display.SelectFolderDialog | args: Description InitialDirectory IsTopMost | out: ButtonPressed SelectedFolder | (no selector)
+Display.ShowCustomDialog | args: CardTemplateJson | out: ButtonPressed CustomFormData | (no selector)
+PDF.ExtractImagesFromPDFAction.ExtractImages | args: ImagesFolder ImagesName Password PDFFile | fixed: PagesToExtract=0
+PDF.ExtractImagesFromPDFAction.ExtractImagesFromPage | args: ImagesFolder ImagesName PageNumber Password PDFFile | fixed: PagesToExtract=1
+PDF.ExtractImagesFromPDFAction.ExtractImagesFromPageRange | args: FromPageNumber ImagesFolder ImagesName Password PDFFile ToPageNumber | fixed: PagesToExtract=2
+PDF.ExtractTablesFromPDFAction.ExtractTables | args: ExtractedPDFTables MultiPageTables Password PDFFile SetFirstRowAsHeader | fixed: PagesToExtract=0
+PDF.ExtractTablesFromPDFAction.ExtractTablesFromPage | args: ExtractedPDFTables MultiPageTables PageNumber Password PDFFile SetFirstRowAsHeader | fixed: PagesToExtract=1
+PDF.ExtractTablesFromPDFAction.ExtractTablesFromPageRange | args: ExtractedPDFTables FromPageNumber MultiPageTables Password PDFFile SetFirstRowAsHeader ToPageNumber | fixed: PagesToExtract=2
+PDF.ExtractTextFromPDFAction.ExtractText | args: ExtractedText Password PDFFile DetectLayout | fixed: PagesToExtract=0
+PDF.ExtractTextFromPDFAction.ExtractTextFromPage | args: ExtractedText PageNumber Password PDFFile DetectLayout | fixed: PagesToExtract=1
+PDF.ExtractTextFromPDFAction.ExtractTextFromPageRange | args: ExtractedText FromPageNumber Password PDFFile ToPageNumber DetectLayout | fixed: PagesToExtract=2
+PDF.ExtractPagesToNewPDFAction | args: ExtractedPDFPath IfFileExists PageSelection Password PDFFile | out: ExtractedPDFFile | (no selector)
+PDF.MergePDFFilesAction | args: IfFileExists MergedPDFPath PasswordDelimiter Passwords PDFFiles | out: MergedPDF | (no selector)
+Logging.LogMessage | args: Message LogLevel | out:  | (no selector)
+WorkQueues.EnqueueWorkQueueItemAction.WithoutUniqueId | args: WorkQueue Status Priority Name Value ExpiryDate DelayUntil ProcessingResult ThrowOnDuplicateWorkQueueItem WorkQueueItem | fixed: HasUniqueId=False
+WorkQueues.EnqueueWorkQueueItemAction.WithUniqueId | args: WorkQueue Status Priority Name Value ExpiryDate DelayUntil ProcessingResult UniqueId ThrowOnDuplicateWorkQueueItem WorkQueueItem | fixed: HasUniqueId=True
+WorkQueues.ProcessWorkQueueItemAction.ProcessWorkQueueItem | args: WorkQueue FilterRows WorkQueueItem | fixed: IsOverridingAutoRetry=False
+WorkQueues.ProcessWorkQueueItemAction.ProcessWorkQueueItemOverrideRetry | args: WorkQueue FilterRows MaxRetryCount WorkQueueItem | fixed: IsOverridingAutoRetry=True
+WorkQueues.RequeueWorkQueueItemAction.RequeueAndClearProcessingNotes | args: WorkQueueItem DelayUntil ExpiryDate | fixed: Clear=True
+WorkQueues.RequeueWorkQueueItemAction.RequeueWithProcessingNotes | args: WorkQueueItem DelayUntil ExpiryDate ProcessingResult | fixed: Clear=False
+WorkQueues.UpdateProcessingNotesAction.ClearProcessingNotes | args: WorkQueueItem | fixed: Clear=True
+WorkQueues.UpdateProcessingNotesAction.WithProcessingNotes | args: WorkQueueItem ProcessingNotes | fixed: Clear=False
+WorkQueues.UpdateWorkQueueItemAction.UpdateAndClearProcessingNotes | args: WorkQueueItem Status InputValue | fixed: Clear=True
+WorkQueues.UpdateWorkQueueItemAction.UpdateWithProcessingNotes | args: WorkQueueItem Status InputValue ProcessingResult | fixed: Clear=False
+WorkQueues.BatchEnqueueWorkQueueItemsAction | args: WorkQueue WorkQueueItemData EnableParallelProcessing | out: SuccessfulWorkQueueItems HasFailedItems FailedWorkQueueItems | (no selector)
+WorkQueues.GetWorkQueueItemsAction | args: WorkQueue FilterRows RowsToReturn ThrowIfWorkQueueNotFound | out: WorkQueueItems | (no selector)
+Cryptography.DecryptTextAction.DecryptTextWithAES | args: DecryptedText DecryptionKey Encoding KeySize Padding TextToDecrypt | fixed: UseIV=False UseSalt=False
+Cryptography.DecryptTextAction.DecryptTextWithAESUseSalt | args: DecryptedText DecryptionKey Encoding KeySize Padding Salt TextToDecrypt Iterations HashAlgorithm | fixed: UseIV=False UseSalt=True
+Cryptography.DecryptTextAction.DecryptTextWithAESUseIV | args: DecryptedText DecryptionKey Encoding InitializationVector KeySize Padding TextToDecrypt | fixed: UseIV=True UseSalt=False
+Cryptography.DecryptTextAction.DecryptTextWithAESUseSaltAndIV | args: DecryptedText DecryptionKey Encoding InitializationVector KeySize Padding Salt TextToDecrypt Iterations HashAlgorithm | fixed: UseIV=True UseSalt=True
+Cryptography.DecryptToFileAction.DecryptToFileWithAES | args: DecryptedFile DecryptionKey DecryptToFile Encoding IfFileExists KeySize Padding TextToDecrypt | fixed: UseIV=False UseSalt=False
+Cryptography.DecryptToFileAction.DecryptToFileWithAESUseSalt | args: DecryptedFile DecryptionKey DecryptToFile Encoding IfFileExists KeySize Padding Salt TextToDecrypt Iterations HashAlgorithm | fixed: UseIV=False UseSalt=True
+Cryptography.DecryptToFileAction.DecryptToFileWithAESUseIV | args: DecryptedFile DecryptionKey DecryptToFile Encoding IfFileExists InitializationVector KeySize Padding TextToDecrypt | fixed: UseSalt=False UseIV=True
+Cryptography.DecryptToFileAction.DecryptToFileWithAESUseSaltAndIV | args: DecryptedFile DecryptionKey DecryptToFile Encoding IfFileExists InitializationVector KeySize Padding Salt TextToDecrypt Iterations HashAlgorithm | fixed: UseSalt=True UseIV=True
+Cryptography.EncryptFromFileAction.EncryptFromFileWithAES | args: Encoding EncryptedText EncryptionKey FileToEncrypt KeySize PaddingMode | fixed: UseIV=False UseSalt=False
+Cryptography.EncryptFromFileAction.EncryptFromFileWithAESUseIV | args: Encoding EncryptedText EncryptionKey FileToEncrypt InitializationVector KeySize PaddingMode | fixed: UseIV=True UseSalt=False
+Cryptography.EncryptFromFileAction.EncryptFromFileWithAESUseSalt | args: Encoding EncryptedText EncryptionKey FileToEncrypt KeySize PaddingMode Salt Iterations HashAlgorithm | fixed: UseSalt=True UseIV=False
+Cryptography.EncryptFromFileAction.EncryptFromFileWithAESUseSaltAndIV | args: Encoding EncryptedText EncryptionKey FileToEncrypt InitializationVector KeySize PaddingMode Salt Iterations HashAlgorithm | fixed: UseIV=True UseSalt=True
+Cryptography.EncryptTextAction.EncryptTextWithAES | args: Encoding EncryptedText EncryptionKey KeySize PaddingMode TextToEncrypt | fixed: UseIV=False UseSalt=False
+Cryptography.EncryptTextAction.EncryptTextWithAESUseIV | args: Encoding EncryptedText EncryptionKey InitializationVector KeySize PaddingMode TextToEncrypt | fixed: UseIV=True UseSalt=False
+Cryptography.EncryptTextAction.EncryptTextWithAESUseSalt | args: Encoding EncryptedText EncryptionKey KeySize PaddingMode Salt TextToEncrypt Iterations HashAlgorithm | fixed: UseSalt=True UseIV=False
+Cryptography.EncryptTextAction.EncryptTextWithAESUseSaltAndIV | args: Encoding EncryptedText EncryptionKey InitializationVector KeySize PaddingMode Salt TextToEncrypt Iterations HashAlgorithm | fixed: UseIV=True UseSalt=True
+Cryptography.HashFromFileAction | args: Encoding File HashAlgorithm | out: HashedText | (no selector)
+Cryptography.HashFromFileWithKeyAction | args: Encoding FileToHash HashKey KeyedHashAlgorithm | out: HashedText | (no selector)
+Cryptography.HashTextAction | args: Encoding HashAlgorithm TextToHash | out: HashedText | (no selector)
+Cryptography.HashTextWithKeyAction | args: Encoding HashAlgorithm HashKey TextToHash | out: HashedText | (no selector)
+Compression.UnzipFiles | args: ArchivePath DestinationFolder ExcludeMask IncludeMask Password | out:  | (no selector)
+Compression.ZipFiles | args: ArchiveComment ArchivePath CompressionLevel FilesOrFoldersToZip Password | out: ZipFile | (no selector)
+FlowControl.ThrowCustomErrorAction | args: CustomErrorCode CustomErrorMessage | out:  | (no selector)
+Clipboard.ClearClipboardContents | args:  | out:  | (no selector)
+Clipboard.GetClipboardText | args:  | out: Text | (no selector)
+Clipboard.SetClipboardText | args: Text | out:  | (no selector)
+MouseAndKeyboard.MoveMouseToImageBase.MoveMouseToImage | args: Images MousePositionOnImage MovementStyle Occurence OffsetX OffsetY SearchAlgorithm SearchForImageOn Timeout Tolerance X Y | fixed: SearchMode=0 ClickOnImage=False
+MouseAndKeyboard.MoveMouseToImageBase.ClickImage | args: ClickType Images MousePositionOnImage MovementStyle Occurence OffsetX OffsetY SearchAlgorithm SearchForImageOn SecondsBeforeClick Timeout Tolerance X Y | fixed: SearchMode=0 ClickOnImage=True
+MouseAndKeyboard.MoveMouseToImageBase.MoveMouseToImageOfSubregion | args: Images MousePositionOnImage MovementStyle Occurence OffsetX OffsetY SearchAlgorithm SearchForImageOn Timeout Tolerance X X1 X2 Y Y1 Y2 | fixed: SearchMode=1 ClickOnImage=False
+MouseAndKeyboard.MoveMouseToImageBase.ClickImageOfSubregion | args: ClickType Images MousePositionOnImage MovementStyle Occurence OffsetX OffsetY SearchAlgorithm SearchForImageOn SecondsBeforeClick Timeout Tolerance X X1 X2 Y Y1 Y2 | fixed: SearchMode=1 ClickOnImage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=False OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=False OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=False OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=False OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=False OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=False OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=False OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=False OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionRelativeToImageOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height OCREngine | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=False OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionRelativeToImageOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=False OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionRelativeToImageOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=False OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.MoveMouseToTextOnSubregionRelativeToImageOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=False OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=False OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=False OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=False OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=False OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=False OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=False OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=False OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=False OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionRelativeToImageOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height OCREngine | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=False OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionRelativeToImageOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=False OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionRelativeToImageOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=False OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndMoveMouseToTextOnSubregionRelativeToImageOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=False OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=True OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=True OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=True OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=0 WaitForTextToAppear=False SendMouseClick=True OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=True OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=True OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=True OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=1 WaitForTextToAppear=False SendMouseClick=True OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionRelativeToImageOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height OCREngine | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=True OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionRelativeToImageOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=True OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionRelativeToImageOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=True OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.ClickTextOnSubregionRelativeToImageOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=2 WaitForTextToAppear=False SendMouseClick=True OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=True OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=True OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=True OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=0 WaitForTextToAppear=True SendMouseClick=True OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height OCREngine | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=True OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=True OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=True OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle X1 X2 Y1 Y2 Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=1 WaitForTextToAppear=True SendMouseClick=True OCREngineType=0
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionRelativeToImageOfScreenWithOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height OCREngine | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=True OCREngineType=2
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionRelativeToImageOfScreenWithTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier Language | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=True OCREngineType=1 UseOtherLanguage=False
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionRelativeToImageOfScreenWithCustomTesseractOCR | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier LanguageAbbreviation LanguageDataPath | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=True OCREngineType=1 UseOtherLanguage=True
+MouseAndKeyboard.MoveMouseToTextOnScreenWithOCRAction.WaitForTextToAppearAndClickTextOnSubregionRelativeToImageOfScreenWithWindowsOcr | args: TextToFind IsRegEx Occurence SearchForTextOn MovementStyle Images ImageX1 ImageX2 ImageY1 ImageY2 Tolerance Timeout ClickType SecondsBeforeClicking PositionRelativeToText OffsetX OffsetY SearchAlgorithm X Y Width Height ImageHeightMultiplier ImageWidthMultiplier WindowsOcrLanguage | fixed: SearchMode=2 WaitForTextToAppear=True SendMouseClick=True OCREngineType=0
+MouseAndKeyboard.PressReleaseKey.PressKey | args: Alt Control Shift Win | fixed: Event=0
+MouseAndKeyboard.PressReleaseKey.ReleaseKey | args: Alt Control Shift Win | fixed: Event=1
+MouseAndKeyboard.SendKeys.FocusAndSendKeysByControl | args: Control DelayBetweenKeystrokes SendTextAsHardwareKeys TextToSend | fixed: SendKeysTo=1
+MouseAndKeyboard.SendKeys.FocusAndSendKeysByInstanceOrHandle | args: DelayBetweenKeystrokes SendTextAsHardwareKeys TextToSend WindowInstance | fixed: SendKeysTo=2
+MouseAndKeyboard.SendKeys.FocusAndSendKeysByTitleClass | args: DelayBetweenKeystrokes SendTextAsHardwareKeys TextToSend Title Class | fixed: SendKeysTo=3
+MouseAndKeyboard.SendKeys.FocusAndSendKeys | args: DelayBetweenKeystrokes SendTextAsHardwareKeys TextToSend | fixed: SendKeysTo=0
+MouseAndKeyboard.SendMouseClick.Click | args: ClickType MillisecondsDelay | fixed: MoveMouse=False
+MouseAndKeyboard.SendMouseClick.ClickAt | args: ClickType MillisecondsDelay MovementStyle RelativeTo X Y | fixed: MoveMouse=True
+MouseAndKeyboard.WaitForMouseAction.WaitForMouseToBecomeDifferentThan | args: MousePointerState | fixed: MouseEvent=2
+MouseAndKeyboard.WaitForMouseAction.WaitForMouseToBecome | args: MousePointerState | fixed: MouseEvent=1
+MouseAndKeyboard.WaitForShortcutKeyAction.WaitForShortcutKeyAndProceedOnTimeout | args: ContinueAfter IndexOfShortcutKeyPressed InputKeys | fixed: ProceedOnTimeout=True
+MouseAndKeyboard.WaitForShortcutKeyAction.WaitForShortcutKey | args: IndexOfShortcutKeyPressed InputKeys | fixed: ProceedOnTimeout=False
+MouseAndKeyboard.BlockInput | args: BlockIt | out:  | (no selector)
+MouseAndKeyboard.GetKeyboardLayoutAction | args:  | out: KeyboardLayoutId | (no selector)
+MouseAndKeyboard.GetMousePosition | args: RelativeTo | out: X Y | (no selector)
+MouseAndKeyboard.MoveMouse | args: MovementStyle RelativeTo X Y | out:  | (no selector)
+MouseAndKeyboard.SetKeyState | args: Key State | out:  | (no selector)
+Database.ExecuteSqlStatement.ConnectAndExecute | args: ConnectionString Result Statement Timeout | fixed: GetConnection=0
+Database.ExecuteSqlStatement.Execute | args: Connection Result Statement Timeout | fixed: GetConnection=1
+Database.CloseConnection | args: Connection | out:  | (no selector)
+Database.OpenConnection | args: ConnectionString | out: Connection | (no selector)
+Word.CloseWord.Close | args: Instance | fixed: CloseMode=0
+Word.CloseWord.CloseAndSave | args: Instance | fixed: CloseMode=1
+Word.CloseWord.CloseAndSaveAs | args: Instance DocumentFormat DocumentPath | fixed: CloseMode=2
+Word.FindAndReplaceWord.FindAndReplaceSingle | args: Instance TextToFind TextToReplaceWith MatchCase MatchEntireWord | fixed: AllMatches=False MatchWildCards=False
+Word.FindAndReplaceWord.FindAndReplaceSingleWildcards | args: Instance TextToFind TextToReplaceWith | fixed: AllMatches=False MatchWildCards=True
+Word.FindAndReplaceWord.FindAndReplaceAllWildcards | args: Instance TextToFind TextToReplaceWith | fixed: AllMatches=True MatchWildCards=True
+Word.FindAndReplaceWord.FindAndReplaceAllWithoutWildcards | args: Instance TextToFind TextToReplaceWith MatchCase MatchEntireWord | fixed: AllMatches=True MatchWildCards=False
+Word.InsertImageToWord.InsertImageDocumentStartFromFile | args: Instance Path | fixed: InsertImageMode=0 Source=0
+Word.InsertImageToWord.InsertImageDocumentStartFromClipboard | args: Instance | fixed: InsertImageMode=0 Source=1
+Word.InsertImageToWord.InsertImageDocumentEndFromFile | args: Instance Path | fixed: InsertImageMode=1 Source=0
+Word.InsertImageToWord.InsertImageDocumentEndFromClipboard | args: Instance | fixed: InsertImageMode=1 Source=1
+Word.InsertImageToWord.InsertImageBookmarkStartFromFile | args: Instance Bookmark Path | fixed: InsertImageMode=3 Source=0
+Word.InsertImageToWord.InsertImageBookmarkStartFromClipboard | args: Instance Bookmark | fixed: InsertImageMode=3 Source=1
+Word.InsertImageToWord.InsertImageBookmarkEndFromFile | args: Instance Bookmark Path | fixed: InsertImageMode=4 Source=0
+Word.InsertImageToWord.InsertImageBookmarkEndFromClipboard | args: Instance Bookmark | fixed: InsertImageMode=4 Source=1
+Word.InsertImageToWord.InsertImageStartOfTextFromFile | args: Instance TextToFind Path | fixed: InsertImageMode=5 Source=0
+Word.InsertImageToWord.InsertImageStartOfTextFromClipBoard | args: Instance TextToFind | fixed: InsertImageMode=5 Source=1
+Word.InsertImageToWord.InsertImageEndOfTextFromFile | args: Instance TextToFind Path | fixed: InsertImageMode=6 Source=0
+Word.InsertImageToWord.InsertImageEndOfTextFromClipBoard | args: Instance TextToFind | fixed: InsertImageMode=6 Source=1
+Word.LaunchWord.Launch | args: Visible Instance | fixed: LaunchWordMode=0
+Word.LaunchWord.LaunchAndOpen | args: Path ReadOnly Visible ReadProtectionPassword WriteProtectionPassword Instance | fixed: LaunchWordMode=1
+Word.ReadFromWord.Read | args: Instance WordData | fixed: ReadMode=0
+Word.ReadFromWord.ReadPage | args: Instance Pages WordData | fixed: ReadMode=1
+Word.ReadFromWord.ReadBookmark | args: Instance Bookmark WordData | fixed: ReadMode=2
+Word.SaveWord.Save | args: Instance | fixed: SaveMode=0
+Word.SaveWord.SaveAs | args: Instance DocumentFormat DocumentPath | fixed: SaveMode=1
+Word.WriteToWord.WriteStartOfDocument | args: Instance Text AppendNewLine | fixed: WriteMode=0
+Word.WriteToWord.WriteEndOfDocument | args: Instance Text AppendNewLine | fixed: WriteMode=1
+Word.WriteToWord.WriteStartOfBookmark | args: Instance Text AppendNewLine Bookmark | fixed: WriteMode=2
+Word.WriteToWord.WriteEndOfBookmark | args: Instance Text AppendNewLine Bookmark | fixed: WriteMode=3
+Word.AttachToRunningWord | args: DocumentName | out: Instance | (no selector)
