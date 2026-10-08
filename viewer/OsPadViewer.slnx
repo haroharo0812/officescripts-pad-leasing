@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OsPadViewer.App/OsPadViewer.App.csproj" />
+    <Project Path="src/OsPadViewer.Core/OsPadViewer.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OsPadViewer.Tests/OsPadViewer.Tests.csproj" />
+  </Folder>
+</Solution>
