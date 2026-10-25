@@ -1,0 +1,1834 @@
+{
+ "system": "Office Scripts × PAD 連携 (リース会社 管理部門向け想定)",
+ "doc": "システム仕様書",
+ "out": "../システム仕様書.pdf",
+ "subtitle": "Office Scripts 13 本 (入力シート・処理・出力) と、成果物を読み込んで表示する WinForms ビューアーの仕様",
+ "cover": [
+  [
+   "版数",
+   "第 1.0 版"
+  ],
+  [
+   "発行日",
+   "2026-10-25"
+  ],
+  [
+   "対象",
+   "Office Scripts×PAD 調査結果ビューアー 1.0.0 (OsPadViewer.App) と Office Scripts 13 本 (scripts/*.ts)"
+  ],
+  [
+   "動作環境",
+   "ビューアー: Windows 10/11・.NET 10 ／ Office Scripts: Excel on the web (Microsoft 365)・Power Automate"
+  ]
+ ],
+ "chapters": [
+  {
+   "title": "システム概要",
+   "sections": [
+    {
+     "title": "目的と対象業務",
+     "blocks": [
+      {
+       "p": "リース会社の管理部門 (想定) における、申込の検証と基幹登録、満了案内、口座振替 (全銀ファイル作成・結果消込)、適格請求書登録番号の確認、償却資産税申告、電子帳簿保存法対応、基幹データとの突合、残高確認書、新リース会計基準の試算、月次集計を、Office Scripts と Power Automate for desktop (PAD) の連携で効率化する。あわせて、その調査結果 (HTML 2 冊・コード・検証ログ) をローカルで確認するビューアーを提供する。"
+      }
+     ]
+    },
+    {
+     "title": "範囲と前提",
+     "blocks": [
+      {
+       "items": [
+        [
+         "範囲",
+         "Office Scripts 13 本 (scripts/)、調査結果ビューアー (viewer/)。参考として PAD フロー 7 本 (pad/) の役割を記す。"
+        ],
+        [
+         "対象外",
+         "効率化例集・構築手順書の HTML の内容そのもの、検証ツール (tools/) の詳細、実在の基幹システム・銀行ポータル・国税庁 Web-API への接続設定。"
+        ],
+        [
+         "前提",
+         "Office Scripts は Microsoft 365 の Excel on the web と Power Automate (Excel Online (Business) コネクタ) で実行する。入力ブックの列構成はサンプル台帳 (samples/リース契約台帳_sample.xlsx) に従う。"
+        ],
+        [
+         "検証の状況",
+         "Office Scripts: 公式型定義で tsc --strict 13/13 合格、サンプル台帳でのモック実行 13/13 合格。PAD: 文法パーサ 7/7 合格、実機定義との突合 73/73 一致。テナント上での実行は未実施 (構築手順書 第8章の受入テストで確認する)。"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "システム構成",
+   "sections": [
+    {
+     "title": "構成図",
+     "blocks": [
+      {
+       "diagram": "<svg xmlns='http://www.w3.org/2000/svg' width='660' height='330' font-family='Yu Gothic UI' font-size='12'>\n<defs><marker id='a' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#444'/></marker></defs>\n<text x='10' y='16' font-weight='bold'>(1) 業務の実行構成 (テナント)</text>\n<rect x='10' y='25' width='150' height='70' rx='6' fill='#eef6f1' stroke='#4f8a6e'/>\n<text x='85' y='48' text-anchor='middle' font-weight='bold'>Excel on the web</text>\n<text x='85' y='68' text-anchor='middle'>契約台帳 ほか</text>\n<text x='85' y='86' text-anchor='middle'>Office Scripts 01〜13</text>\n<rect x='255' y='25' width='150' height='70' rx='6' fill='#eef3f9' stroke='#5b7aa5'/>\n<text x='330' y='48' text-anchor='middle' font-weight='bold'>Power Automate</text>\n<text x='330' y='68' text-anchor='middle'>クラウドフロー</text>\n<text x='330' y='86' text-anchor='middle'>(スクリプトの実行等)</text>\n<rect x='500' y='25' width='150' height='70' rx='6' fill='#f6f3ec' stroke='#9a7b3f'/>\n<text x='575' y='48' text-anchor='middle' font-weight='bold'>PAD (Windows)</text>\n<text x='575' y='68' text-anchor='middle'>PAD01〜07</text>\n<text x='575' y='86' text-anchor='middle'>基幹画面・ファイル・銀行</text>\n<line x1='253' y1='55' x2='162' y2='55' stroke='#444' marker-end='url(#a)'/>\n<line x1='162' y1='70' x2='253' y2='70' stroke='#444' marker-end='url(#a)'/>\n<text x='207' y='50' text-anchor='middle' font-size='10'>実行・引数</text>\n<text x='207' y='84' text-anchor='middle' font-size='10'>戻り値 JSON</text>\n<line x1='407' y1='55' x2='498' y2='55' stroke='#444' marker-end='url(#a)'/>\n<line x1='498' y1='70' x2='407' y2='70' stroke='#444' marker-end='url(#a)'/>\n<text x='452' y='50' text-anchor='middle' font-size='10'>デスクトップフロー実行</text>\n<text x='452' y='84' text-anchor='middle' font-size='10'>出力変数</text>\n<text x='10' y='140' font-weight='bold'>(2) 調査結果ビューアー (ローカル PC)</text>\n<rect x='10' y='150' width='200' height='160' rx='6' fill='#fdf6e3' stroke='#b08a2e'/>\n<text x='110' y='172' text-anchor='middle' font-weight='bold'>officescripts-pad-leasing</text>\n<text x='110' y='194' text-anchor='middle'>index.html / build-guide.html</text>\n<text x='110' y='214' text-anchor='middle'>scripts/*.ts (13)</text>\n<text x='110' y='234' text-anchor='middle'>pad/*.robin.txt (7)</text>\n<text x='110' y='254' text-anchor='middle'>verification/ (検証ログ)</text>\n<text x='110' y='274' text-anchor='middle'>samples/ tools/</text>\n<rect x='255' y='150' width='190' height='160' rx='6' fill='#eef6f1' stroke='#4f8a6e'/>\n<text x='350' y='172' text-anchor='middle' font-weight='bold'>OsPadViewer.Core</text>\n<text x='350' y='196' text-anchor='middle'>BlockParser / HtmlText</text>\n<text x='350' y='218' text-anchor='middle'>ReportParser</text>\n<text x='350' y='240' text-anchor='middle'>ArtifactLoader</text>\n<text x='350' y='262' text-anchor='middle'>DatasetLoader → Dataset</text>\n<text x='350' y='284' text-anchor='middle'>SearchIndex</text>\n<rect x='490' y='150' width='160' height='110' rx='6' fill='#eef3f9' stroke='#5b7aa5'/>\n<text x='570' y='172' text-anchor='middle' font-weight='bold'>OsPadViewer.App</text>\n<text x='570' y='196' text-anchor='middle'>MainForm (8 タブ)</text>\n<text x='570' y='218' text-anchor='middle'>BlockRenderer</text>\n<text x='570' y='240' text-anchor='middle'>AppTheme / AppSettings</text>\n<rect x='490' y='275' width='160' height='40' rx='6' fill='#fff' stroke='#888'/>\n<text x='570' y='300' text-anchor='middle' font-size='10'>%LOCALAPPDATA%\\OsPadViewer</text>\n<line x1='210' y1='230' x2='253' y2='230' stroke='#444' marker-end='url(#a)'/>\n<line x1='445' y1='205' x2='488' y2='205' stroke='#444' marker-end='url(#a)'/>\n<line x1='570' y1='260' x2='570' y2='273' stroke='#444' marker-end='url(#a)'/>\n</svg>",
+       "cap": "システム構成",
+       "desc": "(1) は業務での実行構成で、クラウドフローが Office Scripts を実行して戻り値 (JSON) を受け取り、デスクトップフロー (PAD) に渡す。(2) はビューアーで、成果物フォルダーを起動時に直接読み、データベースは使わない。"
+      }
+     ]
+    },
+    {
+     "title": "技術スタック",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "区分",
+         "内容",
+         "版"
+        ],
+        "rows": [
+         [
+          "Office Scripts",
+          "TypeScript (ExcelScript API)。型検査は TypeScript 5.9.3、OfficeDev/office-scripts-docs-reference の excelscript.d.ts (2026-09-09 取得)、--strict --target ES2020",
+          "—"
+         ],
+         [
+          "PAD",
+          "Power Automate for desktop (Robin 貼り付けテキスト)",
+          "ストア版 11.2608.115 で検証"
+         ],
+         [
+          "ビューアー",
+          "C# WinForms (net10.0-windows)、外部パッケージなし",
+          ".NET 10"
+         ],
+         [
+          "ビューアー版数",
+          "AssemblyTitle/Product「Office Scripts×PAD 調査結果ビューアー」",
+          "1.0.0"
+         ],
+         [
+          "テスト",
+          "xUnit (OsPadViewer.Tests)",
+          "—"
+         ],
+         [
+          "検証ツール",
+          "Python (make_samples.py・export_fixture.py・validate_robin.py)、Node.js (mock_runner.js)、.NET (RobinCheck)",
+          "—"
+         ]
+        ],
+        "widths": [
+         "28mm",
+         "",
+         "36mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "フォルダー構成",
+     "blocks": [
+      {
+       "code": "officescripts-pad-leasing/\n  index.html            効率化例集\n  build-guide.html      構築手順書\n  scripts/              Office Scripts 13 本 (*.ts)\n  pad/                  PAD 貼り付け用テキスト 7 本 (*.robin.txt)\n  samples/              リース契約台帳_sample.xlsx・口座振替結果_sample_91.txt・dummy-kikan.html (模擬基幹画面)\n  verification/         tsc_results.txt・mock_results.json・robin_validation.json・robin_catalog.txt (833 件)・\n                        robin_meta*.txt・robin_ids.txt・fixture.json・excelscript.d.ts\n  tools/                再検証ツール\n  viewer/               調査結果ビューアー (OsPadViewer)\n    src/OsPadViewer.Core/  Html/ Model/ Parsing/ Search/\n    src/OsPadViewer.App/   MainForm.cs・Controls/BlockRenderer.cs・AppTheme.cs・AppSettings.cs\n    tests/OsPadViewer.Tests/  xUnit 18 件\n    build/make-icon.ps1・build/screenshots/・tools/create-shortcut.ps1・起動.cmd・publish/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "機能仕様",
+   "sections": [
+    {
+     "title": "機能一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "機能 ID",
+         "機能",
+         "実装"
+        ],
+        "rows": [
+         [
+          "OS-01〜OS-13",
+          "Office Scripts 13 本 (第 3.2 節〜)",
+          "scripts/01〜13_*.ts"
+         ],
+         [
+          "V-01",
+          "成果物フォルダーの解決と読み込み",
+          "DatasetLoader.FindDefaultRoot / Load"
+         ],
+         [
+          "V-02",
+          "HTML のブロック解析",
+          "BlockParser / HtmlText"
+         ],
+         [
+          "V-03",
+          "例・経路・詳細カード・結論の抽出",
+          "ReportParser"
+         ],
+         [
+          "V-04",
+          "スクリプト・フロー・検証ログ・PAD 定義の読み込み",
+          "ArtifactLoader"
+         ],
+         [
+          "V-05",
+          "本文の描画",
+          "BlockRenderer (RichTextBox)"
+         ],
+         [
+          "V-06",
+          "一覧の絞り込み",
+          "MainForm (②⑥)"
+         ],
+         [
+          "V-07",
+          "横断検索",
+          "SearchIndex"
+         ],
+         [
+          "V-08",
+          "コピー・外部で開く",
+          "Clipboard / ShellExecute"
+         ],
+         [
+          "V-09",
+          "設定の保存",
+          "AppSettings"
+         ],
+         [
+          "V-10",
+          "画面の自動撮影",
+          "MainForm.TakeShotsAsync (--shots)"
+         ]
+        ],
+        "widths": [
+         "26mm",
+         "62mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-01 ベンダー申込一覧の検証",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/01_validateVendorApplications.ts (124 行)"
+         ],
+         [
+          "入口",
+          "main(workbook)"
+         ],
+         [
+          "入力",
+          "シート「申込一覧」(見出し行あり)。列: 申込番号・顧客名・顧客名カナ・取得価額・リース期間月数・月額リース料・銀行コード・支店コード・預金種目・口座番号・預金者名カナ・適格請求書登録番号・判定・エラー内容 (判定とエラー内容は隣接列)"
+         ],
+         [
+          "処理",
+          "各行を検証する: 顧客名・顧客名カナが空欄でない／取得価額・月額リース料は正の数／リース期間月数は 12〜120 の整数／銀行コード 4 桁・支店コード 3 桁・口座番号 7 桁／預金種目は 1(普通)・2(当座)／預金者名カナは半角カナ・英数のみ／登録番号は T+13 桁。"
+         ],
+         [
+          "出力",
+          "「判定」(OK/NG)と「エラー内容」列を書き込む。戻り値 ValidationSummary { total, ok, ng, okRows[] } (okRows は申込番号・顧客名・金額・口座等と行番号)。"
+         ],
+         [
+          "例外",
+          "シート『申込一覧』が見つからない／『判定』『エラー内容』が隣接していない場合は例外。"
+         ],
+         [
+          "連携",
+          "クラウドフローが okRows を「デスクトップフローの実行」の入力に渡し、PAD01 が基幹画面へ入力する。"
+         ],
+         [
+          "モック実行",
+          "OK 4 件／NG 4 件とエラー理由 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-02 基幹登録結果の書き戻し",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/02_writeBackRegistrationResults.ts (84 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, resultsJson: string, sheetName = \"契約台帳\", keyColumn = \"契約番号\")"
+         ],
+         [
+          "引数 resultsJson",
+          "PAD の出力変数 (JSON 文字列)。例 [{\"key\":\"L2024-0001\",\"registeredNo\":\"K2026-000123\",\"result\":\"OK\",\"at\":\"2026/09/09 10:15\"}]"
+         ],
+         [
+          "引数 sheetName",
+          "書き戻し先シート (既定 契約台帳)"
+         ],
+         [
+          "引数 keyColumn",
+          "キー列 (既定 契約番号。申込一覧なら 申込番号)"
+         ],
+         [
+          "入力",
+          "指定シート。列: キー列・基幹登録番号・登録結果・登録日時 (後ろ 3 列は隣接)"
+         ],
+         [
+          "処理",
+          "resultsJson を配列として解析し、キー列が一致する行の 3 列を更新する。日時は文字列のまま書く (Power Automate 実行時の Date は UTC 固定のため)。"
+         ],
+         [
+          "出力",
+          "戻り値 WriteBackSummary { updated, notFound[] }。"
+         ],
+         [
+          "例外",
+          "JSON の解析失敗・配列でない・必要な列が無い・3 列が隣接していない場合は例外。"
+         ],
+         [
+          "連携",
+          "PAD01 の実行後にクラウドフローから呼ぶ。"
+         ],
+         [
+          "モック実行",
+          "2 件更新・1 件不明 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-03 償却資産税 市区町村別の資産明細",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/03_splitAssetsByMunicipality.ts (114 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, baseDateText = \"\")"
+         ],
+         [
+          "引数 baseDateText",
+          "基準日 (文字列。例 2027/01/01)"
+         ],
+         [
+          "入力",
+          "シート「契約台帳」の状態=稼働の行。列: 契約番号・顧客名・物件名・物件区分・設置都道府県・設置市区町村・取得価額・取得年月・耐用年数・リース開始日・状態"
+         ],
+         [
+          "処理",
+          "基準日時点の稼働資産を設置市区町村ごとに集計する (リース会社は所有者として毎年 1 月 1 日現在の所在市町村へ申告する)。"
+         ],
+         [
+          "出力",
+          "シート「申告_市区町村別集計」(都道府県・市区町村・件数・取得価額合計) と「申告_明細」(都道府県・市区町村・資産コード(契約番号)・資産の名称・種類・取得年月・取得価額・耐用年数・使用者(顧客名)) を作り直す。戻り値 { baseDate, municipalities, assets, rows[] }。"
+         ],
+         [
+          "例外",
+          "シート『契約台帳』が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "PAD06 が明細を eLTAX PCdesk (DL 版) の CSV 取込用に整形・配置する。"
+         ],
+         [
+          "モック実行",
+          "11 市区町村・32 資産、合計整合 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-04 リース満了予定の抽出",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/04_expiryNotices.ts (88 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, optionsJson = \"{}\")"
+         ],
+         [
+          "引数 optionsJson",
+          "{\"baseDate\":\"2026/09/01\",\"months\":6} (months 既定 6)"
+         ],
+         [
+          "入力",
+          "シート「契約台帳」の状態=稼働の行。列: 契約番号・顧客コード・顧客名・物件名・リース満了日・月額リース料・契約区分・状態"
+         ],
+         [
+          "処理",
+          "基準日から months か月以内に満了する契約を抽出し、残日数を求める。残日数 90 日以下は「最終案内」、それ以外は「一次案内」。残日数の昇順に並べる。"
+         ],
+         [
+          "出力",
+          "シート「満了予定」(契約番号・顧客コード・顧客名・物件名・リース満了日・残日数・月額リース料・契約区分・案内区分) を作り直す。戻り値 { baseDate, until, count, items[] }。"
+         ],
+         [
+          "例外",
+          "シート『契約台帳』が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "クラウドフローで案内文書の生成・Teams 通知。封筒印刷や基幹の満了処理入力は PAD へ。"
+         ],
+         [
+          "モック実行",
+          "期間内 8 件・残日数昇順 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-05 全銀協フォーマット (総合振込 21／口座振替 91) の生成",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/05_zenginTransferFile.ts (128 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, optionsJson: string)"
+         ],
+         [
+          "引数 optionsJson",
+          "type (21/91)・consignorCode (委託者コード 10 桁)・consignorName (委託者名)・dateMMDD・bankCode・bankName・branchCode・branchName・accountType・accountNo・taxRate (既定 0.10)"
+         ],
+         [
+          "入力",
+          "シート「契約台帳」の状態=稼働の行。列: 契約番号・銀行コード・支店コード・預金種目・口座番号・預金者名カナ・月額リース料・状態"
+         ],
+         [
+          "処理",
+          "120 バイト固定長のヘッダー (1)・データ (2、行ごと)・トレーラー (8、件数・合計金額)・エンド (9) レコードを組み立てる。金額は月額×(1+税率) の円未満切り捨て (税込)。数字項目は右詰め前ゼロ、文字項目は全角→半角カナ変換 (濁点分離) の後に許容文字チェックをして左詰め後ろスペース。不正文字は warnings に記録しスペースに置換する。顧客番号に契約番号を入れる。"
+         ],
+         [
+          "出力",
+          "戻り値 ZenginResult { type, count, total, lines, text (CRLF 区切り), warnings[] }。"
+         ],
+         [
+          "例外",
+          "シート『契約台帳』が無い・列が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "クラウドフロー「ファイルの作成」で保存 → PAD03 が Shift_JIS (ANSI) へ変換し、銀行ポータルへのアップロードを人の操作 (ログイン・承認) と組み合わせて行う。認証情報は PAD に持たせない。"
+         ],
+         [
+          "モック実行",
+          "32 件・全レコード 120 バイト・件数金額整合・半角カナ変換 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-06 口座振替結果の消込",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/06_reconcileDebitResults.ts (77 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, resultText: string)"
+         ],
+         [
+          "引数 resultText",
+          "全銀 種別 91 の結果ファイル本文 (PAD04 が Shift_JIS→UTF-8 に変換して SharePoint に置き、クラウドフローが文字列で渡す)"
+         ],
+         [
+          "入力",
+          "resultText と シート「契約台帳」(契約番号・顧客名・月額リース料)"
+         ],
+         [
+          "処理",
+          "データレコード (2) から顧客番号 (=契約番号)・引落金額・振替結果コードを読み、台帳と突合する。結果コード 0=振替済、1=資金不足、2=取引なし、3=預金者都合、4=依頼書なし、8=委託者都合、9=その他。振替済は「消込」、それ以外は「未収」、台帳に無いものは「未突合」。"
+         ],
+         [
+          "出力",
+          "シート「消込結果」(契約番号・顧客名・引落金額・結果コード・結果・消込状態) を作り直す。戻り値 { records, matched, unmatched[], failed[], totalOk, totalNg }。"
+         ],
+         [
+          "例外",
+          "シートや必要な列が無い場合は例外。桁不足レコードは警告として扱う。"
+         ],
+         [
+          "連携",
+          "05 と対で使う (顧客番号に契約番号を設定した前提)。"
+         ],
+         [
+          "モック実行",
+          "32 レコード、資金不足・預金者都合の 2 件を検出 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-07 適格請求書発行事業者 登録番号の確認",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/07_invoiceRegistryCheck.ts (84 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, optionsJson: string)"
+         ],
+         [
+          "引数 optionsJson",
+          "{\"mode\":\"list\"} または {\"mode\":\"apply\",\"responses\":[国税庁 Web-API 応答 (type=21 の JSON) …]}"
+         ],
+         [
+          "入力",
+          "シート「契約台帳」(契約番号・顧客名・状態・適格請求書登録番号)"
+         ],
+         [
+          "処理",
+          "Power Automate から実行すると fetch が使えないため外部照会はしない。list: 稼働契約の登録番号を重複除去し 10 件ずつカンマ区切りにする。apply: 応答の公表情報と突き合わせ、登録あり／未登録／取消・失効／未確認(応答なし) を判定する。処理区分 03 取消・04 失効・99 削除は「取消/失効」。"
+         ],
+         [
+          "出力",
+          "list: 戻り値 batches[]。apply: シート「登録番号確認」(登録番号・台帳の顧客名・公表名称・処理区分・登録年月日・判定・関連契約) を作り直し、{ checked, registered, unregistered[] } を返す。"
+         ],
+         [
+          "例外",
+          "シートや必要な列が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "照会は PAD02「Web サービスを呼び出します」(アプリケーション ID 必須・1 リクエスト最大 10 件) またはクラウドフローの HTTP アクションで行う。"
+         ],
+         [
+          "モック実行",
+          "32 件確認・4 バッチ・未登録 3 件 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-08 新リース会計基準 リース負債スケジュール試算",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/08_leaseLiabilitySchedule.ts (109 行)"
+         ],
+         [
+          "入口",
+          "main(workbook)"
+         ],
+         [
+          "入力",
+          "シート「借手リース」(契約名・開始日・期間月数・月額リース料・支払時期 (前払/後払)・割引率(年%))"
+         ],
+         [
+          "処理",
+          "月利 i=年率/12。後払 PV=P×(1−(1+i)^−n)/i、前払 PV=後払 PV×(1+i)、i=0 のとき PV=P×n。リース負債を利息と元本に分けて月次で償却し、使用権資産を定額償却する。PAD は不要 (Office Scripts 単独)。基準の適用判断・簡便法・割引率の決定は代替しない。"
+         ],
+         [
+          "出力",
+          "シート「リース負債スケジュール」(契約名・回・支払日・期首リース負債・支払額・利息・元本返済・期末リース負債・使用権資産償却・使用権資産簿価) と「リース負債サマリ」(契約名・期間月数・月額・支払時期・割引率(年%)・リース負債(現在価値)・使用権資産・総支払額・利息総額)。戻り値 { contracts, totalLiability, items[] }。"
+         ],
+         [
+          "例外",
+          "シート『借手リース』が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "—"
+         ],
+         [
+          "モック実行",
+          "3 契約、年金現価係数と一致・最終残高 0 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-09 電子帳簿保存法 索引簿の検証と改名案",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/09_denchoIndexAndRename.ts (85 行)"
+         ],
+         [
+          "入口",
+          "main(workbook)"
+         ],
+         [
+          "入力",
+          "シート「索引簿」(ファイル名(現)・取引年月日・取引金額・取引先名・書類種別・新ファイル名・判定。新ファイル名と判定は隣接)"
+         ],
+         [
+          "処理",
+          "取引年月日・取引金額 (正の数)・取引先名・書類種別 (契約書・見積書・注文書・納品書・請求書・領収書・支払通知書) を検証し、YYYYMMDD_金額_取引先_書類種別.pdf の名前を作る。Windows の禁則文字は全角に置換し、同名には _2, _3 … を付ける。保存先は年月フォルダー。"
+         ],
+         [
+          "出力",
+          "「新ファイル名」「判定」列を更新し、{ ok, ng, renames:[{from, to, folder, …}] } を返す。"
+         ],
+         [
+          "例外",
+          "シートが無い・2 列が隣接していない場合は例外。"
+         ],
+         [
+          "連携",
+          "PAD05 が renames を受け取り、ファイルサーバー上で改名・年月フォルダーへ移動する。"
+         ],
+         [
+          "モック実行",
+          "OK 5／NG 2、命名規則・禁則置換・連番 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-10 月次ポートフォリオ・サマリ",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/10_monthlyPortfolioReport.ts (84 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, reportMonth = \"\")"
+         ],
+         [
+          "引数 reportMonth",
+          "対象月の表示用文字列"
+         ],
+         [
+          "入力",
+          "シート「契約台帳」(物件区分・契約区分・状態・取得価額・月額リース料)"
+         ],
+         [
+          "処理",
+          "物件区分別 (稼働)・契約区分別 (稼働)・状態別 (全件) の件数・取得価額合計・月額リース料合計を配列で集計する (Power Automate 実行時は PivotTable.refresh が動かないためピボットは使わない)。グラフを 1 つ配置する。PAD は不要。"
+         ],
+         [
+          "出力",
+          "シート「月次サマリ」を作り直す (集計表 3 ブロックと「稼働契約 件数(物件区分別)」のグラフ)。戻り値 { activeContracts, activePrice, activeMonthlyFee, blocks[] }。"
+         ],
+         [
+          "例外",
+          "シート『契約台帳』が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "—"
+         ],
+         [
+          "モック実行",
+          "稼働 32 件・グラフ 1 件 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-11 基幹エクスポートとの突合",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/11_reconcileWithCoreExport.ts (75 行)"
+         ],
+         [
+          "入口",
+          "main(workbook)"
+         ],
+         [
+          "入力",
+          "シート「契約台帳」と「基幹エクスポート」(契約番号・顧客名・月額リース料・リース満了日)"
+         ],
+         [
+          "処理",
+          "契約番号で両者を突き合わせ、台帳のみ・基幹のみ・顧客名相違・月額相違・満了日相違を差異とする (日付は正規化して比べる)。"
+         ],
+         [
+          "出力",
+          "シート「突合差異」(契約番号・項目・台帳の値・基幹の値・差異種別) を作り直し、{ compared, diffs[] } を返す。"
+         ],
+         [
+          "例外",
+          "シートや列が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "PAD07 が基幹の帳票出力で CSV を保存 → 13 で取込 → 11 で突合。"
+         ],
+         [
+          "モック実行",
+          "48 件比較・差異 4 種を検出 (22 件) (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-12 リース債権 残高確認書の作成",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/12_balanceConfirmation.ts (108 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, optionsJson = \"{}\")"
+         ],
+         [
+          "引数 optionsJson",
+          "{\"baseDate\":\"2026/09/30\",\"customerCodes\":[\"C0001\",\"C0002\"]} (customerCodes 省略時は稼働契約を持つ全顧客)"
+         ],
+         [
+          "入力",
+          "シート「契約台帳」(契約番号・顧客コード・顧客名・物件名・リース開始日・リース満了日・月額リース料・状態)"
+         ],
+         [
+          "処理",
+          "顧客ごとに稼働契約を集め、未経過リース料 = 基準日の翌月から満了月までの月数 × 月額 (税抜) を求める (契約上の未経過リース料。会計上の残高は基幹の数値を正とする)。"
+         ],
+         [
+          "出力",
+          "顧客ごとにシート「残高確認書_<顧客コード>」(表題・案内文・契約明細 (契約番号・物件名・リース開始日・リース満了日・月額リース料・残回数・未経過リース料)・合計・確認欄) を作り直す。戻り値 { baseDate, customers:[{code, name, contracts, remainingTotal, sheet}] }。"
+         ],
+         [
+          "例外",
+          "シート『契約台帳』が無い場合は例外。"
+         ],
+         [
+          "連携",
+          "クラウドフローで PDF 変換 (OneDrive「ファイルの変換」) → 送付。PAD は封筒印刷や発送記録入力に使う。"
+         ],
+         [
+          "モック実行",
+          "顧客別シート・未経過リース料 (C0001 3 件 9,891,600 等) (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS-13 CSV のシート取込",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ファイル・行数",
+          "scripts/13_loadCsvToSheet.ts (61 行)"
+         ],
+         [
+          "入口",
+          "main(workbook, csvText: string, sheetName = \"基幹エクスポート\")"
+         ],
+         [
+          "引数 csvText",
+          "クラウドフロー「ファイル コンテンツの取得」の本文 (UTF-8)"
+         ],
+         [
+          "引数 sheetName",
+          "取込先シート (既定 基幹エクスポート。作り直す)"
+         ],
+         [
+          "入力",
+          "csvText"
+         ],
+         [
+          "処理",
+          "RFC 4180 相当で解析する (区切りはカンマ固定、BOM・CRLF・ダブルクォート・クォート内のカンマ/改行に対応)。数字だけのセルは数値に変換し、yyyy/mm/dd 形式は文字列のまま保持する。"
+         ],
+         [
+          "出力",
+          "指定シートを作り直して書き込み、{ rows, columns } を返す。"
+         ],
+         [
+          "例外",
+          "CSV が空なら例外。"
+         ],
+         [
+          "連携",
+          "PAD07 が配置した CSV →「ファイルが作成されたとき」→「ファイル コンテンツの取得」→ 13 → 11 突合。"
+         ],
+         [
+          "モック実行",
+          "クォート・CRLF・数値変換・11 との連結 (合格)"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "ビューアーの処理概要",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "入力",
+         "処理",
+         "出力・例外"
+        ],
+        "rows": [
+         [
+          "V-01",
+          "起動引数・設定・実行ファイルの位置",
+          "指定値 → LastRoot → 上位へ辿って index.html と build-guide.html があるフォルダー。読み込みは HTML 2 冊・scripts・pad・verification・ファイル一覧。",
+          "Dataset。欠落は Warnings。失敗時はメッセージ。"
+         ],
+         [
+          "V-02",
+          "HTML",
+          "section.ch を章とし、h3/p/ul/table/div.note・step・flow・excard・kpi-grid などをブロックに分解する。",
+          "章とブロックの一覧。"
+         ],
+         [
+          "V-03",
+          "index.html の章",
+          "第5章の業務例の表を ExampleRow に、第3章の連携方式の表を RouteRow に、第6章の詳細カードを ExampleCard にする (カード 12 は表の 19 番に対応)。成果物欄からスクリプト ID・フロー ID を取り出す。",
+          "例 20・経路 13・カード 12・結論 3。"
+         ],
+         [
+          "V-04",
+          "scripts/*.ts・pad/*.txt・verification/*",
+          "先頭コメントの 1 行目と全文、main の引数、行数を取り出す。tsc_results.txt を OK/NG に、mock_results.json をテスト名・結果に、robin_validation.json をパーサ結果に、robin_catalog.txt を定義 833 件にする。",
+          "ScriptArtifact・FlowArtifact・CatalogEntry・VerificationSummary。"
+         ],
+         [
+          "V-07",
+          "検索語",
+          "空白区切り AND (大文字小文字無視) で 8 種類を検索し、最初の一致の前後を抜粋する。",
+          "SearchHit の一覧。"
+         ],
+         [
+          "V-09",
+          "終了・読み込み",
+          "LastRoot・FontSize (既定 9.5)・WindowWidth (1360)・WindowHeight (860) を JSON で保存する。壊れていれば既定値。",
+          "settings.json。"
+         ],
+         [
+          "V-10",
+          "--shots 出力先",
+          "表示後に各タブ (例の選択・△ 絞り込み・B1・第3章・05・PAD01・LaunchExcel・第5章・「全銀 120」検索) を描画して 10 枚保存し、終了コードを返す。",
+          "PNG 10 枚。"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         "30mm",
+         "",
+         "36mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "画面仕様 (ビューアー)",
+   "sections": [
+    {
+     "title": "画面一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面 ID",
+         "タブ",
+         "内容"
+        ],
+        "rows": [
+         [
+          "S-01",
+          "① ホーム",
+          "件数カード 6 枚・要旨 3 つの結論・検証の状況・使い方・同梱ファイル一覧"
+         ],
+         [
+          "S-02",
+          "② 効率化例(20件)",
+          "業務例 20 件を評価・形態・成果物・キーワードで絞り込み、詳細と第6章の詳細カード、関連スクリプト／フローへのボタン"
+         ],
+         [
+          "S-03",
+          "③ 連携方式(可否)",
+          "A1〜E2 の 13 経路と実行可否・根拠・出典 URL"
+         ],
+         [
+          "S-04",
+          "④ 効率化例集(全文)",
+          "index.html の全章を見出し・注記・手順・表・カードを描き分けて表示"
+         ],
+         [
+          "S-05",
+          "⑤ Office Scripts",
+          "13 本の一覧・パラメータ・型検査とモック実行の結果・説明・ソース全文・コードのコピー"
+         ],
+         [
+          "S-06",
+          "⑥ PADフロー・定義",
+          "7 本の本文と検証結果・使用アクション・本文のコピー／PAD 実機アクション定義 833 件の検索"
+         ],
+         [
+          "S-07",
+          "⑦ 構築手順書",
+          "build-guide.html の章と節のツリー＋本文"
+         ],
+         [
+          "S-08",
+          "⑧ 横断検索",
+          "例・経路・カード・スクリプト・フロー・両 HTML・PAD 定義の AND 検索と該当タブへの移動"
+         ],
+         [
+          "S-09",
+          "バージョン情報",
+          "MessageBox"
+         ],
+         [
+          "S-10",
+          "フォルダー選択",
+          "FolderBrowserDialog"
+         ]
+        ],
+        "widths": [
+         "16mm",
+         "38mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "画面はすべて MainForm.cs (774 行) で組み立てる。本文の描画は Controls/BlockRenderer.cs、配色は AppTheme.cs (評価記号ごとの色を含む)。各画面の項目は機能説明書 第 2〜10 章を参照。"
+      }
+     ]
+    },
+    {
+     "title": "入力項目の規則",
+     "blocks": [
+      {
+       "items": [
+        [
+         "キーワード",
+         "空白区切りの AND、大文字小文字を区別しない。"
+        ],
+        [
+         "選択式",
+         "評価・形態・モジュールは DropDownList。"
+        ],
+        [
+         "編集",
+         "すべて読み取り専用。成果物は書き換えない。"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "データ仕様",
+   "sections": [
+    {
+     "title": "Office Scripts の入力ブック (サンプル台帳)",
+     "blocks": [
+      {
+       "p": "samples/リース契約台帳_sample.xlsx のシートと列 (データ行数)。各スクリプトは見出し名で列を探す。"
+      },
+      {
+       "table": {
+        "head": [
+         "シート",
+         "行数",
+         "列"
+        ],
+        "rows": [
+         [
+          "契約台帳",
+          "48",
+          "契約番号・顧客コード・顧客名・顧客名カナ・物件名・物件区分・設置都道府県・設置市区町村・取得価額・取得年月・耐用年数・リース開始日・リース満了日・リース期間月数・月額リース料・契約区分・状態・銀行コード・支店コード・預金種目・口座番号・預金者名カナ・適格請求書登録番号・基幹登録番号・登録結果・登録日時"
+         ],
+         [
+          "申込一覧",
+          "8",
+          "申込番号・販売会社・顧客名・顧客名カナ・物件名・取得価額・リース期間月数・月額リース料・銀行コード・支店コード・預金種目・口座番号・預金者名カナ・適格請求書登録番号・判定・エラー内容"
+         ],
+         [
+          "借手リース",
+          "3",
+          "契約名・開始日・期間月数・月額リース料・支払時期・割引率(年%)"
+         ],
+         [
+          "索引簿",
+          "7",
+          "ファイル名(現)・取引年月日・取引金額・取引先名・書類種別・新ファイル名・判定"
+         ],
+         [
+          "基幹エクスポート",
+          "30",
+          "契約番号・顧客名・月額リース料・リース満了日"
+         ]
+        ],
+        "widths": [
+         "26mm",
+         "12mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Office Scripts の出力シート",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "シート",
+         "作成元",
+         "列"
+        ],
+        "rows": [
+         [
+          "申告_市区町村別集計",
+          "03",
+          "都道府県・市区町村・件数・取得価額合計"
+         ],
+         [
+          "申告_明細",
+          "03",
+          "都道府県・市区町村・資産コード(契約番号)・資産の名称・種類・取得年月・取得価額・耐用年数・使用者(顧客名)"
+         ],
+         [
+          "満了予定",
+          "04",
+          "契約番号・顧客コード・顧客名・物件名・リース満了日・残日数・月額リース料・契約区分・案内区分"
+         ],
+         [
+          "消込結果",
+          "06",
+          "契約番号・顧客名・引落金額・結果コード・結果・消込状態"
+         ],
+         [
+          "登録番号確認",
+          "07",
+          "登録番号・台帳の顧客名・公表名称・処理区分・登録年月日・判定・関連契約"
+         ],
+         [
+          "リース負債スケジュール",
+          "08",
+          "契約名・回・支払日・期首リース負債・支払額・利息・元本返済・期末リース負債・使用権資産償却・使用権資産簿価"
+         ],
+         [
+          "リース負債サマリ",
+          "08",
+          "契約名・期間月数・月額・支払時期・割引率(年%)・リース負債(現在価値)・使用権資産・総支払額・利息総額"
+         ],
+         [
+          "月次サマリ",
+          "10",
+          "物件区分別(稼働)・契約区分別(稼働)・状態別(全件) の 件数・取得価額合計・月額リース料合計、グラフ"
+         ],
+         [
+          "突合差異",
+          "11",
+          "契約番号・項目・台帳の値・基幹の値・差異種別"
+         ],
+         [
+          "残高確認書_<顧客コード>",
+          "12",
+          "表題・案内・契約番号・物件名・リース開始日・リース満了日・月額リース料・残回数・未経過リース料・合計・確認欄"
+         ],
+         [
+          "基幹エクスポート (指定名)",
+          "13",
+          "CSV の列そのまま"
+         ]
+        ],
+        "widths": [
+         "40mm",
+         "14mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "既存シートへの書き込み: 01 (申込一覧の判定・エラー内容)、02 (基幹登録番号・登録結果・登録日時)、09 (索引簿の新ファイル名・判定)。"
+      }
+     ]
+    },
+    {
+     "title": "全銀レコード形式 (OS-05・OS-06)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "区分",
+         "先頭",
+         "内容"
+        ],
+        "rows": [
+         [
+          "ヘッダー",
+          "1",
+          "種別 (21/91)・コード区分・委託者コード (10)・委託者名 (40)・取組日 MMDD・仕向銀行/支店・預金種目・口座番号 など"
+         ],
+         [
+          "データ",
+          "2",
+          "銀行コード (4)・支店コード (3)・預金種目・口座番号・預金者名・金額・顧客番号 (=契約番号) など (行ごと)"
+         ],
+         [
+          "トレーラー",
+          "8",
+          "合計件数 (6)・合計金額 (12) (種別 91 は振替済/不能の件数金額欄を 0 で付ける)"
+         ],
+         [
+          "エンド",
+          "9",
+          "以降スペース"
+         ]
+        ],
+        "widths": [
+         "22mm",
+         "14mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "各レコードは 120 バイト、改行 CRLF。数字項目は右詰め前ゼロ、文字項目は半角カナ・英数の左詰め後ろスペース。06 は結果ファイルのデータレコードから顧客番号・金額・振替結果コードを読む。"
+      }
+     ]
+    },
+    {
+     "title": "ビューアーのデータモデル",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "型",
+         "項目"
+        ],
+        "rows": [
+         [
+          "ExampleRow",
+          "No・Task・CurrentWork・Route・ScriptRole・PadRole・Mode・Rating・Artifacts・ScriptIds・FlowIds"
+         ],
+         [
+          "RouteRow",
+          "Id・Name・Mechanism・Mode・Rating・Evidence・Links"
+         ],
+         [
+          "ExampleCard",
+          "No・Title・Level・Items (項目名と本文)"
+         ],
+         [
+          "ScriptArtifact",
+          "Id・FileName・Path・Title・Summary・Source・LineCount・TypeCheckOk・Mock (Name・Ok・Info)・ParameterText"
+         ],
+         [
+          "FlowArtifact",
+          "Id・FileName・Path・Title・Summary・Text・ActionLines・Validation (File・Syntax・ActionsChecked・Ok・Errors・Warnings)・Actions"
+         ],
+         [
+          "CatalogEntry",
+          "Module・Action・Selector・Args・Outputs・Fixed"
+         ],
+         [
+          "VerificationSummary",
+          "TypeCheckHeader・TypeCheckOk/Total・MockOk/Total・FlowOk/Total・FlowStatements・FlowActionsChecked・CatalogEntries"
+         ],
+         [
+          "AppSettings (settings.json)",
+          "LastRoot・FontSize・WindowWidth・WindowHeight"
+         ]
+        ],
+        "widths": [
+         "40mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "データベースは使わない。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "外部インターフェース",
+   "sections": [
+    {
+     "title": "Office Scripts と Power Automate",
+     "blocks": [
+      {
+       "ul": [
+        "Power Automate の Excel Online (Business)「スクリプトの実行」(または SharePoint ライブラリからのスクリプトの実行) で呼び、引数は文字列 (JSON 文字列を含む) で渡し、戻り値はオブジェクト (JSON) で受け取る。",
+        "PAD との受け渡しは「Power Automate for desktop で構築したフローを実行」の入力変数・出力変数 (JSON 文字列) で行う。",
+        "外部 Web-API (国税庁 公表システム) と銀行ポータルへの接続は Office Scripts では行わず、PAD またはクラウドフローの HTTP アクションが担う。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ビューアー",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "引数",
+         "説明"
+        ],
+        "rows": [
+         [
+          "[フォルダー]",
+          "成果物フォルダー"
+         ],
+         [
+          "--shots 出力先 [フォルダー]",
+          "全タブを PNG 保存して終了"
+         ]
+        ],
+        "widths": [
+         "55mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "ネットワーク接続はしない (出典 URL・ファイルを既定のアプリで開く操作のみ)。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "処理仕様 (主要な計算・判定)",
+   "sections": [
+    {
+     "title": "計算式と判定規則",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "対象",
+         "規則"
+        ],
+        "rows": [
+         [
+          "01 検証",
+          "リース期間 12〜120 の整数、銀行 4 桁・支店 3 桁・口座 7 桁、預金種目 1/2、預金者名は半角カナ・英数、登録番号 T+13 桁、金額は正の数、顧客名・カナ必須"
+         ],
+         [
+          "04 案内区分",
+          "残日数 = (満了日 − 基準日) 日。90 日以下は最終案内、それ以外は一次案内。対象は基準日から months (既定 6) か月以内"
+         ],
+         [
+          "05 金額",
+          "月額リース料 × (1 + taxRate (既定 0.10)) の円未満切り捨て"
+         ],
+         [
+          "06 結果コード",
+          "0 振替済／1 資金不足／2 取引なし／3 預金者都合／4 依頼書なし／8 委託者都合／9 その他"
+         ],
+         [
+          "07 バッチ",
+          "稼働契約の登録番号を重複除去して 10 件ずつ"
+         ],
+         [
+          "08 現在価値",
+          "i=年率/12、後払 PV=P×(1−(1+i)^−n)/i、前払 PV=後払 PV×(1+i)、i=0 なら P×n"
+         ],
+         [
+          "09 ファイル名",
+          "YYYYMMDD_金額_取引先_書類種別.pdf。\\ / : * ? \" < > | を全角に置換、同名は _2, _3 …"
+         ],
+         [
+          "11 差異種別",
+          "台帳のみ／基幹のみ／顧客名相違／月額相違／満了日相違"
+         ],
+         [
+          "12 未経過リース料",
+          "基準日の翌月から満了月までの月数 (満了日が基準日以前なら 0) × 月額 (税抜)"
+         ],
+         [
+          "13 CSV",
+          "RFC 4180 相当。数字だけのセルは数値、yyyy/mm/dd は文字列のまま"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "非機能",
+   "sections": [
+    {
+     "title": "制約と配慮",
+     "blocks": [
+      {
+       "ul": [
+        "Office Scripts は Power Automate から実行すると fetch が使えない・Date が UTC 固定・PivotTable.refresh が動かない (公式制限)。このため外部照会は PAD 側で行い、日時は文字列で受け取り、集計は配列で行う。",
+        "Power Automate の「スクリプトの実行」には入力・出力サイズや呼び出し回数の上限がある (効率化例集の連携方式 A1 の根拠欄に記載)。",
+        "認証情報 (銀行ポータル等) は PAD・スクリプトに持たせず、人の操作 (ログイン・承認) と組み合わせる。",
+        "ビューアーは成果物を読み取るだけで書き換えず、ネットワークに接続しない。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "エラー処理・ログ",
+     "blocks": [
+      {
+       "ul": [
+        "Office Scripts は入力不備を例外 (Error) として投げ、Power Automate 側で失敗として扱う。NG 行は判定列・戻り値で返す。",
+        "ビューアーは読み込みの欠落を警告として表示し、処理を続ける。ログファイルは出力しない。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "設定",
+   "sections": [
+    {
+     "title": "設定項目",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "対象",
+         "項目",
+         "既定値"
+        ],
+        "rows": [
+         [
+          "ビューアー",
+          "%LOCALAPPDATA%\\OsPadViewer\\settings.json の LastRoot",
+          "なし"
+         ],
+         [
+          "ビューアー",
+          "同 FontSize",
+          "9.5"
+         ],
+         [
+          "ビューアー",
+          "同 WindowWidth / WindowHeight",
+          "1360 / 860"
+         ],
+         [
+          "Office Scripts",
+          "各スクリプトの引数 (第 3 章)",
+          "sheetName・keyColumn・optionsJson 等の既定値"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "",
+         "40mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ビルド・配置・運用",
+   "sections": [
+    {
+     "title": "Office Scripts",
+     "blocks": [
+      {
+       "ul": [
+        "Excel on the web の「自動化」→「新しいスクリプト」にコードを貼り付けて保存する (ビューアー⑤の［コードをコピー］が使える)。部門で共有する場合は SharePoint ライブラリに置く。詳細は構築手順書 第3章。",
+        "クラウドフローから「スクリプトの実行」で呼び、PAD フローと配線する (構築手順書 第4〜6章)。受入テストは第8章。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ビューアー",
+     "blocks": [
+      {
+       "code": "viewer\\起動.cmd [/rebuild]       publish\\OsPadViewer.App.exe が無ければ dotnet publish して起動\ndotnet run --project src\\OsPadViewer.App\npowershell -ExecutionPolicy Bypass -File tools\\create-shortcut.ps1   デスクトップのショートカット\npowershell -ExecutionPolicy Bypass -File build\\make-icon.ps1        app.ico の生成"
+      },
+      {
+       "p": "成果物を書き換えたら F5 で読み直す。インストーラーは無い。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "テスト",
+   "sections": [
+    {
+     "title": "テストと検証",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "対象",
+         "方法",
+         "結果"
+        ],
+        "rows": [
+         [
+          "Office Scripts 型検査",
+          "tsc --strict (公式 excelscript.d.ts)",
+          "13/13 合格 (verification/tsc_results.txt)"
+         ],
+         [
+          "Office Scripts モック実行",
+          "tools/mock_runner.js でサンプル台帳 (fixture.json) に対して実行",
+          "13/13 合格 (verification/mock_results.json)"
+         ],
+         [
+          "PAD 文法",
+          "PAD 本体の文法パーサ (tools/RobinCheck)",
+          "7/7 合格"
+         ],
+         [
+          "PAD 定義突合",
+          "実機アクション定義との照合 (tools/validate_robin.py)",
+          "73/73 一致"
+         ],
+         [
+          "ビューアー",
+          "xUnit 18 件 (HTML 断片の単体テスト＋実データの件数・内容)",
+          "2026-10-25 に実行し 18 件合格"
+         ]
+        ],
+        "widths": [
+         "38mm",
+         "",
+         "50mm"
+        ]
+       }
+      },
+      {
+       "code": "dotnet test viewer\\tests\\OsPadViewer.Tests -c Release\npython tools/make_samples.py\npython tools/export_fixture.py samples/リース契約台帳_sample.xlsx verification/fixture.json\nnode tools/mock_runner.js <out_dir> verification/fixture.json samples"
+      },
+      {
+       "note": "テナント上での実行 (Excel「自動化」タブ・Power Automate・PAD デザイナー) は未実施である。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "制約事項・既知の課題",
+   "sections": [
+    {
+     "title": "制約事項",
+     "blocks": [
+      {
+       "ul": [
+        "Office Scripts と PAD の連携はクラウドフロー経由 (公式) かファイル経由に限られる。PAD から Office Scripts を直接呼ぶアクションは無い (効率化例集 第3章)。",
+        "03 の明細の列順は eLTAX 公開の CSV レイアウト仕様書に合わせて調整が要る。08 の試算は基準の適用判断・簡便法・割引率の決定を代替しない。12 は契約上の未経過リース料であり会計上の残高ではない。",
+        "テナント上での実機確認が済んでいない。",
+        "ビューアーの解析は成果物 HTML の構造 (class 名・章構成) に依存する。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ソースファイル一覧",
+   "appendix": true,
+   "sections": [
+    {
+     "title": "Office Scripts と PAD",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "行数",
+         "役割"
+        ],
+        "rows": [
+         [
+          "scripts/01_validateVendorApplications.ts",
+          "124",
+          "ベンダー申込一覧の検証"
+         ],
+         [
+          "scripts/02_writeBackRegistrationResults.ts",
+          "84",
+          "基幹登録結果の書き戻し"
+         ],
+         [
+          "scripts/03_splitAssetsByMunicipality.ts",
+          "114",
+          "償却資産税 市区町村別の資産明細"
+         ],
+         [
+          "scripts/04_expiryNotices.ts",
+          "88",
+          "リース満了予定の抽出"
+         ],
+         [
+          "scripts/05_zenginTransferFile.ts",
+          "128",
+          "全銀協フォーマット (総合振込 21／口座振替 91) の生成"
+         ],
+         [
+          "scripts/06_reconcileDebitResults.ts",
+          "77",
+          "口座振替結果の消込"
+         ],
+         [
+          "scripts/07_invoiceRegistryCheck.ts",
+          "84",
+          "適格請求書発行事業者 登録番号の確認"
+         ],
+         [
+          "scripts/08_leaseLiabilitySchedule.ts",
+          "109",
+          "新リース会計基準 リース負債スケジュール試算"
+         ],
+         [
+          "scripts/09_denchoIndexAndRename.ts",
+          "85",
+          "電子帳簿保存法 索引簿の検証と改名案"
+         ],
+         [
+          "scripts/10_monthlyPortfolioReport.ts",
+          "84",
+          "月次ポートフォリオ・サマリ"
+         ],
+         [
+          "scripts/11_reconcileWithCoreExport.ts",
+          "75",
+          "基幹エクスポートとの突合"
+         ],
+         [
+          "scripts/12_balanceConfirmation.ts",
+          "108",
+          "リース債権 残高確認書の作成"
+         ],
+         [
+          "scripts/13_loadCsvToSheet.ts",
+          "61",
+          "CSV のシート取込"
+         ],
+         [
+          "pad/PAD01_*.robin.txt",
+          "—",
+          "基幹システムへの契約登録 (デスクトップフロー)"
+         ],
+         [
+          "pad/PAD02_*.robin.txt",
+          "—",
+          "適格請求書発行事業者 登録番号の照会"
+         ],
+         [
+          "pad/PAD03_*.robin.txt",
+          "—",
+          "全銀ファイルの文字コード変換と銀行ポータル起動"
+         ],
+         [
+          "pad/PAD04_*.robin.txt",
+          "—",
+          "口座振替結果ファイルの取込 (有人)"
+         ],
+         [
+          "pad/PAD05_*.robin.txt",
+          "—",
+          "電帳法 ファイル改名と年月フォルダー移動"
+         ],
+         [
+          "pad/PAD06_*.robin.txt",
+          "—",
+          "償却資産税 PCdesk 取込支援 (半自動・有人)"
+         ],
+         [
+          "pad/PAD07_*.robin.txt",
+          "—",
+          "基幹システムの日次エクスポート (無人実行可)"
+         ]
+        ],
+        "widths": [
+         "70mm",
+         "12mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "ビューアー",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "行数",
+         "役割"
+        ],
+        "rows": [
+         [
+          "App/Program.cs",
+          "29",
+          "エントリーポイント・引数"
+         ],
+         [
+          "App/MainForm.cs",
+          "774",
+          "全タブ・メニュー・検索・撮影"
+         ],
+         [
+          "App/Controls/BlockRenderer.cs",
+          "132",
+          "ブロックの描画"
+         ],
+         [
+          "App/AppTheme.cs",
+          "72",
+          "配色・評価色・共通部品"
+         ],
+         [
+          "App/AppSettings.cs",
+          "35",
+          "設定の保存"
+         ],
+         [
+          "Core/Html/BlockParser.cs",
+          "183",
+          "HTML → ブロック"
+         ],
+         [
+          "Core/Html/HtmlText.cs",
+          "81",
+          "テキスト化"
+         ],
+         [
+          "Core/Model/Blocks.cs",
+          "64",
+          "ブロックのモデル"
+         ],
+         [
+          "Core/Model/Models.cs",
+          "147",
+          "データモデル"
+         ],
+         [
+          "Core/Parsing/DatasetLoader.cs",
+          "103",
+          "フォルダーの検出と全体の読み込み"
+         ],
+         [
+          "Core/Parsing/ReportParser.cs",
+          "101",
+          "例・経路・カードの抽出"
+         ],
+         [
+          "Core/Parsing/ArtifactLoader.cs",
+          "153",
+          "成果物と検証ログの読み込み"
+         ],
+         [
+          "Core/Search/SearchIndex.cs",
+          "73",
+          "横断検索"
+         ],
+         [
+          "tests/OsPadViewer.Tests/ParserTests.cs",
+          "230",
+          "テスト 18 件"
+         ]
+        ],
+        "widths": [
+         "70mm",
+         "12mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
